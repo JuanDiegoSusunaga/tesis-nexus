@@ -4,7 +4,7 @@
 
 **Director: Pedro Mario Wightman Rojas**
 
-Edición organizada para revisión: **29 de octubre de 2026**. Manuscrito y resultados conservados del 20 de octubre. Prototipo Rust y artículo actualizados el **10 de noviembre de 2026**.
+Edición organizada para revisión: **29 de octubre de 2026**. Manuscrito y resultados conservados del 20 de octubre. Prototipo Rust y artículo actualizados el **10 de noviembre de 2026**. Estado del arte del manuscrito y del artículo actualizado el **1 de diciembre de 2026**.
 
 NEXUS estudia firmas digitales poscuánticas, gestión de claves y registros verificables para sistemas en general. La arquitectura blockchain de dos capas sirve como modelo de referencia. Este repositorio reúne el manuscrito, las demostraciones Lean, el prototipo Rust y su evidencia.
 
@@ -12,7 +12,7 @@ NEXUS estudia firmas digitales poscuánticas, gestión de claves y registros ver
 
 | Lectura | Acceso directo | Propósito |
 |---|---|---|
-| 1. Tesis | [PDF de lectura](Documentos/01-Manuscrito/Tesis-NEXUS-completa.pdf) · [Descargar PDF](https://github.com/JuanDiegoSusunaga/tesis-nexus/raw/refs/heads/main/Documentos/01-Manuscrito/Tesis-NEXUS-completa.pdf) · [Word editable](Documentos/01-Manuscrito/Tesis-NEXUS-completa.docx) | Revisar el manuscrito completo; PDF de 111 páginas y Word de 123 páginas |
+| 1. Tesis | [PDF de lectura](Documentos/01-Manuscrito/Tesis-NEXUS-completa.pdf) · [Descargar PDF](https://github.com/JuanDiegoSusunaga/tesis-nexus/raw/refs/heads/main/Documentos/01-Manuscrito/Tesis-NEXUS-completa.pdf) · [Word editable](Documentos/01-Manuscrito/Tesis-NEXUS-completa.docx) | Revisar el manuscrito completo; PDF de 115 páginas y Word de 130 páginas |
 | 2. Guía de revisión | [Leer en GitHub](Documentos/04-Administrativo-TG2/Avances/Revision-Matematica-S1-S3-2026-09-23.md) · [Descargar Word](Documentos/04-Administrativo-TG2/Avances/Revision-Matematica-NEXUS.docx) | Tres páginas de explicación principal y un anexo técnico; seis preguntas de revisión |
 | 3. Resultados y objetivos | [Balance de objetivos](Documentos/04-Administrativo-TG2/Entrega-Final/Balance-Objetivos-TG2.md) · [Pendientes](PENDIENTES.md) | Contrastar lo alcanzado con las obligaciones que siguen abiertas |
 | 4. Matemáticas | [Guía de la formalización Lean](formalizacion/README.md) · [Derivaciones en Word](Documentos/04-Administrativo-TG2/Avances/Derivaciones-Matematicas-TG2-2026-10-12.docx) | Consultar hipótesis, demostraciones y correspondencia con el manuscrito |

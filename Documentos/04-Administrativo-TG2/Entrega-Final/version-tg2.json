@@ -1,12 +1,12 @@
 {
   "esquema": 2,
-  "edicion": "nexus-unificado-revision-2026-11-10",
-  "fecha": "2026-11-10",
+  "edicion": "nexus-unificado-revision-2026-12-01",
+  "fecha": "2026-12-01",
   "fecha_utc": "2026-10-20T21:28:55.836301+00:00",
-  "estado": "Edición unificada para revisión del director: manuscrito, matemáticas Lean, workspace Rust y evidencia en un solo repositorio. Manuscrito y Lean conservan el alcance de las comprobaciones del 20 de octubre; el workspace Rust se actualiza el 10 de noviembre y es posterior al manuscrito.",
+  "estado": "Edición unificada para revisión del director: manuscrito, matemáticas Lean, workspace Rust y evidencia en un solo repositorio. Manuscrito y Lean conservan el alcance de las comprobaciones del 20 de octubre; el workspace Rust se actualiza el 10 de noviembre y es posterior al manuscrito. El 1 de diciembre de 2026 se actualiza el estado del arte del manuscrito y del artículo, con Word y PDF regenerados; objetivos, teoremas, Lean y Rust no cambian.",
   "documentos": {
     "repositorio": "https://github.com/JuanDiegoSusunaga/tesis-nexus.git",
-    "commit_contexto": "04c2ceae9a04cca38ec18a1b12d94ce1370e5fd8",
+    "commit_contexto": "2c0cfe01a483aff9dec80734c3bff4d31ea85f90",
     "identificacion": "El commit que contiene este manifiesto identifica todos los archivos de la edici?n unificada, incluido Rust; no hay subm?dulos ni segundo clon obligatorio.",
     "revision_conservada": "Se incorporan los cambios documentales previos, la gu?a explicada y la evidencia del ciclo durable; las descripciones sin commit/push corresponden a sus etapas hist?ricas.",
     "actualizacion_estado_l1": "Solo se consolida el repositorio Rust. Los cambios documentales locales anteriores se preservan y sus huellas se actualizan sin incorporarlos a un nuevo commit documental.",
@@ -82,28 +82,28 @@
     },
     {
       "archivo": ".gitignore",
-      "bytes": 257,
-      "sha256": "48f38270fad82e55ab2154ef928f8e02e8fbbba471f5d2393cc6a4d895bb67e4"
+      "bytes": 398,
+      "sha256": "725c173c06509b35946a69bd3ddfedd77624f48b4b81c0e94dcd62c15ba2a6e4"
     },
     {
       "archivo": "BITACORA_TG2.md",
-      "bytes": 224422,
-      "sha256": "6517c4eec395f9c47c25f57e5bdae50f3dea0fdcec0d5cd4f517771434f88b84"
+      "bytes": 226641,
+      "sha256": "3f37211fa180294062bd14d4977f8a8383576047e444b3cfb063788f5318399f"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Capitulos/Cap1-Introduccion.md",
-      "bytes": 12127,
-      "sha256": "f3c3ad215f81b52c21ae07b000b85fb056edd39b9d0b8645174b2a35b25e6120"
+      "bytes": 13027,
+      "sha256": "2546ad02936502eb813b1c0c1b822f21bd0553debf7964f9df074b9beac9a233"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Capitulos/Cap2-Marco-Teorico.md",
-      "bytes": 10852,
-      "sha256": "06a699e31e35606eee0178e6be659bfd1250617bb4791726fba6646e10cd189d"
+      "bytes": 14856,
+      "sha256": "4024a8d8db69fae42137e40636b7143a5bee95de91497cfe9ab9f26c56a54a2f"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Capitulos/Cap3-Diseno-Arquitectura.md",
-      "bytes": 21627,
-      "sha256": "f6226594b092814e94bafaafa364385f0fc7e714e08c10d650350f03d987e361"
+      "bytes": 21831,
+      "sha256": "520496e39e92b98d382010a629c64ef7845876ff2049fd3de80be5b218a483fc"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Capitulos/Cap4-Nucleo-Criptografico.md",
@@ -112,13 +112,13 @@
     },
     {
       "archivo": "Documentos/01-Manuscrito/Capitulos/Cap5-Gestion-Claves.md",
-      "bytes": 31208,
-      "sha256": "bbeea96523fcfdd25b9995868ef5737e745c135bc453e8f29aa6becaf4eea4fb"
+      "bytes": 32576,
+      "sha256": "fdf82961268e40b3ef4ef48bb87d378d0aae38f9d898cabc55358036ce68e617"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Capitulos/Cap6-Validacion-Formal.md",
-      "bytes": 105326,
-      "sha256": "753d83e4b4a4afb487e90c75bc127f833c43ac9724bbf0ac18452efcd7cb4595"
+      "bytes": 106662,
+      "sha256": "649ef4dbc156f7e6abe2d4e330227465b8f4c47dd39bfce963007757271e1c18"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Capitulos/Cap7-Conclusiones.md",
@@ -127,8 +127,8 @@
     },
     {
       "archivo": "Documentos/01-Manuscrito/Capitulos/_tesis-bibliografia.md",
-      "bytes": 15296,
-      "sha256": "e12119903006945c6eb8d1f6ddfed8a7c396607c9c36c9a10a3088394bb287b5"
+      "bytes": 22103,
+      "sha256": "20e7813a569f97a29e2bebaa3bef9ea04aa43e0560c42b1d9506e62c27e9a131"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Capitulos/_tesis-frontmatter.md",
@@ -192,28 +192,28 @@
     },
     {
       "archivo": "Documentos/01-Manuscrito/README.md",
-      "bytes": 13617,
-      "sha256": "4f03f47737f7a0efaf9173e7a48b539b26b9c9a27273c4f931aaf48e0ef6bb97"
+      "bytes": 14638,
+      "sha256": "6cc198a4c6a34b59ad27adc39780a1364eccec3adf393798ff96fa21164bfb9a"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Tesis-NEXUS-completa.docx",
-      "bytes": 660075,
-      "sha256": "5509869d55994adf7575b90ac1a8a1c3a8d598ffb1cc967cefd72cf7e7d8c2d8"
+      "bytes": 667464,
+      "sha256": "791d028114f0124681be413c1730ff648aa334b5d45ffae2a26ca1752ee3e0bf"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Tesis-NEXUS-completa.md",
-      "bytes": 245389,
-      "sha256": "9534e90b33278ca82d05e3ba6d0247c8f82b0330a3074f3e6c065f182a884a44"
+      "bytes": 260008,
+      "sha256": "f1adf0c4ec672a16a1cf37d4a1cd56a9a011e7b43a2739409c900dceb67f0c58"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Tesis-NEXUS-completa.pdf",
-      "bytes": 2945712,
-      "sha256": "3ce62ca6a05cf6b1f894f372a146c0dc3876bb31b9c513a1e95aebcb3638697e"
+      "bytes": 3029360,
+      "sha256": "0ab3b2fd893121b1575a365a74a17f1fc58272edf1dd95508909c7cd6f466b41"
     },
     {
       "archivo": "Documentos/01-Manuscrito/plantilla-referencia.docx",
       "bytes": 11079,
-      "sha256": "b12d9ab4782e52e6bbeb7838e26e284ca5f4ae143ebf8d42adce1e5f339db5b6"
+      "sha256": "9bd4dfcf09599d16c59bc0f4f5c3265033b0b3ae6e2a2fbc5542bfaea3318246"
     },
     {
       "archivo": "Documentos/02-Investigacion-y-Notas/Alcance-y-Objetivos-v2.md",
@@ -242,8 +242,8 @@
     },
     {
       "archivo": "Documentos/02-Investigacion-y-Notas/Estado-del-Arte-General.md",
-      "bytes": 12828,
-      "sha256": "ec62198760ddbc25efa7a54666def48b3eade67fdd8516969a0986cd03be052c"
+      "bytes": 13329,
+      "sha256": "a9776b5a28ec91c7b4a2488a16c19f98f43c6cd84bf3a6d808618010101bfac5"
     },
     {
       "archivo": "Documentos/02-Investigacion-y-Notas/Estado-del-Arte-Pagos-Agenticos.md",
@@ -262,8 +262,8 @@
     },
     {
       "archivo": "Documentos/02-Investigacion-y-Notas/comparativa_estado_actual_vs_estado_del_arte.md",
-      "bytes": 5591,
-      "sha256": "308ee971337e9b462d46806c805d1e2ac815366f6cf73e717318b10a54c4c48e"
+      "bytes": 6043,
+      "sha256": "6b3c4974ad0037e92addb4be77ff8fbe97b0419570a779c3397666725c10cf16"
     },
     {
       "archivo": "Documentos/03-Administrativo-TG1/Cartas-y-Aceptaciones/Carta de aceptación de trabajo de grado Juan Diego Susunaga.docx",
@@ -2509,296 +2509,6 @@
       "archivo": "Documentos/04-Administrativo-TG2/Ruta-de-Cierre-TG2.md",
       "bytes": 26964,
       "sha256": "468de9e4faccbb5ee327cb7b0a0bc07589f2c55646ead2d7d74d966959603db7"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/001_A Comparative Analysis of Security Margins and Practical Deployment Readiness of.md",
-      "bytes": 36076,
-      "sha256": "9e25e9941c7695e1d58a25d29636e0d9487a94523feb7ae15b40b0e6af836136"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/002_A Concrete Treatment of Fiat-Shamir Signatures in the Quantum Random- Oracle Mod.md",
-      "bytes": 128960,
-      "sha256": "933ad550dc919e2801404687f8972b04cd2c94e507b33daf796e5a7681ebbc18"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/006_A Unified NIST SP 800-90B Validation Framework for CMOS True Random Number Gener.md",
-      "bytes": 33711,
-      "sha256": "12515f26e905299e9573c41858269604023d29e3953d31a4eb1895f729ab11e1"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/007_An End-to-End Reference Architecture for Post-Quantum Distributed Ledger.md",
-      "bytes": 64633,
-      "sha256": "557a0598c92ff3304f26ba854137b6542cfeb5d55fbfa9635b80cfc75b02d0ee"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/008_An SOK of How Post-Quantum Attackers Reshape Blockchain Security and Performance.md",
-      "bytes": 84825,
-      "sha256": "2d943db0592e9774f5fa0f42cae63aa1a30819c48c736c1c457d94215d0dbe7f"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/00_INDICE_DE_FUENTES.md",
-      "bytes": 37183,
-      "sha256": "425d1ccc50d352baba9b69e5daf1d2c95e7063fd95b0bf5ca7d4a9a52340df2a"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/010_Análisis de Seguridad Reticular de Dilithium y ML-DSA_ Reducciones Teóricas, Rig.md",
-      "bytes": 31400,
-      "sha256": "cdef5bebcea90d30c7c753f3518ad443b9f330feac9ca960a70e3d462c58917d"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/011_Asynchronous Quantum-Resistant Blockchain for Secure Intelligence Sharing - MDPI.md",
-      "bytes": 115163,
-      "sha256": "5c582bfa0bcccba80d25e142ef5eec3e47de10b98532908775cef16ad80a2f96"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/012_Blockchain Security Risk Assessment in Quantum Era, Migration Strategies and Pro.md",
-      "bytes": 295647,
-      "sha256": "4c513ade6018fdecbf5785d74ff7f13e47676739a64af439d119fd45732988a9"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/014_CRYSTALS-Dilithium.md",
-      "bytes": 117443,
-      "sha256": "b5c3b6b98992f758cda27596925e0b47e37f558565ba36f92587bbf8eefe80b6"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/016_CRYSTALS-Dilithium_ A Lattice-Based Digital Signature Scheme - Information Secur.md",
-      "bytes": 99841,
-      "sha256": "6221f59263ea8a4ea27c577990780092fa4f03f8ed2150455a20e86864a9c6b3"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/017_CRYSTALS-Dilithium_ LWE-based digital signature - Telsy.md",
-      "bytes": 15696,
-      "sha256": "0db9c9d55bf4542465c7212eaf96730fdcb3405bd04e08fec29e9e6c05066335"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/020_Canary Tokens & Honeytokens_ From Tripwires to Full Deception Platforms - Counte.md",
-      "bytes": 14488,
-      "sha256": "a67496219fef75f47a471134b059bb896d547eeec1da6bf2aa226bad9029d887"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/023_Cryptographic Key Lifecycle_ Generation, Rotation, and Destruction - Encryption.md",
-      "bytes": 36228,
-      "sha256": "fe8d9871a7ab515166b93989137de3fc9dd8335fdadb12b21d20eea77f4f765e"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/026_Estudio de criterios de transición criptográfica post-cuántica en ledgers distri.md",
-      "bytes": 35578,
-      "sha256": "13c8442b45ca5e011b0de9b940e164acd7270d2d9ebed7509c0a1a03ae0f8f74"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/027_Ethereum Research Proposal Targets Post-Quantum Wallet Security At Low Gas Cost.md",
-      "bytes": 15792,
-      "sha256": "e58281e855c4aba5ec5d167a2c301876f862ddb2386b4586c86b0fa58f37e064"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/028_Ethereum's massive fee shock_ New post-quantum signatures are 40x larger, threat.md",
-      "bytes": 27871,
-      "sha256": "688fafccb81575c12622a20d749fa1f04d4b0f8c284372ad0cffb50cb79a7834"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/030_Evaluating the security of CRYSTALS-Dilithium in the quantum random oracle model.md",
-      "bytes": 12670,
-      "sha256": "d61a1bcacff1beb0eff2522db40590fb627d24c4f82f25e924d3e293b79c3f22"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/032_Evaluating the security of CRYSTALS-Dilithium in the quantum random oracle model.md",
-      "bytes": 85286,
-      "sha256": "c35a89f8803324ee540bc6101d76f4961e39d8d365fca41ef6cfb8a23d4a9df3"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/036_Generalized LRS Estimator for Min-entropy Estimation - arXiv.md",
-      "bytes": 54765,
-      "sha256": "afb44e11626fcbcb7ce0a07cbe028c7abbb4359624dbb907b9a12db44a7bc943"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/037_Guidance for Migration to Composite, Dual, or PQC Authentication - IETF.md",
-      "bytes": 51479,
-      "sha256": "88dbcee9293c353696b4b320871af2902ed82f1ec9da66e852edce37b6c9b3dc"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/039_HYBRID CYBER DECEPTION FRAMEWORK FOR PROACTIVE AND INTELLIGENT NETWORK.md",
-      "bytes": 53150,
-      "sha256": "52a7355a1dd90ad26314ce5778d4e0b59c528cd0b81cf44a5c08cc1ecc8dd085"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/042_Hybrid Post-Quantum Cryptography and Ethereum Signatures_ A Comprehensive Perfor.md",
-      "bytes": 61760,
-      "sha256": "15a6a18efb6d70fc8b0ee02f62818638f897f202123e8e34c18bef048ff83ffd"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/043_Impact of post-quantum signatures on blockchain and DLT systems - CEUR-WS.org.md",
-      "bytes": 30185,
-      "sha256": "32113998e989c68151526afd25795976497e485b735594721f3c4479f84065df"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/045_Inside NIST's PQC_ Kyber, Dilithium, and SPHINCS+.md",
-      "bytes": 78536,
-      "sha256": "918cfbb9e68cd14afef5ee6c56eba97254e47b32e5dd6fd47e5b56d9e78f7e31"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/047_Kuperberg's Algorithm and its Impact on Post-Quantum Cryptography (PQC).md",
-      "bytes": 32445,
-      "sha256": "e71a03451e96a78be2fbf639f5fe797cb3c2761a8199029ec55bbb00eec0268f"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/050_Lattice-based cryptography in the quantum era_ a survey - Redalyc.md",
-      "bytes": 40115,
-      "sha256": "1241a076c0add98c5c8b68abe3335f5a64d76a8dcdcfecc0d4099f8da83eb8c4"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/052_ML-DSA y firma PQ_ Lo que necesita saber _ Consultoría de cifrado - Encryption C.md",
-      "bytes": 41747,
-      "sha256": "6b2dda74a1b0833ba4445dd2812dace4b347eaaecabe307010f28ba30e152d55"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/055_Module-Lattice-Based Digital Signature Standard _ FIPS 204 _ NIST Technical Seri.md",
-      "bytes": 153066,
-      "sha256": "c489d47daab4d7256b8aa3a5dcceb01d08c39815105fe86e5e833e3e9bd708c1"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/058_NIST Selects 9 Third-Round PQC Signature Candidates - PostQuantum.com.md",
-      "bytes": 33103,
-      "sha256": "20e44802bd6bc0fe7301804582774773a726e123df47043603d7d73be74257ee"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/060_Observations on NIST SP 800-90B entropy estimators.md",
-      "bytes": 52169,
-      "sha256": "adfa1f138d7b1d4cb812adfb8936bcd589ceb237de1583a7c606f6700a46215b"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/062_Post quantum cryptography for blockchain security using CRYSTALS-Dilithium authe.md",
-      "bytes": 13695,
-      "sha256": "496c839115b760e740a0eb5d410414fea98fd23fd2b2618a20a550d09928c035"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/066_Post-Quantum Cryptographic Algorithms - Simple search.md",
-      "bytes": 146744,
-      "sha256": "ed3a01e6acb2375ec75edae087141a1c6665e879716ecb99514b2e7c848e8721"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/067_Post-Quantum Cryptography and Blockchain _ Hedera Blog.md",
-      "bytes": 18233,
-      "sha256": "9157a878b015f6524c49dcaf43bb10c435ba7844ff66e91cf67309877712dbc9"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/070_Post-Quantum Ethereum_ Developer Migration Guide 2026 - thirdweb blog.md",
-      "bytes": 11972,
-      "sha256": "d97ad3866f3488781e20cc74639921b5dd3af05e6fe925451c44e9d3524479d0"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/071_Post-Quantum Financial Infrastructure Framework (PQFIF) - SEC.gov.md",
-      "bytes": 155498,
-      "sha256": "fd0e29697fdab01a57bfcce88b997eed4aafa0aae724d04ff7952373ee0b156b"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/072_Post-Quantum Lattice-Based Cryptography Implementations - University of Florida.md",
-      "bytes": 171142,
-      "sha256": "c13d477e5f4d5668eeca818f484bea99fae905152391d790f6b4960f9c271f33"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/073_Post-Quantum Transition in Blockchain Architectures_ A Systematic Review of Cros.md",
-      "bytes": 195838,
-      "sha256": "14adb3757e15c2822eb080babdc06260825a715039587191e6ce301c3d6d6bad"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/074_Post-Quantum Wallet Security on Ethereum_ What Developers Need to Know in 2026.md",
-      "bytes": 11015,
-      "sha256": "5a31445e6b0efa51c4fabfb45ce92127cf655f0951d75a0b8aa2d8c303c7b332"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/075_Post-quantum cryptography on Ethereum.md",
-      "bytes": 17579,
-      "sha256": "b35e6bbd7cff85bbeb5b2bf3f52464fcbc18ddf512f743629cd8336be846ad75"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/076_Project Leap_ quantum-proofing the financial system - Bank for International Set.md",
-      "bytes": 10009,
-      "sha256": "eaa38f44e63085ead14c8431f01093e0fb5d7d5528e714520661da37c6e332e1"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/077_Recommendation for the Entropy Sources Used for Random Bit Generation - NIST Tec.md",
-      "bytes": 204957,
-      "sha256": "b1fedca8091690c210af69df424b14c8b3237f174f765419386856a761790ccf"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/078_Revisiting Post-Quantum Fiat-Shamir - NSF PAR.md",
-      "bytes": 144889,
-      "sha256": "d5a8bd29a12066acf14565b79c09e5f4968d4c022be4762aa5e8b6634bd5ba6f"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/081_SP 800-90B Non-Proprietary Public Use Document for Kernel CPU Time Jitter RNG En.md",
-      "bytes": 11514,
-      "sha256": "5a957651afca5fee137e5aa695dd76020e50d215e593fce8ab8e5599b692d2d0"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/082_SP 800-90B Overview - NIST Computer Security Resource Center.md",
-      "bytes": 19082,
-      "sha256": "fa7d0e7e3e95d00390aff94fe21404daaa6e95de1f15d420bcb67fd497b035f3"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/085_Signal Protocol and Post-Quantum Ratchets.md",
-      "bytes": 35463,
-      "sha256": "2d0c9eb71949e09901cae88d5299c0b9e74562e03230b6745112b885fcfca8f6"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/086_Status Report on the Third Round of the NIST Post-Quantum Cryptography Standardi.md",
-      "bytes": 269515,
-      "sha256": "73bf4bf2b82d08652a64d0f2a89dc1faeea9511bec9ba0e0d5aad2cb444663ad"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/088_TRUST-Court_ Tamper-Resistant Records for Universal Secure Transparency in Digit.md",
-      "bytes": 108333,
-      "sha256": "6b8f13ed021b29c7192248b9579d9049a50770fa1b3eb44d6f8557a2d087e9d4"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/090_The Cost of Quantum Resistance_ A Hash-Based Commit–Reveal Alternative for Minim.md",
-      "bytes": 53346,
-      "sha256": "29a6f6f1e5497273d6081b23ef4a4f21bef5f14ca09fafd8a09a8674c93dff2b"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/091_The Hidden Subgroup Problem - arXiv.md",
-      "bytes": 239308,
-      "sha256": "84af945f65084c6f28be0905540a725f70715d775eeac22c60bf171ed8977b77"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/092_The Security Performance Analysis of Blockchain System Based on Post-Quantum Cry.md",
-      "bytes": 65391,
-      "sha256": "b0d042f8b07c229e78e87641067825266146e071ec06d1b1550708a98c15cb71"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/095_Unfolding Post-Quantum Cryptosystems_ CRYSTALS-Dilithium, McEliece, BIKE, and HQ.md",
-      "bytes": 191662,
-      "sha256": "1b705305606c2389ad42684acbfb6c2197d21d41b87fc7515b3537249cc977fe"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/096_What Is Shor's Algorithm_ The Quantum Threat Explained - PostQuantum.com.md",
-      "bytes": 11246,
-      "sha256": "720644b231c221faa23ab6a5b1f59c8418ba8bd41fafebf4862a756a1fbc03cf"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/098_What is lattice-based cryptography_ _ Sectigo® Official.md",
-      "bytes": 139911,
-      "sha256": "7abfeb30b26ecfbffc1b999574fcb3bf54b37f44a152e83273e50ff0b9b84752"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/099_Worst-Case to Average-Case Reductions for Module Lattices.md",
-      "bytes": 109187,
-      "sha256": "4047615bd8eed8f6a751191712be0437851bb58d0df1b3b3add8188b180413e4"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/101_ZK-ACE_ Identity-Centric Zero-Knowledge Authorization for Post-Quantum Blockchai.md",
-      "bytes": 109943,
-      "sha256": "ec463cafa52fa0416eb70dc96bbd3db9b66b73f09aa025dec0e36dc5f48da31c"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/104_Zero-knowledge rollups _ ethereum.org.md",
-      "bytes": 32222,
-      "sha256": "cef4638c0f1ee4cfa53045c4ee5d6a89eeb00b6354605dd64357ca0dd3d744d8"
-    },
-    {
-      "archivo": "Documentos/05-Estado-del-Arte/Papers-y-Articulos/107_a subexponential-time quantum algorithm for the dihedral hidden subgroup problem.md",
-      "bytes": 50771,
-      "sha256": "47fd9a7d3e2c32b1b00865d2dd0256b8c2540a195f2bca318061133f12d1ae3f"
     },
     {
       "archivo": "Documentos/05-Estado-del-Arte/Resumenes-y-Matriz/Matriz-Trazabilidad-TG2.md",
@@ -49421,6 +49131,21 @@
       "sha256": "14e504d709a70debfd2c43f84e787904080770bc151b3bfa672abf1137fc609a"
     },
     {
+      "archivo": "Documentos/06-Evidencia-TG2/2026-12-01/Actualizacion-Estado-del-Arte/fuentes.json",
+      "bytes": 8490,
+      "sha256": "7d33695987a138c4b98e65ea58563cf6945189b4d85c5e2729ad104db70ce25e"
+    },
+    {
+      "archivo": "Documentos/06-Evidencia-TG2/2026-12-01/formato-manuscrito.json",
+      "bytes": 4711,
+      "sha256": "29375c6180925b513df2e5cc549e1f544bcc16a679f61b8f5b32e97f37287745"
+    },
+    {
+      "archivo": "Documentos/06-Evidencia-TG2/2026-12-01/revision-exportacion.json",
+      "bytes": 3385,
+      "sha256": "f4f1f58112d73d2e3854632723cec80d4e32c6f989594e1d4563c9f48883c01a"
+    },
+    {
       "archivo": "Documentos/06-Evidencia-TG2/README.md",
       "bytes": 26408,
       "sha256": "b88a677dc89d245f2f2d5e9a895722908f737c00bd39d00b828e1df3dd0ad73c"
@@ -49432,23 +49157,23 @@
     },
     {
       "archivo": "Documentos/07-Paper-Lean-Rust/main-es.pdf",
-      "bytes": 766391,
-      "sha256": "56e3435f6b48135b80c97302f85d4e34393a809bc5f0bf7ac5d946e43a7b64b0"
+      "bytes": 770913,
+      "sha256": "96b784e3f9252dbd30a54a4062c2773144c4d060c2af0823dd48a545ef04c835"
     },
     {
       "archivo": "Documentos/07-Paper-Lean-Rust/main-es.tex",
-      "bytes": 37898,
-      "sha256": "ce5cdd7517041749334b661be692fe327989c7a35abb3d3844d8070c8aae4264"
+      "bytes": 39717,
+      "sha256": "c69453318195634b4f373d1f8d57086e37f985b49e07cb253c152a5d6401b724"
     },
     {
       "archivo": "Documentos/07-Paper-Lean-Rust/main.pdf",
-      "bytes": 740119,
-      "sha256": "9c495d36f331cfedd3dc35f5f5f6e1dcfc1abae3417884d0767cc0a24c1bb9bb"
+      "bytes": 744497,
+      "sha256": "2f50bfa07fa491d9f46a5b7157f050fefd1bd79e8702f30098fafa6d0ad160e3"
     },
     {
       "archivo": "Documentos/07-Paper-Lean-Rust/main.tex",
-      "bytes": 37610,
-      "sha256": "9b648bbaa996363cbf841738cbca33db063822ef6244589b24c3dafac0950cce"
+      "bytes": 39271,
+      "sha256": "95df9eee1294b6295fd66d0d837e0848339d0e60dc1363053446fb14f898eb00"
     },
     {
       "archivo": "Documentos/media/image1.png",
@@ -49462,13 +49187,13 @@
     },
     {
       "archivo": "PENDIENTES.md",
-      "bytes": 44623,
-      "sha256": "5ecd6f15f47f262f67f8904b90e608a2e6fa83e9e3f98d165d4bc26348d22097"
+      "bytes": 45464,
+      "sha256": "95d0e152c4b05e8a22719654a15d70c494539a48e1e4145a1c8ea900f6bc61ad"
     },
     {
       "archivo": "README.md",
-      "bytes": 7542,
-      "sha256": "96f020272d5e0ecac5ac11427e09fa9ffcb526bf311c61c4ce666f7861a78813"
+      "bytes": 7632,
+      "sha256": "da320bbf62e5189d06b6716ba97b84d866e14eb2156c5b51ba039760c084f47c"
     },
     {
       "archivo": "RUTA_DE_ESTUDIO.md",

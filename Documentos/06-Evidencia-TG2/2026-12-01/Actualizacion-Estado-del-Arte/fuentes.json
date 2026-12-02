@@ -1,0 +1,132 @@
+{
+  "fecha": "2026-12-01",
+  "alcance": "Actualización bibliográfica del estado del arte del manuscrito y del artículo. No cambia objetivos, fórmulas, teoremas, código Rust, fuentes Lean ni conteos de pruebas.",
+  "metodo": "Búsqueda bibliográfica y consulta directa de cada fuente en la fecha indicada. Las cifras incorporadas al texto se tomaron de la página primaria cuando estuvo disponible; las fuentes secundarias se identifican como tales.",
+  "archivos_modificados": [
+    "Documentos/01-Manuscrito/Capitulos/Cap1-Introduccion.md",
+    "Documentos/01-Manuscrito/Capitulos/Cap2-Marco-Teorico.md",
+    "Documentos/01-Manuscrito/Capitulos/Cap3-Diseno-Arquitectura.md",
+    "Documentos/01-Manuscrito/Capitulos/Cap5-Gestion-Claves.md",
+    "Documentos/01-Manuscrito/Capitulos/Cap6-Validacion-Formal.md",
+    "Documentos/01-Manuscrito/Capitulos/_tesis-bibliografia.md",
+    "Documentos/07-Paper-Lean-Rust/main.tex",
+    "Documentos/07-Paper-Lean-Rust/main-es.tex"
+  ],
+  "salidas_regeneradas": {
+    "manuscrito": "Markdown, Word (130 páginas, 34 tablas, 668 ecuaciones nativas) y PDF (115 páginas); ver formato-manuscrito.json y revision-exportacion.json en esta misma fecha.",
+    "articulo": "main.pdf y main-es.pdf con pdflatex (MiKTeX), dos pasadas cada uno; 6 páginas, 20 referencias, sin citas ni referencias indefinidas."
+  },
+  "fuentes": [
+    {
+      "clave": "Ant-Lat26",
+      "url": "https://github.com/anthropics/formal-math/blob/main/lattices/README.md",
+      "tipo": "primaria (repositorio)",
+      "verificado": "Cuatro artículos con formalización Lean 4. Artículo principal: 'Galactic quasi-polynomial quantum algorithms for integral and module lattices'. Versión de búsqueda de Module-LWE en tiempo cuasi-polinómico para rango fijo, grados grandes, módulos sobre una cota polinómica y casi todas las matrices cuadradas. Frase del repositorio: los resultados son asintóticos y los algoritmos no son prácticos para los parámetros de ML-KEM y ML-DSA.",
+      "uso": "Secciones 2.3, 2.7 y 6.4.3",
+      "limites": "Publicado el 30 de noviembre de 2026, sin revisión por pares a la fecha. No se leyeron los PDF de los artículos. El archivo docs/departures.md del repositorio no estuvo disponible al consultarlo."
+    },
+    {
+      "clave": "Ant-HAWK26",
+      "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses",
+      "url_complementaria": "https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/2r2u6SbHun4",
+      "tipo": "primaria",
+      "verificado": "Publicado el 28 de julio de 2026. HAWK-256 de unas 2^64 a 2^38 operaciones; el anuncio del foro indica reducción a SVP en dimensión n/2+1 y HAWK-512 de 2^150 a 2^108 en el modelo de conteo de puertas, y que no afecta a Falcon ni a ML-DSA.",
+      "uso": "Sección 2.4",
+      "limites": "El mensaje de retiro del foro no se pudo visualizar completo; el retiro se toma del registro de la página del NIST."
+    },
+    {
+      "clave": "NIST-R3-26",
+      "url": "https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures",
+      "url_complementaria": "https://csrc.nist.gov/News/2026/nist-advances-9-candidates-to-the-3rd-round-of-pqc",
+      "tipo": "primaria",
+      "verificado": "Nueve candidatos anunciados el 14 de mayo de 2026 (FAEST, HAWK, MAYO, MQOM, QR-UOV, SDitH, SNOVA, SQIsign, UOV), criterios en NIST IR 8610. HAWK, único candidato reticular, figura como retirado por su equipo.",
+      "uso": "Sección 2.4",
+      "limites": "La página no indica la fecha del retiro; julio de 2026 corresponde al anuncio del ataque y al hilo del foro."
+    },
+    {
+      "clave": "BZG+26",
+      "url": "https://eprint.iacr.org/2026/625",
+      "url_complementaria": "https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations-2/",
+      "tipo": "primaria",
+      "verificado": "Nueve autores (Google, UC Berkeley, Ethereum Foundation, Stanford). A lo sumo 1200 cúbits lógicos y 90 millones de Toffoli, o 1450 y 70 millones; menos de medio millón de cúbits físicos con error 10^-3, en minutos; validación con prueba de conocimiento cero. PRX Quantum 7, 031001 (2026), DOI 10.1103/j3xf-bw18.",
+      "uso": "Secciones 1.2 y 2.7"
+    },
+    {
+      "clave": "HTY+26",
+      "url": "https://eprint.iacr.org/2026/1916",
+      "tipo": "primaria (preimpresión)",
+      "verificado": "Catorce autores de IonQ. Unos 1450 cúbits lógicos, 4·10^7 Toffoli, 19 397 cúbits físicos, unos 25,7 días.",
+      "uso": "Secciones 1.2 y 2.7"
+    },
+    {
+      "clave": "CS25",
+      "url": "https://eprint.iacr.org/2025/2046",
+      "tipo": "primaria (preimpresión)",
+      "verificado": "Refuta las conjeturas hasta la capacidad de BCIKS20 (correlación), WHIR (correlación mutua) y DEEP-FRI (decodificación por listas).",
+      "uso": "Sección 2.7, bibliografía [BSCIKS20] y artículo"
+    },
+    {
+      "clave": "KKH26",
+      "url": "https://eprint.iacr.org/2026/782",
+      "tipo": "primaria (preimpresión)",
+      "verificado": "Contraejemplo para códigos Reed-Solomon sobre subgrupos multiplicativos de cuerpos primos, a distancia Θ(1/log n) de la capacidad.",
+      "uso": "Sección 2.7, bibliografía [BSCIKS20] y artículo"
+    },
+    {
+      "clave": "Mar26",
+      "url": "https://arxiv.org/abs/2608.01965",
+      "tipo": "primaria (preimpresión, versión 3 del 26 de noviembre de 2026)",
+      "verificado": "Solidez acotada por consultas de un protocolo tipo STARK en Isabelle/HOL, ROM clásico con valores en el cuerpo; excluye conocimiento cero, extracción, consultas cuánticas y corrección de una implementación desplegada.",
+      "uso": "Sección 2.7 y artículo"
+    },
+    {
+      "clave": "ZkLin26",
+      "url": "https://github.com/math-inc/ZKLinalg",
+      "tipo": "primaria (repositorio)",
+      "verificado": "Teorema Lean de solidez de FRI con parámetros concretos y error menor que 2^-79, siguiendo a Evans y Angeris (IACR ePrint 2023/1478).",
+      "uso": "Sección 2.7 y artículo",
+      "limites": "El repositorio no indica fecha de publicación."
+    },
+    {
+      "clave": "KCT26",
+      "url": "https://arxiv.org/abs/2605.30106",
+      "tipo": "primaria (taller AIMACS de CAV 2026)",
+      "verificado": "Extracción a Lean 4 de Rust criptográfico de producción con Charon/Aeneas o Hax: plegado FRI y aritmética de cuerpo de Plonky3, inclusión Merkle de RISC Zero; proyecto de verificación zkEVM de la Ethereum Foundation.",
+      "uso": "Sección 2.7 y artículo"
+    },
+    {
+      "clave": "BD26",
+      "url": "https://eprint.iacr.org/2026/2643",
+      "tipo": "primaria (preimpresión)",
+      "verificado": "Una traza del desempaquetado de la clave secreta, ML-DSA-65 optimizado en ARM Cortex-M4, 99 % de éxito con enumeración de 2^70.",
+      "uso": "Secciones 2.7 y 5.6.5"
+    },
+    {
+      "clave": "ZHC+26",
+      "url": "https://eprint.iacr.org/2026/1904",
+      "tipo": "primaria (ACM CCS 2026)",
+      "verificado": "Cuatro trazas de la firma contra ML-DSA-87 sin protección; a lo sumo 90 contra enmascaramiento de primer orden.",
+      "uso": "Secciones 2.7 y 5.6.5"
+    },
+    {
+      "clave": "Anza-QG26",
+      "url": "https://www.anza.xyz/blog/quantumglow-will-solana%E2%80%99s-performance-survive-quantum-computing",
+      "tipo": "primaria",
+      "verificado": "Autores Kniep, Sliwinski y Wattenhofer; cuerpo fechado el 30 de julio de 2026; detalle en la sección 5 del documento técnico de Alpenglow v1.2.",
+      "uso": "Sección 2.7",
+      "limites": "Los metadatos de la página indican otra fecha de publicación; se usa la del cuerpo, que coincide con fuentes secundarias."
+    },
+    {
+      "clave": "Decrypt26",
+      "url": "https://decrypt.co/381484/solana-alpenglow-goes-live-in-most-ambitious-upgrade-since-ethereums-merge",
+      "tipo": "secundaria (nota periodística)",
+      "verificado": "Activación de Alpenglow en mainnet-beta el 21 de octubre de 2026, slot 459 653 000, atribuida a Anza.",
+      "uso": "Secciones 2.7 y 3.9",
+      "limites": "No se localizó el anuncio primario de Anza; el texto lo identifica como fuente periodística."
+    }
+  ],
+  "sin_cambio": {
+    "FIPS 206": "Sin borrador público localizado en fuentes consultadas; se conserva la redacción 'estandarización en curso' con la consulta del 12 de octubre.",
+    "Ethereum": "Sin cambio confirmado en EIP-8141 ni en la fecha de Hegotá; se conserva la redacción del 12 de octubre."
+  }
+}

@@ -32,6 +32,8 @@ La seguridad práctica se apoya en dos problemas promedio sobre **retículos de 
 
 CRYSTALS-Dilithium y su estándar ML-DSA emplean Fiat–Shamir con abortos [Lyu09, Lyu12]. El capítulo 6 identifica MLWE, SelfTargetMSIS y MSIS, así como las condiciones de las reducciones de peor caso. La correspondencia de distribuciones y parámetros es parte de la obligación de validación; no se atribuye una cadena concreta completa al prototipo a partir de esas definiciones expositivas.
 
+La dureza cuántica de estos problemas es una conjetura. En noviembre de 2026 se publicó un algoritmo cuántico asintótico para la versión de búsqueda de Module-LWE con rango fijo y grado del anillo grande; el propio repositorio que lo publica declara que no es práctico para los parámetros de ML-DSA [Ant-Lat26]. La sección 6.4.3 lo sitúa frente a los supuestos de esta tesis.
+
 ## 2.4 El panorama PQC y la estandarización NIST
 
 El NIST estandarizó en 2024 los primeros esquemas post-cuánticos, con un cuarto en camino:
@@ -46,6 +48,8 @@ El NIST estandarizó en 2024 los primeros esquemas post-cuánticos, con un cuart
 | FIPS 206 | FN-DSA (Falcon) | firma reticular (NTRU) | estandarización en curso [NIST-PQC26] |
 
 Estos esquemas difieren en sus compromisos (tamaño de firma, conservadurismo, facilidad de implementación). El **Capítulo 4, sección 4.6** desarrolla la comparativa y justifica la elección de Dilithium para NEXUS frente a Falcon (firma menor) y a los esquemas hash-based (más conservadores).
+
+El NIST mantiene además un proceso de firmas adicionales para diversificar los supuestos de seguridad. En mayo de 2026 avanzaron nueve candidatos a su tercera ronda [NIST-R3-26]. El único basado en retículos, HAWK, fue retirado por su equipo en julio de 2026, después de la publicación de un ataque de recuperación de clave que reduce el problema a SVP en dimensión $n/2+1$ y baja el costo estimado de HAWK-512 de $2^{150}$ a $2^{108}$ [Ant-HAWK26]. El ataque explota la estructura propia de HAWK; según su anuncio, no afecta a Falcon ni a ML-DSA. El episodio muestra que un candidato puede caer durante la evaluación y respalda la preferencia por un esquema ya estandarizado.
 
 ## 2.5 Aleatoriedad, entropía y derivación de claves
 
@@ -62,11 +66,14 @@ La coherencia del diseño exige que la capa de pruebas tenga garantías compatib
 
 ## 2.7 Estado del arte y posicionamiento de NEXUS
 
-Los sistemas blockchain poscuánticos constituyen un área de investigación [Yang23]. Las referencias de diseño analizadas incluyen dos líneas de preparación, consultadas en fuentes primarias el 12 de octubre de 2026:
+Los sistemas blockchain poscuánticos constituyen un área de investigación [Yang23]. Las referencias de diseño analizadas incluyen dos líneas de preparación, consultadas en fuentes primarias el 12 de octubre de 2026 y actualizadas el 1 de diciembre de 2026:
 
 - **Ethereum.** Su hoja de ruta plantea firmas hash-based y agregación por pruebas dentro del programa Lean Ethereum. Los hitos publicados son objetivos de migración, no una afirmación de que la transición completa esté operativa [Eth-PQ26].
-- **Solana.** Anza estudia Falcon y las modificaciones necesarias para incorporar firmas poscuánticas. Esa preparación no acredita una adopción completa en producción [Anza-PQ26].
-- **Custodia de claves.** Conservar la semilla permite regenerar claves ML-DSA, por lo que su protección forma parte del modelo. R5 distingue tamaño serializado, representaciones en memoria y política de residencia (sección 5.6). Las propuestas de atestación y señuelos quedan como trabajo futuro complementario; el corpus bibliográfico no demuestra la inexistencia de otras soluciones ni garantiza indistinguibilidad del sistema propuesto.
+- **Solana.** Anza estudia Falcon y las modificaciones necesarias para incorporar firmas poscuánticas [Anza-PQ26]. Su nuevo consenso, Alpenglow, se activó en mainnet-beta el 21 de octubre de 2026 [Decrypt26], y Anza publicó Quantumglow, un diseño de investigación que sustituye las primitivas de curva elíptica de Alpenglow por alternativas poscuánticas [Anza-QG26]. Esa preparación no acredita una adopción completa de firmas poscuánticas en producción.
+- **Magnitud de la amenaza.** Las estimaciones de recursos de 2026 para el logaritmo discreto en curvas de 256 bits, una de ellas firmada con investigadores de la Ethereum Foundation, se resumen en la sección 1.2 [BZG+26; HTY+26].
+- **Verificación formal de argumentos basados en FRI.** Existen una formalización en Lean 4 de la solidez de FRI con parámetros concretos [ZkLin26], una formalización en Isabelle/HOL de un protocolo tipo STARK con solidez acotada por consultas en un ROM clásico [Mar26] y una cadena de herramientas que extrae a Lean 4 componentes de verificadores Rust de producción, como el plegado FRI de Plonky3 [KCT26]. La formalización de la sección 6.7.9 se distingue por su objeto: el verificador de bytes de NEXUS, con su lector canónico, la tabla ROM compartida, el trabajo del nonce y el selector acotado. No demuestra la equivalencia universal con el ejecutable Rust, problema que la tercera línea aborda para otros sistemas.
+- **Supuestos de dureza.** Las conjeturas de brechas de proximidad «hasta la capacidad» para códigos Reed–Solomon, usadas para fijar parámetros de FRI, fueron refutadas [CS25; KKH26]. La cota mecanizada de la sección 6.7.9 no las usa como hipótesis, y la tesis no acredita una cifra de bits basada en ellas. En retículos, el resultado cuántico asintótico de noviembre de 2026 para Module-LWE se discute en la sección 6.4.3 [Ant-Lat26].
+- **Custodia de claves.** Conservar la semilla permite regenerar claves ML-DSA, por lo que su protección forma parte del modelo. R5 distingue tamaño serializado, representaciones en memoria y política de residencia (sección 5.6). Los ataques de canal lateral contra ML-DSA publicados en 2026 añaden una limitación a la política de reexpansión (sección 5.6.5) [BD26; ZHC+26]. Las propuestas de atestación y señuelos quedan como trabajo futuro complementario; el corpus bibliográfico no demuestra la inexistencia de otras soluciones ni garantiza indistinguibilidad del sistema propuesto.
 
 **Posicionamiento.** NEXUS aporta una síntesis de arquitectura, firmas y gestión de claves para sistemas en general. La comparación externa contextualiza las decisiones; las garantías del prototipo dependen de la correspondencia, derivaciones y evidencia propias de los capítulos 5 y 6. Coincidir con una hoja de ruta no valida la seguridad ni la ejecución del sistema completo.
 
@@ -92,4 +99,10 @@ Este capítulo estableció: el contexto de capas L1/L2 (sección 2.1), la amenaz
 - [RFC9881] J. Massimo, P. Kampanakis, S. Turner, B. Westerbaan. *RFC 9881: Internet X.509 PKI — Algorithm Identifiers for ML-DSA*. IETF, 2025.
 - [JR13] A. Juels, R. L. Rivest. *Honeywords: Making Password-Cracking Detectable*. ACM CCS 2013.
 - [US10521584] N. Sharifi Mehr (Amazon Technologies). *Computer Threat Analysis Service*. Patente US 10,521,584 B1, 2019.
+- [Ant-Lat26] Anthropic. *Four papers on lattices: a Lean 4 formalization*. 2026. · [Ant-HAWK26] Anthropic. *Discovering cryptographic weaknesses with Claude*. 2026. · [NIST-R3-26] NIST. *Round 3 Additional Signatures*. 2026.
+- [BZG+26] R. Babbush et al. *Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities*. PRX Quantum, 2026. · [HTY+26] T. Häner et al. IACR ePrint 2026/1916.
+- [CS25] E. Crites, A. Stewart. *On Reed–Solomon Proximity Gaps Conjectures*. 2025. · [KKH26] D. Krachun, S. Kazanin, U. Haböck. *Failure of proximity gaps close to capacity*. 2026.
+- [ZkLin26] Math Inc. *ZkLinalg*. 2026. · [Mar26] D. Marmsoler. *Isabelle/STARK*. 2026. · [KCT26] N. Klaus, J. Conejero, P. Tolmach. *A Rust-to-Lean Verification Pipeline*. 2026.
+- [BD26] L. Backlund, E. Dubrova. IACR ePrint 2026/2643. · [ZHC+26] Y. Zhao et al. ACM CCS 2026.
+- [Anza-QG26] Q. Kniep, K. Sliwinski, R. Wattenhofer. *Quantumglow*. Anza, 2026. · [Decrypt26] Decrypt. *Solana Alpenglow Goes Live*. 2026 (fuente periodística).
 - Puffer Finance. *Secure-Signer / RAVe* (claves de validador en SGX + atestación on-chain), 2023–2025; Flashbots. *Rollup-Boost* (builder de L2 en TEE, Unichain), 2025.

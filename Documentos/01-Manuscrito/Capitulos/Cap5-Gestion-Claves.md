@@ -186,6 +186,8 @@ El borrador de Connolly reconoce regeneración y caché según necesidad [Connol
 
 El aporte defendible de NEXUS es la comparación reproducible de dos rutas de firma, el inventario de representaciones y un modelo que separa residencia y compromiso. La búsqueda es exploratoria, con consultas y límites registrados en el informe R5; no demuestra prioridad de la idea, inexistencia de soluciones similares ni novedad matemática de bytes por tiempo. La protección efectiva sigue condicionada a la custodia y al modelo del atacante.
 
+**Canales laterales.** La política de reexpansión convierte la expansión de la clave desde la semilla, que en el uso habitual se ejecuta una vez, en una operación repetida en cada firma. Cada repetición procesa los mismos secretos y puede ofrecer otra observación a un adversario con acceso a canales laterales. Los ataques publicados en 2026 recuperan la clave de ML-DSA-65 desde una sola traza del desempaquetado de la clave secreta en un microcontrolador [BD26], y la de ML-DSA-87 con cuatro trazas de la firma sin protección o a lo sumo 90 con enmascaramiento de primer orden [ZHC+26]. En NEXUS el desempaquetado ocurre en ambas rutas, porque la variante cacheada también deserializa la clave en cada firma (sección 5.6.1); la reexpansión añade la expansión desde la semilla. Ninguno de esos trabajos evalúa la reexpansión por firma, y esta tesis tampoco la evalúa frente a canales laterales, que el modelo de amenaza deja fuera (sección 1.2). Una comparación completa de ambas políticas debe incluir este costo además del temporal.
+
 ---
 
 ## 5.7 La tubería unificada
@@ -248,3 +250,5 @@ El Objetivo 3 cuenta con monitor, recuperación, rotación efectiva y registro l
 - [BRS22] J. W. Bos, J. Renes, A. Sprenkels. *Dilithium for Memory Constrained Devices*. AFRICACRYPT 2022.
 - [ADP18] M. R. Albrecht, A. Deo, K. G. Paterson. *Cold Boot Attacks on Ring and Module LWE Keys Under the NTT*. IACR TCHES, 2018.
 - [Sawa25] Y. Sawa et al. *Analysis of Encryption Key Zeroization from a System-Wide Perspective*. ACSAC 2025.
+- [BD26] L. Backlund, E. Dubrova. *Non-profiled Single-Trace ML-DSA Secret Key Recovery by Horizontal Distribution Analysis*. IACR ePrint 2026/2643.
+- [ZHC+26] Y. Zhao, D. He, W. Cheng, Y. Liu, J. Ming, Y. Zhou. *When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA Implementation*. ACM CCS 2026.

@@ -179,6 +179,8 @@ Una validación de seguridad requiere un modelo de amenaza **preciso**. NEXUS di
 
 **(B) Amenaza a la autenticación (el foco de NEXUS).** Una clave pública clásica expuesta permite a un adversario con capacidad cuántica suficiente aplicar Shor a los problemas de factorización o logaritmo discreto y falsificar firmas. NEXUS estudia la sustitución de ECDSA por ML-DSA, derivado de CRYSTALS-Dilithium (Cap. 4). La validación de sus fundamentos y las obligaciones para obtener una garantía concreta de la implementación se presentan en la sección 6.4; el funcionamiento de la API no constituye por sí solo una prueba de inforjabilidad.
 
+**Magnitud estimada de la amenaza (B).** Las estimaciones de recursos publicadas en 2026 sitúan el logaritmo discreto en curvas de 256 bits, base de ECDSA sobre secp256k1, en circuitos de unos 1200 a 1450 cúbits lógicos y entre 70 y 90 millones de puertas Toffoli. Con hardware superconductor de tasa de error $10^{-3}$, investigadores de Google, la Ethereum Foundation y Stanford estiman menos de medio millón de cúbits físicos y una ejecución de minutos [BZG+26]. Un análisis independiente para iones atrapados estima 19 397 cúbits físicos y unos 26 días [HTY+26]. Son estimaciones de recursos para máquinas tolerantes a fallos que aún no existen, no demostraciones de un ataque. Aun así, una ejecución de minutos vuelve relevante la ventana entre la difusión de una transacción que revela la clave pública y su confirmación (véase la mitigación complementaria más abajo).
+
 **Adversario.** El análisis de las firmas considera los modelos clásicos y cuánticos de las reducciones citadas, incluido QROM cuando corresponde a R1. Para AIR/FRI se distingue la derivación interactiva ideal de la cota demostrada para el verificador matemático en ROM clásico (secciones 6.7.8–6.7.9); su extensión QROM completa permanece como trabajo futuro (sección 6.7.10). Los canales laterales, fallos de implementación y el consenso operativo quedan fuera de esta validación; el diseño asume las condiciones de consenso de la sección 3.10.
 
 **Mitigación complementaria de la exposición.** Derivar la dirección como $H(pk)$ evita mostrar directamente la clave pública mientras no se revele por otro canal. Esta condición deja de cumplirse cuando la transacción transmite la clave. La protección depende también de la resistencia de preimagen del hash y del protocolo de uso; no garantiza que la clave sea irrecuperable ni sustituye una firma post-cuántica. El modelo de identidad estable y claves por época se desarrolla en la sección 3.6.
@@ -284,6 +286,8 @@ La seguridad práctica se apoya en dos problemas promedio sobre **retículos de 
 
 CRYSTALS-Dilithium y su estándar ML-DSA emplean Fiat–Shamir con abortos [Lyu09, Lyu12]. El capítulo 6 identifica MLWE, SelfTargetMSIS y MSIS, así como las condiciones de las reducciones de peor caso. La correspondencia de distribuciones y parámetros es parte de la obligación de validación; no se atribuye una cadena concreta completa al prototipo a partir de esas definiciones expositivas.
 
+La dureza cuántica de estos problemas es una conjetura. En noviembre de 2026 se publicó un algoritmo cuántico asintótico para la versión de búsqueda de Module-LWE con rango fijo y grado del anillo grande; el propio repositorio que lo publica declara que no es práctico para los parámetros de ML-DSA [Ant-Lat26]. La sección 6.4.3 lo sitúa frente a los supuestos de esta tesis.
+
 ## 2.4 El panorama PQC y la estandarización NIST
 
 El NIST estandarizó en 2024 los primeros esquemas post-cuánticos, con un cuarto en camino:
@@ -298,6 +302,8 @@ El NIST estandarizó en 2024 los primeros esquemas post-cuánticos, con un cuart
 | FIPS 206 | FN-DSA (Falcon) | firma reticular (NTRU) | estandarización en curso [NIST-PQC26] |
 
 Estos esquemas difieren en sus compromisos (tamaño de firma, conservadurismo, facilidad de implementación). El **Capítulo 4, sección 4.6** desarrolla la comparativa y justifica la elección de Dilithium para NEXUS frente a Falcon (firma menor) y a los esquemas hash-based (más conservadores).
+
+El NIST mantiene además un proceso de firmas adicionales para diversificar los supuestos de seguridad. En mayo de 2026 avanzaron nueve candidatos a su tercera ronda [NIST-R3-26]. El único basado en retículos, HAWK, fue retirado por su equipo en julio de 2026, después de la publicación de un ataque de recuperación de clave que reduce el problema a SVP en dimensión $n/2+1$ y baja el costo estimado de HAWK-512 de $2^{150}$ a $2^{108}$ [Ant-HAWK26]. El ataque explota la estructura propia de HAWK; según su anuncio, no afecta a Falcon ni a ML-DSA. El episodio muestra que un candidato puede caer durante la evaluación y respalda la preferencia por un esquema ya estandarizado.
 
 ## 2.5 Aleatoriedad, entropía y derivación de claves
 
@@ -314,11 +320,14 @@ La coherencia del diseño exige que la capa de pruebas tenga garantías compatib
 
 ## 2.7 Estado del arte y posicionamiento de NEXUS
 
-Los sistemas blockchain poscuánticos constituyen un área de investigación [Yang23]. Las referencias de diseño analizadas incluyen dos líneas de preparación, consultadas en fuentes primarias el 12 de octubre de 2026:
+Los sistemas blockchain poscuánticos constituyen un área de investigación [Yang23]. Las referencias de diseño analizadas incluyen dos líneas de preparación, consultadas en fuentes primarias el 12 de octubre de 2026 y actualizadas el 1 de diciembre de 2026:
 
 - **Ethereum.** Su hoja de ruta plantea firmas hash-based y agregación por pruebas dentro del programa Lean Ethereum. Los hitos publicados son objetivos de migración, no una afirmación de que la transición completa esté operativa [Eth-PQ26].
-- **Solana.** Anza estudia Falcon y las modificaciones necesarias para incorporar firmas poscuánticas. Esa preparación no acredita una adopción completa en producción [Anza-PQ26].
-- **Custodia de claves.** Conservar la semilla permite regenerar claves ML-DSA, por lo que su protección forma parte del modelo. R5 distingue tamaño serializado, representaciones en memoria y política de residencia (sección 5.6). Las propuestas de atestación y señuelos quedan como trabajo futuro complementario; el corpus bibliográfico no demuestra la inexistencia de otras soluciones ni garantiza indistinguibilidad del sistema propuesto.
+- **Solana.** Anza estudia Falcon y las modificaciones necesarias para incorporar firmas poscuánticas [Anza-PQ26]. Su nuevo consenso, Alpenglow, se activó en mainnet-beta el 21 de octubre de 2026 [Decrypt26], y Anza publicó Quantumglow, un diseño de investigación que sustituye las primitivas de curva elíptica de Alpenglow por alternativas poscuánticas [Anza-QG26]. Esa preparación no acredita una adopción completa de firmas poscuánticas en producción.
+- **Magnitud de la amenaza.** Las estimaciones de recursos de 2026 para el logaritmo discreto en curvas de 256 bits, una de ellas firmada con investigadores de la Ethereum Foundation, se resumen en la sección 1.2 [BZG+26; HTY+26].
+- **Verificación formal de argumentos basados en FRI.** Existen una formalización en Lean 4 de la solidez de FRI con parámetros concretos [ZkLin26], una formalización en Isabelle/HOL de un protocolo tipo STARK con solidez acotada por consultas en un ROM clásico [Mar26] y una cadena de herramientas que extrae a Lean 4 componentes de verificadores Rust de producción, como el plegado FRI de Plonky3 [KCT26]. La formalización de la sección 6.7.9 se distingue por su objeto: el verificador de bytes de NEXUS, con su lector canónico, la tabla ROM compartida, el trabajo del nonce y el selector acotado. No demuestra la equivalencia universal con el ejecutable Rust, problema que la tercera línea aborda para otros sistemas.
+- **Supuestos de dureza.** Las conjeturas de brechas de proximidad «hasta la capacidad» para códigos Reed–Solomon, usadas para fijar parámetros de FRI, fueron refutadas [CS25; KKH26]. La cota mecanizada de la sección 6.7.9 no las usa como hipótesis, y la tesis no acredita una cifra de bits basada en ellas. En retículos, el resultado cuántico asintótico de noviembre de 2026 para Module-LWE se discute en la sección 6.4.3 [Ant-Lat26].
+- **Custodia de claves.** Conservar la semilla permite regenerar claves ML-DSA, por lo que su protección forma parte del modelo. R5 distingue tamaño serializado, representaciones en memoria y política de residencia (sección 5.6). Los ataques de canal lateral contra ML-DSA publicados en 2026 añaden una limitación a la política de reexpansión (sección 5.6.5) [BD26; ZHC+26]. Las propuestas de atestación y señuelos quedan como trabajo futuro complementario; el corpus bibliográfico no demuestra la inexistencia de otras soluciones ni garantiza indistinguibilidad del sistema propuesto.
 
 **Posicionamiento.** NEXUS aporta una síntesis de arquitectura, firmas y gestión de claves para sistemas en general. La comparación externa contextualiza las decisiones; las garantías del prototipo dependen de la correspondencia, derivaciones y evidencia propias de los capítulos 5 y 6. Coincidir con una hoja de ruta no valida la seguridad ni la ejecución del sistema completo.
 
@@ -344,6 +353,12 @@ Este capítulo estableció: el contexto de capas L1/L2 (sección 2.1), la amenaz
 - [RFC9881] J. Massimo, P. Kampanakis, S. Turner, B. Westerbaan. *RFC 9881: Internet X.509 PKI — Algorithm Identifiers for ML-DSA*. IETF, 2025.
 - [JR13] A. Juels, R. L. Rivest. *Honeywords: Making Password-Cracking Detectable*. ACM CCS 2013.
 - [US10521584] N. Sharifi Mehr (Amazon Technologies). *Computer Threat Analysis Service*. Patente US 10,521,584 B1, 2019.
+- [Ant-Lat26] Anthropic. *Four papers on lattices: a Lean 4 formalization*. 2026. · [Ant-HAWK26] Anthropic. *Discovering cryptographic weaknesses with Claude*. 2026. · [NIST-R3-26] NIST. *Round 3 Additional Signatures*. 2026.
+- [BZG+26] R. Babbush et al. *Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities*. PRX Quantum, 2026. · [HTY+26] T. Häner et al. IACR ePrint 2026/1916.
+- [CS25] E. Crites, A. Stewart. *On Reed–Solomon Proximity Gaps Conjectures*. 2025. · [KKH26] D. Krachun, S. Kazanin, U. Haböck. *Failure of proximity gaps close to capacity*. 2026.
+- [ZkLin26] Math Inc. *ZkLinalg*. 2026. · [Mar26] D. Marmsoler. *Isabelle/STARK*. 2026. · [KCT26] N. Klaus, J. Conejero, P. Tolmach. *A Rust-to-Lean Verification Pipeline*. 2026.
+- [BD26] L. Backlund, E. Dubrova. IACR ePrint 2026/2643. · [ZHC+26] Y. Zhao et al. ACM CCS 2026.
+- [Anza-QG26] Q. Kniep, K. Sliwinski, R. Wattenhofer. *Quantumglow*. Anza, 2026. · [Decrypt26] Decrypt. *Solana Alpenglow Goes Live*. 2026 (fuente periodística).
 - Puffer Finance. *Secure-Signer / RAVe* (claves de validador en SGX + atestación on-chain), 2023–2025; Flashbots. *Rollup-Boost* (builder de L2 en TEE, Unichain), 2025.
 
 # Capítulo 3 — Diseño de la Arquitectura Dual-Chain
@@ -521,7 +536,7 @@ La concurrencia introduce varios productores, pero no determina un umbral univer
 
 El diseño busca finalidad determinista para confirmar operaciones y mantener registros consistentes. El **Finality Gadget** de referencia exige un quórum de peso estrictamente mayor que $2/3$, verificación de firmas y enlace de ascendencia. Con peso bizantino menor que $1/3$, dos quórums de ese tamaño tienen intersección honesta. Para excluir certificados incompatibles se requiere además que los participantes honestos respeten las reglas de voto y bloqueo del protocolo; el lema de intersección no demuestra por sí solo seguridad y vivacidad del consenso. Su implementación operativa permanece como trabajo futuro (sección 3.10).
 
-> **Validación externa y diseño a contrastar.** Solana **Alpenglow** (Votor + Rotor; testnet may-2026, mainnet ~finales 2026) reduce la finalidad de 12,8 s a **100–150 ms**: **Votor** finaliza en **una ronda** con ≥80 % del *stake* en línea (~100 ms) y en dos rondas al 60 % (~150 ms). Ethereum persigue **finalidad de un solo paso (SSF)** y ~4 s en Lean Consensus. NEXUS adopta como requisito una **finalidad determinista rápida** y contrasta su gadget con el diseño de Votor (quórum por *stake*, finalidad en 1–2 rondas), coherente con las correcciones del consenso (quórum ponderado por *stake* + verificación de votos).
+> **Validación externa y diseño a contrastar.** Solana **Alpenglow** (Votor + Rotor; activado en mainnet-beta el 21 de octubre de 2026 según la prensa especializada [Decrypt26]) reduce la finalidad de 12,8 s a **100–150 ms**: **Votor** finaliza en **una ronda** con ≥80 % del *stake* en línea (~100 ms) y en dos rondas al 60 % (~150 ms). Ethereum persigue **finalidad de un solo paso (SSF)** y ~4 s en Lean Consensus. NEXUS adopta como requisito una **finalidad determinista rápida** y contrasta su gadget con el diseño de Votor (quórum por *stake*, finalidad en 1–2 rondas), coherente con las correcciones del consenso (quórum ponderado por *stake* + verificación de votos).
 
 ---
 
@@ -548,6 +563,7 @@ Con ello, el **Objetivo 1 queda atendido**: la arquitectura dual-chain está esp
 - [Buterin21] V. Buterin. *An Incomplete Guide to Rollups*. 2021.
 - Ethereum Foundation. *Fusaka Mainnet Announcement* (PeerDAS, EIP-7594). Nov. 2025. · ethereum.org/roadmap (Account abstraction EIP-7702; Quantum resistance / Lean Consensus, EIP-8141).
 - Anza. *Alpenglow* (Votor/Rotor). 2025–2026. · Solana. *Quantum Readiness* (Falcon; Winternitz Vault). 2026.
+- [Decrypt26] Decrypt. *Solana Alpenglow Goes Live in 'Most Ambitious' Upgrade Since Ethereum's Merge*. 21 de octubre de 2026 (fuente periodística).
 
 # Capítulo 4 — Núcleo Criptográfico Post-Cuántico
 
@@ -898,6 +914,8 @@ El borrador de Connolly reconoce regeneración y caché según necesidad [Connol
 
 El aporte defendible de NEXUS es la comparación reproducible de dos rutas de firma, el inventario de representaciones y un modelo que separa residencia y compromiso. La búsqueda es exploratoria, con consultas y límites registrados en el informe R5; no demuestra prioridad de la idea, inexistencia de soluciones similares ni novedad matemática de bytes por tiempo. La protección efectiva sigue condicionada a la custodia y al modelo del atacante.
 
+**Canales laterales.** La política de reexpansión convierte la expansión de la clave desde la semilla, que en el uso habitual se ejecuta una vez, en una operación repetida en cada firma. Cada repetición procesa los mismos secretos y puede ofrecer otra observación a un adversario con acceso a canales laterales. Los ataques publicados en 2026 recuperan la clave de ML-DSA-65 desde una sola traza del desempaquetado de la clave secreta en un microcontrolador [BD26], y la de ML-DSA-87 con cuatro trazas de la firma sin protección o a lo sumo 90 con enmascaramiento de primer orden [ZHC+26]. En NEXUS el desempaquetado ocurre en ambas rutas, porque la variante cacheada también deserializa la clave en cada firma (sección 5.6.1); la reexpansión añade la expansión desde la semilla. Ninguno de esos trabajos evalúa la reexpansión por firma, y esta tesis tampoco la evalúa frente a canales laterales, que el modelo de amenaza deja fuera (sección 1.2). Una comparación completa de ambas políticas debe incluir este costo además del temporal.
+
 ---
 
 ## 5.7 La tubería unificada
@@ -960,6 +978,8 @@ El Objetivo 3 cuenta con monitor, recuperación, rotación efectiva y registro l
 - [BRS22] J. W. Bos, J. Renes, A. Sprenkels. *Dilithium for Memory Constrained Devices*. AFRICACRYPT 2022.
 - [ADP18] M. R. Albrecht, A. Deo, K. G. Paterson. *Cold Boot Attacks on Ring and Module LWE Keys Under the NTT*. IACR TCHES, 2018.
 - [Sawa25] Y. Sawa et al. *Analysis of Encryption Key Zeroization from a System-Wide Perspective*. ACSAC 2025.
+- [BD26] L. Backlund, E. Dubrova. *Non-profiled Single-Trace ML-DSA Secret Key Recovery by Horizontal Distribution Analysis*. IACR ePrint 2026/2643.
+- [ZHC+26] Y. Zhao, D. He, W. Cheng, Y. Liu, J. Ming, Y. Zhou. *When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA Implementation*. ACM CCS 2026.
 
 # Capítulo 6 — Validación Formal de la Seguridad
 
@@ -1174,6 +1194,8 @@ La distribución decisional de [LS15, Definición 4.6] usa secreto uniforme y un
 Shor [Sho97] proporciona algoritmos eficientes de factorización y logaritmo discreto. Los supuestos reticulares de este capítulo no quedan resueltos por aplicar directamente esos algoritmos. **Esto no demuestra que no pueda existir otro ataque cuántico eficiente**: la resistencia postcuántica se formula bajo supuestos de dureza y el análisis criptográfico disponible.
 
 El problema del subgrupo oculto diédrico y los algoritmos de Kuperberg [Kup05] forman parte del contexto de investigación. No se usan aquí para demostrar una imposibilidad de reducción ni una cota inferior de complejidad para MLWE o ML-DSA.
+
+**Resultado cuántico reciente sobre Module-LWE.** El 30 de noviembre de 2026 se publicaron cuatro artículos sobre retículos con una formalización en Lean 4 [Ant-Lat26]. El principal describe un programa cuántico que resuelve la versión de búsqueda de Module-LWE en tiempo cuasi-polinómico para cada rango fijo, grados del anillo grandes, módulos por encima de una cota polinómica y casi todas las matrices cuadradas. El propio repositorio declara que los resultados son asintóticos y que los algoritmos no son prácticos para los parámetros de ML-KEM y ML-DSA. Esta tesis no evalúa la corrección de ese resultado, que a la fecha de esta redacción no tiene revisión por pares. Su existencia confirma la advertencia anterior: la resistencia de MLWE frente a adversarios cuánticos es un supuesto, y una mejora asintótica puede aparecer sin afectar a los parámetros desplegados. Valorar su efecto sobre los niveles de ML-DSA corresponde al criptoanálisis especializado.
 
 Las estimaciones *core-SVP* modelan costos de ataques mediante reducción de bases y tamizado [DIL21, sección 6.3 y apéndice C; Laa15; BDGL16]. Dependen del modelo de tiempo y memoria y del ataque considerado. Comparar exponentes como $0.265/0.292$ no establece una razón universal entre seguridad clásica y cuántica del esquema. Tampoco se obtiene una cota demostrada de ML-DSA dividiendo por dos una categoría NIST.
 
@@ -1870,6 +1892,7 @@ El **Objetivo 4** reúne resultados formales para los modelos y validación de c
 - **[BDF+11]** Boneh, Dagdelen, Fischlin, Lehmann, Schaffner, Zhandry. *Random Oracles in a Quantum World.* ASIACRYPT 2011.
 - **[Sho97]** Shor. *Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer.* SIAM J. Comput. 26(5), 1997.
 - **[Kup05]** Kuperberg. *A Subexponential-Time Quantum Algorithm for the Dihedral Hidden Subgroup Problem.* SIAM J. Comput. 35(1), 2005. *(barrera del HSP diédrico)*
+- **[Ant-Lat26]** Anthropic. *Four papers on lattices: a Lean 4 formalization* (artículo principal: *Galactic quasi-polynomial quantum algorithms for integral and module lattices*). Repositorio `anthropics/formal-math`, 30 de noviembre de 2026. *(resultado asintótico; no práctico para los parámetros de ML-DSA según el propio repositorio)*
 - **[Laa15]** Laarhoven. *Search Problems in Cryptography* (tamizado cuántico para SVP). 2015.
 - **[BDGL16]** Becker, Ducas, Gama, Laarhoven. *New Directions in Nearest Neighbor Searching with Applications to Lattice Sieving.* SODA 2016. *(constante clásica 0.292)*
 - **[Pei16]** Peikert. *A Decade of Lattice Cryptography.* 2016.
@@ -1964,7 +1987,7 @@ NEXUS aporta una síntesis de arquitectura, gestión de claves y evaluación de 
 - **[BBC+25]** L. Beurer-Kellner, B. Buesser, A.-M. Creţu, E. Debenedetti et al. *Design Patterns for Securing LLM Agents against Prompt Injections*. arXiv:2506.08837, 2025. *(patrones de diseño con resistencia fundamentada a la inyección de prompts)*
 - **[BDF+11]** D. Boneh, Ö. Dagdelen, M. Fischlin, A. Lehmann, C. Schaffner, M. Zhandry. *Random Oracles in a Quantum World*. ASIACRYPT 2011.
 - **[BDGL16]** A. Becker, L. Ducas, N. Gama, T. Laarhoven. *New Directions in Nearest Neighbor Searching with Applications to Lattice Sieving*. SODA 2016. *(constante clásica de tamizado 0,292)*
-- **[BSCIKS20]** E. Ben-Sasson, D. Carmon, Y. Ishai, S. Kopparty, S. Saraf. *Proximity Gaps for Reed–Solomon Codes*. FOCS 2020. [Texto primario](https://eprint.iacr.org/2020/654). *(resultados de proximidad bajo hipótesis; no certifican automáticamente los parámetros del PoC)*
+- **[BSCIKS20]** E. Ben-Sasson, D. Carmon, Y. Ishai, S. Kopparty, S. Saraf. *Proximity Gaps for Reed–Solomon Codes*. FOCS 2020. [Texto primario](https://eprint.iacr.org/2020/654). *(resultados de proximidad bajo hipótesis; no certifican automáticamente los parámetros del PoC; su conjetura de correlación «hasta la capacidad» fue refutada [CS25; KKH26])*
 - **[Buterin21]** V. Buterin. *An Incomplete Guide to Rollups*. 2021.
 - **[CD16]** V. Costan, S. Devadas. *Intel SGX Explained*. Cryptology ePrint Archive 2016/086, 2016. *(referencia canónica de TEE: integridad y confidencialidad aun con el software privilegiado comprometido)*
 - **[D+18]** L. Ducas, E. Kiltz, T. Lepoint, V. Lyubashevsky, P. Schwabe, G. Seiler, D. Stehlé. *CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme*. IACR Transactions on Cryptographic Hardware and Embedded Systems (ToCHES) 2018(1), pp. 238–268.
@@ -2037,3 +2060,33 @@ NEXUS aporta una síntesis de arquitectura, gestión de claves y evaluación de 
 - **[NIST-PQC26]** NIST. *Post-Quantum Cryptography Project*. Estado de la estandarización de Falcon/FN-DSA y estándares FIPS 203–205. [Fuente primaria](https://csrc.nist.gov/projects/post-quantum-cryptography). Consulta: 12 de octubre de 2026.
 - **[Eth-PQ26]** Ethereum Foundation. *Post-quantum cryptography on Ethereum*. [Fuente primaria](https://ethereum.org/roadmap/security/quantum-resistance/). Consulta: 12 de octubre de 2026; hitos de hoja de ruta, no garantía de despliegue completo.
 - **[Anza-PQ26]** Anza. *Securing Solana Against a Powerful Quantum Adversary*. [Fuente primaria](https://www.anza.xyz/blog/securing-solana-against-a-powerful-quantum-adversary). Consulta: 12 de octubre de 2026; preparación de firmas poscuánticas.
+
+**Actualización del estado del arte, 1 de diciembre de 2026.** Las entradas siguientes se consultaron en sus fuentes primarias en esa fecha, salvo la nota periodística [Decrypt26], identificada como fuente secundaria.
+
+- **[BZG+26]** R. Babbush, A. Zalcman, C. Gidney, M. Broughton, T. Khattar, H. Neven, T. Bergamaschi, J. Drake, D. Boneh. *Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations*. PRX Quantum 7, 031001, 2026. [DOI](https://doi.org/10.1103/j3xf-bw18). Preimpresión: IACR ePrint 2026/625, revisión del 15 de abril de 2026. *(logaritmo discreto en curvas de 256 bits con a lo sumo 1200 cúbits lógicos y 90 millones de puertas Toffoli, o 1450 y 70 millones; menos de medio millón de cúbits físicos superconductores con tasa de error 10⁻³ y ejecución en minutos; resultados validados mediante una prueba de conocimiento cero que no revela los circuitos)*
+
+- **[HTY+26]** T. Häner, F. Tripier, J. Young, M. Naehrig et al. *Computing 256-bit elliptic curve discrete logarithms in 26 days on a fault-tolerant trapped-ion quantum computer with 20,000 qubits*. IACR ePrint 2026/1916, preimpresión. [Fuente primaria](https://eprint.iacr.org/2026/1916). *(unos 1450 cúbits lógicos, 4·10⁷ puertas Toffoli, 19 397 cúbits físicos y unos 25,7 días en una arquitectura de iones atrapados)*
+
+- **[Ant-Lat26]** Anthropic. *Four papers on lattices: a Lean 4 formalization*. Repositorio `anthropics/formal-math`, carpeta `lattices`, 30 de noviembre de 2026; artículo principal: *Galactic quasi-polynomial quantum algorithms for integral and module lattices*. [Fuente primaria](https://github.com/anthropics/formal-math/blob/main/lattices/README.md). Consulta: 1 de diciembre de 2026. *(resultado asintótico para la versión de búsqueda de Module-LWE; el repositorio declara que los algoritmos no son prácticos para los parámetros de ML-KEM y ML-DSA; sin revisión por pares a la fecha de consulta)*
+
+- **[Ant-HAWK26]** Anthropic, Frontier Red Team. *Discovering cryptographic weaknesses with Claude*. 28 de julio de 2026. [Fuente primaria](https://www.anthropic.com/research/discovering-cryptographic-weaknesses). Anuncio técnico en el foro pqc-forum del NIST: *HAWK-n Key Recovery Reduces to SVP in Dimension n/2 + 1*, 28 de julio de 2026. *(recuperación de clave de HAWK reducida a SVP en dimensión n/2+1: HAWK-256 de unas 2⁶⁴ a 2³⁸ operaciones y HAWK-512 de 2¹⁵⁰ a 2¹⁰⁸ en el modelo de conteo de puertas; según el anuncio, no afecta a Falcon ni a ML-DSA)*
+
+- **[NIST-R3-26]** NIST. *Round 3 Additional Signatures*, proceso de firmas digitales adicionales: anuncio de nueve candidatos del 14 de mayo de 2026, criterios en NIST IR 8610, y registro del retiro de HAWK por su equipo. [Fuente primaria](https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures). Consulta: 1 de diciembre de 2026.
+
+- **[CS25]** E. Crites, A. Stewart. *On Reed–Solomon Proximity Gaps Conjectures*. IACR ePrint 2025/2046, revisión del 19 de diciembre de 2025. [Fuente primaria](https://eprint.iacr.org/2025/2046). *(refuta las conjeturas «hasta la capacidad» de correlación de [BSCIKS20], de correlación mutua de WHIR y de decodificación por listas de DEEP-FRI; propone versiones limitadas por la capacidad de decodificación por listas)*
+
+- **[KKH26]** D. Krachun, S. Kazanin, U. Haböck. *Failure of proximity gaps close to capacity*. IACR ePrint 2026/782. [Fuente primaria](https://eprint.iacr.org/2026/782). *(contraejemplo para códigos Reed–Solomon sobre subgrupos multiplicativos de cuerpos primos, a distancia Θ(1/log n) de la capacidad)*
+
+- **[BD26]** L. Backlund, E. Dubrova. *Non-profiled Single-Trace ML-DSA Secret Key Recovery by Horizontal Distribution Analysis*. IACR ePrint 2026/2643. [Fuente primaria](https://eprint.iacr.org/2026/2643). *(recuperación de la clave secreta desde una traza del desempaquetado de la clave en una implementación optimizada de ML-DSA-65 sobre ARM Cortex-M4; 99 % de éxito con una enumeración de 2⁷⁰ operaciones)*
+
+- **[ZHC+26]** Y. Zhao, D. He, W. Cheng, Y. Liu, J. Ming, Y. Zhou. *When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA Implementation*. ACM CCS 2026. Preimpresión: IACR ePrint 2026/1904. [Fuente primaria](https://eprint.iacr.org/2026/1904). *(cuatro trazas de la firma bastan contra ML-DSA-87 sin protección y a lo sumo 90 contra una implementación con enmascaramiento de primer orden)*
+
+- **[Mar26]** D. Marmsoler. *Isabelle/STARK: A Formalization of zk-STARK in Isabelle/HOL*. arXiv:2608.01965, versión 3 del 26 de noviembre de 2026. [Fuente primaria](https://arxiv.org/abs/2608.01965). *(solidez mecanizada con presupuesto de consultas para un protocolo tipo STARK en un ROM clásico con valores en el cuerpo y enunciados fijos; excluye conocimiento cero, extracción, consultas cuánticas y la corrección de una implementación desplegada)*
+
+- **[ZkLin26]** Math Inc. *ZkLinalg: Certifying the FRI protocol*. Repositorio Lean 4. [Fuente primaria](https://github.com/math-inc/ZKLinalg). Consulta: 1 de diciembre de 2026. *(teorema de solidez de FRI con parámetros concretos y error menor que 2⁻⁷⁹, siguiendo a Evans y Angeris, IACR ePrint 2023/1478)*
+
+- **[KCT26]** N. Klaus, J. Conejero, P. Tolmach. *A Rust-to-Lean Verification Pipeline with AI Provers: An Experience Report*. arXiv:2605.30106, taller AIMACS de CAV 2026. [Fuente primaria](https://arxiv.org/abs/2605.30106). *(extracción a Lean 4 de código criptográfico Rust de producción con Charon/Aeneas o Hax, frente a especificaciones de ArkLib y CompPoly: plegado FRI y aritmética de cuerpo de Plonky3, inclusión Merkle de RISC Zero; proyecto de verificación zkEVM de la Ethereum Foundation)*
+
+- **[Anza-QG26]** Q. Kniep, K. Sliwinski, R. Wattenhofer. *Quantumglow: Will Solana's Performance Survive Quantum Computing?* Anza, 30 de julio de 2026. [Fuente primaria](https://www.anza.xyz/blog/quantumglow-will-solana%E2%80%99s-performance-survive-quantum-computing). Consulta: 1 de diciembre de 2026. *(diseño de investigación que sustituye las primitivas de curva elíptica de Alpenglow; definiciones y pruebas en la sección 5 del documento técnico de Alpenglow v1.2; sin fecha de despliegue)*
+
+- **[Decrypt26]** Decrypt. *Solana Alpenglow Goes Live in 'Most Ambitious' Upgrade Since Ethereum's Merge*. 21 de octubre de 2026. [Nota periodística](https://decrypt.co/381484/solana-alpenglow-goes-live-in-most-ambitious-upgrade-since-ethereums-merge). Consulta: 1 de diciembre de 2026. *(fuente secundaria: activación de Alpenglow en mainnet-beta en el slot 459 653 000, atribuida a Anza; no se localizó el anuncio primario)*

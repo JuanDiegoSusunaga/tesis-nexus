@@ -1,5 +1,7 @@
 # Comparativa: Estado Actual de NEXUS vs. Estado del Arte (TG2)
 
+> **Documento histórico (31 de julio de 2026).** Describe el estado del prototipo y de la redacción en esa fecha (70 pruebas, reducción formal por redactar, métrica de Shannon por reemplazar). Esos puntos se atendieron después; el estado vigente está en el [manuscrito](../01-Manuscrito/Tesis-NEXUS-completa.pdf), el [balance de objetivos](../04-Administrativo-TG2/Entrega-Final/Balance-Objetivos-TG2.md) y [PENDIENTES.md](../../PENDIENTES.md).
+
 El presente documento realiza un análisis comparativo y de brechas (*gap analysis*) entre el **Estado del Arte** científico/normativo reciente (2018–2026) y el **Estado Actual de Desarrollo y Modelado** del proyecto **NEXUS (Trabajo de Grado 2)**.
 
 ---

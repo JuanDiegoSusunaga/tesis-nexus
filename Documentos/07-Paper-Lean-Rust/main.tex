@@ -124,7 +124,7 @@ Interactive Oracle Proofs, FRI, STARK, Random Oracle Model, Lean 4, Formal Verif
 
 Succinct arguments based on Algebraic Intermediate Representations (AIR) and Fast Reed--Solomon Interactive Oracle Proofs of Proximity (FRI)~\cite{ben2018fast,ben2018scalable} underpin modern verifiable computation systems and Layer-2 (L2) validity rollups.
 
-While the theoretical soundness of FRI and DEEP-ALI has been extensively refined in the cryptographic literature~\cite{ben2020proximity,habock2022summary}, a significant gap persists between idealized paper proofs and deployed byte-level verifiers:
+While the theoretical soundness of FRI and DEEP-ALI has been extensively refined in the cryptographic literature~\cite{ben2020proximity,habock2022summary}, and recent counterexamples show that the up-to-capacity proximity-gap conjectures often used to set FRI parameters are false~\cite{crites2025proximity,krachun2026failure}, a significant gap persists between idealized paper proofs and deployed byte-level verifiers:
 
 \begin{enumerate}
     \setlength{\itemsep}{3pt}
@@ -433,11 +433,11 @@ A core methodological principle of our work is stating explicitly what our mecha
 \section{Related Work and Conclusion}
 \label{sec:related}
 
-Recent efforts such as \textbf{ArkLib}~\cite{arklib2024} in Lean~4 and formalizations of zero-knowledge protocols in Coq, EasyCrypt, and Isabelle/HOL~\cite{barthe2011certicrypt,lochbihler2019crypthol,erbsen2019simple,zinzindohoue2017hacl,almeida2017jasmin,goldberg2021cairo} focus primarily on modular algebraic reductions for IOPs, polynomial commitment schemes, or low-level field arithmetic. Our work complements these efforts by mechanizing the \emph{concrete byte-level Fiat--Shamir verifier} end-to-end ($2{,}709$ axiom-clean declarations across $347$ submodules), including deterministic binary deserialization, stateful ROM lookup tables with collision/cycle detection ($\mathsf{SinBad}$ in~\eqref{eq:sinbad}), bounded deduplication loops ($R = 512$) in~\eqref{eq:sigma}, and explicit rational arithmetic bounds in~\eqref{eq:bound_fixed}--\eqref{eq:num_debug} via \texttt{norm\_num}.
+Recent efforts such as \textbf{ArkLib}~\cite{arklib2024} in Lean~4 and formalizations of zero-knowledge protocols in Coq, EasyCrypt, and Isabelle/HOL~\cite{barthe2011certicrypt,lochbihler2019crypthol,erbsen2019simple,zinzindohoue2017hacl,almeida2017jasmin,goldberg2021cairo} focus primarily on modular algebraic reductions for IOPs, polynomial commitment schemes, or low-level field arithmetic. Closer to our setting, Marmsoler~\cite{marmsoler2026isabelle} mechanizes query-bounded soundness of a STARK-style protocol in Isabelle/HOL in a classical, field-valued random-oracle model, explicitly excluding the correctness of a deployed implementation; ZkLinalg~\cite{zklinalg2026} proves protocol-level FRI soundness in Lean~4 with concrete parameters; and Klaus et~al.~\cite{klaus2026rust} extract production Rust components (FRI folding and field arithmetic in Plonky3, Merkle inclusion in RISC~Zero) into Lean~4 against ArkLib specifications, without an end-to-end soundness theorem. Our work complements these efforts by mechanizing the \emph{concrete byte-level Fiat--Shamir verifier} end-to-end ($2{,}709$ axiom-clean declarations across $347$ submodules), including deterministic binary deserialization, stateful ROM lookup tables with collision/cycle detection ($\mathsf{SinBad}$ in~\eqref{eq:sinbad}), bounded deduplication loops ($R = 512$) in~\eqref{eq:sigma}, and explicit rational arithmetic bounds in~\eqref{eq:bound_fixed}--\eqref{eq:num_debug} via \texttt{norm\_num}.
 
-By coupling the byte parser, stateful ROM history, and $g$-bit grinding over $Q + 1$ eligible pairs, our formalization eliminates idealized independence assumptions and guided the concrete hardening of our Rust verifier in the NEXUS framework. Future work will address QROM superposition bounds for linked FRI and mechanized translation validation between Rust and Lean~4.
+By coupling the byte parser, stateful ROM history, and $g$-bit grinding over $Q + 1$ eligible pairs, our formalization eliminates idealized independence assumptions and guided the concrete hardening of our Rust verifier in the NEXUS framework. Future work will address QROM superposition bounds for linked FRI and mechanized translation validation between Rust and Lean~4, for which extraction pipelines such as~\cite{klaus2026rust} are a natural starting point.
 
-\begin{thebibliography}{15}
+\begin{thebibliography}{20}
 
 \bibitem{almeida2017jasmin}
 J.~B. Almeida, M.~Barbosa, G.~Barthe, A.~Blot, B.~Gr{\'e}goire, V.~Laporte, T.~Oliveira, H.~Pacheco, B.~Schmidt, and P.-Y. Strub, ``Jasmin: High-assurance and high-speed cryptography,'' in \emph{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)}, 2017, pp. 1807--1823.
@@ -463,6 +463,9 @@ E.~Ben-Sasson, A.~Chiesa, and N.~Spooner, ``Interactive oracle proofs,'' in \emp
 \bibitem{chiesa2020post}
 A.~Chiesa, P.~Manohar, and N.~Spooner, ``Succinct arguments in the quantum random oracle model,'' in \emph{Theory of Cryptography Conf. (TCC)}, Springer, 2019, pp. 1--29.
 
+\bibitem{crites2025proximity}
+E.~Crites and A.~Stewart, ``On {Reed--Solomon} proximity gaps conjectures,'' \emph{IACR Cryptology ePrint Archive}, Rep. 2025/2046, 2025.
+
 \bibitem{erbsen2019simple}
 A.~Erbsen, J.~Philipoom, J.~Gross, R.~Sloan, and A.~Chlipala, ``Simple high-level code for cryptographic arithmetic -- with proofs, without compromises,'' in \emph{Proc. IEEE Symp. Security and Privacy (SP)}, 2019, pp. 1202--1219.
 
@@ -475,14 +478,26 @@ L.~Goldberg, S.~Papini, and M.~Riabzev, ``Cairo -- a {Turing}-complete {STARK}-f
 \bibitem{habock2022summary}
 U.~Hab{\"o}ck, ``A summary on the {FRI} low degree test,'' \emph{IACR Cryptology ePrint Archive}, Rep. 2022/1216, 2022.
 
+\bibitem{klaus2026rust}
+N.~Klaus, J.~Conejero, and P.~Tolmach, ``A {Rust}-to-{Lean} verification pipeline with {AI} provers: An experience report,'' in \emph{AIMACS Workshop at CAV}, 2026, arXiv:2605.30106.
+
+\bibitem{krachun2026failure}
+D.~Krachun, S.~Kazanin, and U.~Hab{\"o}ck, ``Failure of proximity gaps close to capacity,'' \emph{IACR Cryptology ePrint Archive}, Rep. 2026/782, 2026.
+
 \bibitem{lochbihler2019crypthol}
 A.~Lochbihler, S.~R. Sefidgar, D.~Basin, and U.~Maurer, ``Formalizing constructive cryptography using {CryptHOL},'' in \emph{Proc. IEEE 32nd Comput. Security Found. Symp. (CSF)}, 2019, pp. 152--166.
+
+\bibitem{marmsoler2026isabelle}
+D.~Marmsoler, ``{Isabelle/STARK}: A formalization of zk-{STARK} in {Isabelle/HOL},'' arXiv:2608.01965, 2026.
 
 \bibitem{zhandry2019record}
 M.~Zhandry, ``How to record quantum queries, and applications to quantum indifferentiability,'' in \emph{Advances in Cryptology -- CRYPTO 2019}, Springer, 2019, pp. 239--268.
 
 \bibitem{zinzindohoue2017hacl}
 J.-K. Zinzindohou{\'e}, K.~Bhargavan, J.~Protzenko, and B.~Beurdouche, ``{HACL*}: A verified modern cryptographic library,'' in \emph{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)}, 2017, pp. 1789--1806.
+
+\bibitem{zklinalg2026}
+Math Inc., ``{ZkLinalg}: Certifying the {FRI} protocol,'' GitHub repository, 2026.
 
 \end{thebibliography}
 

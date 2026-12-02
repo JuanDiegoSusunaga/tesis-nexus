@@ -1,5 +1,18 @@
 # 📓 Bitácora de Trabajo de Grado 2 (TG2) — Proyecto NEXUS
 
+## Actualización del estado del arte — 1 de diciembre de 2026
+
+Por solicitud del autor se revisa el estado del arte del manuscrito frente a lo publicado desde la consulta del 12 de octubre. Se consultan las fuentes primarias el mismo día y se incorporan:
+
+- **Amenaza cuántica (sección 1.2):** estimaciones de 2026 para el logaritmo discreto en curvas de 256 bits, de 1200 a 1450 cúbits lógicos, con menos de medio millón de cúbits físicos en minutos [BZG+26] o 19 397 cúbits físicos en unos 26 días [HTY+26].
+- **Retículos (secciones 2.3 y 6.4.3):** resultado cuántico asintótico del 30 de noviembre para la versión de búsqueda de Module-LWE, declarado no práctico para los parámetros de ML-DSA por el propio repositorio [Ant-Lat26]. La tesis no evalúa su corrección; la sección 6.4.3 ya formulaba la resistencia cuántica como supuesto.
+- **Estandarización (sección 2.4):** tercera ronda de firmas adicionales del NIST y retiro de HAWK tras un ataque de recuperación de clave que no afecta a ML-DSA [NIST-R3-26; Ant-HAWK26].
+- **Estado del arte (sección 2.7):** refutación de las conjeturas de brechas de proximidad «hasta la capacidad» [CS25; KKH26], que la cota mecanizada no usa; formalizaciones recientes de FRI/STARK en Lean 4 e Isabelle/HOL y extracción de Rust a Lean [ZkLin26; Mar26; KCT26]; Alpenglow en mainnet-beta y Quantumglow [Decrypt26; Anza-QG26].
+- **Residencia efímera (sección 5.6.5):** los ataques de canal lateral de 2026 contra ML-DSA [BD26; ZHC+26] se registran como limitación no evaluada de la reexpansión por firma.
+- **Artículo:** trabajos relacionados y referencias a la refutación de las conjeturas, en inglés y español; ambos PDF siguen en seis páginas.
+
+Se marcan como históricas las notas `Estado-del-Arte-General.md` y `comparativa_estado_actual_vs_estado_del_arte.md`. Se regeneran Markdown, Word (130 páginas) y PDF (115 páginas) con 34 tablas de contenido idéntico, sin páginas vacías ni texto fuera de márgenes. Objetivos, fórmulas, teoremas, código y conteos de pruebas no cambian; no se compila Lean ni Rust. [Fuentes y límites](Documentos/06-Evidencia-TG2/2026-12-01/Actualizacion-Estado-del-Arte/fuentes.json).
+
 ## Separación del alcance y actualización del prototipo — 10 de noviembre de 2026
 
 El 30 de octubre el autor amplió el prototipo hacia una testnet con unidad de prueba NXS: perfil monetario, transporte TCP, paquetes Docker y una publicación temporal mediante túnel. Ese trabajo se guardó solo en el repositorio `nexus` y no se incorporó a esta edición.

@@ -212,6 +212,8 @@ Shor [Sho97] proporciona algoritmos eficientes de factorización y logaritmo dis
 
 El problema del subgrupo oculto diédrico y los algoritmos de Kuperberg [Kup05] forman parte del contexto de investigación. No se usan aquí para demostrar una imposibilidad de reducción ni una cota inferior de complejidad para MLWE o ML-DSA.
 
+**Resultado cuántico reciente sobre Module-LWE.** El 30 de noviembre de 2026 se publicaron cuatro artículos sobre retículos con una formalización en Lean 4 [Ant-Lat26]. El principal describe un programa cuántico que resuelve la versión de búsqueda de Module-LWE en tiempo cuasi-polinómico para cada rango fijo, grados del anillo grandes, módulos por encima de una cota polinómica y casi todas las matrices cuadradas. El propio repositorio declara que los resultados son asintóticos y que los algoritmos no son prácticos para los parámetros de ML-KEM y ML-DSA. Esta tesis no evalúa la corrección de ese resultado, que a la fecha de esta redacción no tiene revisión por pares. Su existencia confirma la advertencia anterior: la resistencia de MLWE frente a adversarios cuánticos es un supuesto, y una mejora asintótica puede aparecer sin afectar a los parámetros desplegados. Valorar su efecto sobre los niveles de ML-DSA corresponde al criptoanálisis especializado.
+
 Las estimaciones *core-SVP* modelan costos de ataques mediante reducción de bases y tamizado [DIL21, sección 6.3 y apéndice C; Laa15; BDGL16]. Dependen del modelo de tiempo y memoria y del ataque considerado. Comparar exponentes como $0.265/0.292$ no establece una razón universal entre seguridad clásica y cuántica del esquema. Tampoco se obtiene una cota demostrada de ML-DSA dividiendo por dos una categoría NIST.
 
 Para NEXUS se distinguen: (i) los conjuntos de parámetros normalizados en FIPS 204; (ii) los supuestos y reducciones que sustentan el diseño; y (iii) las estimaciones de ataques, que deben citar su versión y modelo. Ninguno de esos niveles constituye por sí solo una prueba de seguridad de todo el sistema de aplicación.
@@ -907,6 +909,7 @@ El **Objetivo 4** reúne resultados formales para los modelos y validación de c
 - **[BDF+11]** Boneh, Dagdelen, Fischlin, Lehmann, Schaffner, Zhandry. *Random Oracles in a Quantum World.* ASIACRYPT 2011.
 - **[Sho97]** Shor. *Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer.* SIAM J. Comput. 26(5), 1997.
 - **[Kup05]** Kuperberg. *A Subexponential-Time Quantum Algorithm for the Dihedral Hidden Subgroup Problem.* SIAM J. Comput. 35(1), 2005. *(barrera del HSP diédrico)*
+- **[Ant-Lat26]** Anthropic. *Four papers on lattices: a Lean 4 formalization* (artículo principal: *Galactic quasi-polynomial quantum algorithms for integral and module lattices*). Repositorio `anthropics/formal-math`, 30 de noviembre de 2026. *(resultado asintótico; no práctico para los parámetros de ML-DSA según el propio repositorio)*
 - **[Laa15]** Laarhoven. *Search Problems in Cryptography* (tamizado cuántico para SVP). 2015.
 - **[BDGL16]** Becker, Ducas, Gama, Laarhoven. *New Directions in Nearest Neighbor Searching with Applications to Lattice Sieving.* SODA 2016. *(constante clásica 0.292)*
 - **[Pei16]** Peikert. *A Decade of Lattice Cryptography.* 2016.
