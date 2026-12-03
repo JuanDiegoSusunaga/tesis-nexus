@@ -4,22 +4,21 @@
 
 **Director: Pedro Mario Wightman Rojas**
 
-Edición organizada para revisión: **29 de octubre de 2026**. Manuscrito y resultados conservados del 20 de octubre. Prototipo Rust y artículo actualizados el **10 de noviembre de 2026**. Estado del arte del manuscrito y del artículo actualizado el **1 de diciembre de 2026**. Portada de la tesis fechada el **3 de diciembre de 2026**.
+**Versión final: 3 de diciembre de 2026.** El estado del arte del manuscrito y del artículo se actualizó el 1 de diciembre de 2026; el prototipo Rust y el artículo, el 10 de noviembre; los resultados del manuscrito corresponden a las comprobaciones del 20 de octubre.
 
 NEXUS estudia firmas digitales poscuánticas, gestión de claves y registros verificables para sistemas en general. La arquitectura blockchain de dos capas sirve como modelo de referencia. Este repositorio reúne el manuscrito, las demostraciones Lean, el prototipo Rust y su evidencia.
 
-## Para el director
+## Cómo leer la entrega
 
 | Lectura | Acceso directo | Propósito |
 |---|---|---|
-| 1. Tesis | [PDF de lectura](Documentos/01-Manuscrito/Tesis-NEXUS-completa.pdf) · [Descargar PDF](https://github.com/JuanDiegoSusunaga/tesis-nexus/raw/refs/heads/main/Documentos/01-Manuscrito/Tesis-NEXUS-completa.pdf) · [Word editable](Documentos/01-Manuscrito/Tesis-NEXUS-completa.docx) | Revisar el manuscrito completo; PDF de 115 páginas y Word de 130 páginas |
-| 2. Guía de revisión | [Leer en GitHub](Documentos/04-Administrativo-TG2/Avances/Revision-Matematica-S1-S3-2026-09-23.md) · [Descargar Word](Documentos/04-Administrativo-TG2/Avances/Revision-Matematica-NEXUS.docx) | Tres páginas de explicación principal y un anexo técnico; seis preguntas de revisión |
-| 3. Resultados y objetivos | [Balance de objetivos](Documentos/04-Administrativo-TG2/Entrega-Final/Balance-Objetivos-TG2.md) · [Pendientes](PENDIENTES.md) | Contrastar lo alcanzado con las obligaciones que siguen abiertas |
-| 4. Matemáticas | [Guía de la formalización Lean](formalizacion/README.md) · [Derivaciones en Word](Documentos/04-Administrativo-TG2/Avances/Derivaciones-Matematicas-TG2-2026-10-12.docx) | Consultar hipótesis, demostraciones y correspondencia con el manuscrito |
-| 5. Programa | [Guía del prototipo Rust](nexus/README.md) · [Código y reproducción](nexus/REPRODUCIBILIDAD_TG2.md) | Revisar la implementación y los casos ensayados |
-| 6. Artículo | [PDF en español](Documentos/07-Paper-Lean-Rust/main-es.pdf) · [PDF en inglés](Documentos/07-Paper-Lean-Rust/main.pdf) · [Fuentes](Documentos/07-Paper-Lean-Rust/README.md) | Borrador de seis páginas sobre la formalización Lean y el verificador AIR/FRI en Rust; sin envío ni revisión externa |
+| 1. Tesis | [PDF de lectura](Documentos/01-Manuscrito/Tesis-NEXUS-completa.pdf) · [Descargar PDF](https://github.com/JuanDiegoSusunaga/tesis-nexus/raw/refs/heads/main/Documentos/01-Manuscrito/Tesis-NEXUS-completa.pdf) · [Word editable](Documentos/01-Manuscrito/Tesis-NEXUS-completa.docx) | Manuscrito completo: PDF de 115 páginas y Word de 130 páginas |
+| 2. Resultados y objetivos | [Balance de objetivos](Documentos/04-Administrativo-TG2/Entrega-Final/Balance-Objetivos-TG2.md) · [Pendientes](PENDIENTES.md) | Lo alcanzado frente a cada objetivo, con sus límites y el trabajo futuro |
+| 3. Matemáticas | [Guía de la formalización Lean](formalizacion/README.md) · [Derivaciones en Word](Documentos/04-Administrativo-TG2/Avances/Derivaciones-Matematicas-TG2-2026-10-12.docx) | Hipótesis, demostraciones y correspondencia con el manuscrito |
+| 4. Programa | [Guía del prototipo Rust](nexus/README.md) · [Código y reproducción](nexus/REPRODUCIBILIDAD_TG2.md) | Implementación y casos ensayados |
+| 5. Artículo | [PDF en español](Documentos/07-Paper-Lean-Rust/main-es.pdf) · [PDF en inglés](Documentos/07-Paper-Lean-Rust/main.pdf) · [Fuentes](Documentos/07-Paper-Lean-Rust/README.md) | Borrador de seis páginas sobre la formalización Lean y el verificador AIR/FRI en Rust; sin envío ni revisión externa |
 
-Las tres primeras lecturas permiten iniciar la revisión sin instalar herramientas. En la tesis, el glosario y la notación preceden a la introducción. La guía explica el resultado matemático de la sección 6.7.9 y pide revisar sus hipótesis, la separación entre demostración y experimento, y el alcance frente a los objetivos.
+Ninguna de estas lecturas requiere instalar herramientas. En la tesis, el glosario y la notación preceden a la introducción.
 
 ## Resultados conservados
 
@@ -64,4 +63,4 @@ Para compilar o repetir experimentos, consultar las [instrucciones de reproducci
 
 [Índice de entrega](Documentos/04-Administrativo-TG2/Entrega-Final/README.md) · [Revisión matemática y obligaciones](formalizacion/REVISION-MANUSCRITO.md) · [Índice de evidencia](Documentos/06-Evidencia-TG2/README.md) · [Bitácora](BITACORA_TG2.md) · [Ruta de estudio](RUTA_DE_ESTUDIO.md).
 
-Los informes fechados conservan el estado de cada etapa. Las expresiones «sin commit», «sin push» o «local» describen aquellas ejecuciones. La organización para revisión no implica envío, dictamen ni aprobación académica.
+Los informes fechados conservan el estado de cada etapa. Las expresiones «sin commit», «sin push» o «local» describen aquellas ejecuciones. La entrega de esta versión final no implica dictamen ni aprobación académica.

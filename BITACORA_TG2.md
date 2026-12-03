@@ -4,6 +4,8 @@
 
 Por solicitud del autor, antes de enviar la tesis al director, la portada pasa del 20/10/2026 al 03/12/2026; el contenido se había actualizado el 1 de diciembre sin cambiar esa fecha. Solo cambia esa línea de `_tesis-frontmatter.md`. Se regeneran Markdown, Word (130 páginas) y PDF (115 páginas) con 34 tablas de contenido idéntico, sin páginas vacías ni texto fuera de márgenes. Contenido, objetivos, teoremas, Lean y Rust no cambian. [Revisión de exportación](Documentos/06-Evidencia-TG2/2026-12-03/revision-exportacion.json).
 
+El autor indica que esta es la versión final. El README de entrada pasa a presentarla así y retira de la ruta de lectura la guía con preguntas de revisión para el director, que se conserva en `Documentos/04-Administrativo-TG2/Avances/`.
+
 ## Actualización del estado del arte — 1 de diciembre de 2026
 
 Por solicitud del autor se revisa el estado del arte del manuscrito frente a lo publicado desde la consulta del 12 de octubre. Se consultan las fuentes primarias el mismo día y se incorporan:

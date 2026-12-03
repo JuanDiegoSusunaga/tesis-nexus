@@ -9,6 +9,7 @@
 ## Acuerdos y evidencia
 
 - [x] Fechar la portada de la tesis el 03/12/2026, antes del envío al director, y regenerar Word (130 páginas) y PDF (115). Solo cambia la fecha; 34 tablas de contenido idéntico. [Revisión de exportación](Documentos/06-Evidencia-TG2/2026-12-03/revision-exportacion.json).
+- [x] Presentar el README de entrada como versión final, por indicación del autor; la guía con preguntas de revisión sale de la ruta de lectura y se conserva en `Avances/`.
 - [x] Actualizar el estado del arte con lo publicado hasta el 1 de diciembre de 2026: estimaciones cuánticas para curvas de 256 bits, resultado asintótico sobre Module-LWE, retiro de HAWK, refutación de las conjeturas de brechas de proximidad, formalizaciones de FRI/STARK, Alpenglow y canales laterales de ML-DSA. Manuscrito (Word 130 y PDF 115 páginas) y artículo regenerados; sin cambios en objetivos, teoremas ni código. [Fuentes y límites](Documentos/06-Evidencia-TG2/2026-12-01/Actualizacion-Estado-del-Arte/fuentes.json).
 - [ ] Ampliar la sección 2.7 con una comparación de las propuestas académicas de blockchain poscuántico del corpus (`05-Estado-del-Arte`), hoy representadas solo por [Yang23].
 - [ ] Revisar la sección 6.4.3 cuando el resultado sobre Module-LWE del 30 de noviembre tenga revisión independiente.

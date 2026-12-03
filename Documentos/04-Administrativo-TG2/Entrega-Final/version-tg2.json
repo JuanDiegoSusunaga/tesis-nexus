@@ -3,10 +3,10 @@
   "edicion": "nexus-unificado-revision-2026-12-03",
   "fecha": "2026-12-03",
   "fecha_utc": "2026-10-20T21:28:55.836301+00:00",
-  "estado": "Edición unificada para revisión del director: manuscrito, matemáticas Lean, workspace Rust y evidencia en un solo repositorio. Manuscrito y Lean conservan el alcance de las comprobaciones del 20 de octubre; el workspace Rust se actualiza el 10 de noviembre y es posterior al manuscrito. El 1 de diciembre de 2026 se actualiza el estado del arte del manuscrito y del artículo, con Word y PDF regenerados; objetivos, teoremas, Lean y Rust no cambian. El 3 de diciembre de 2026 la portada pasa a esa fecha, con Word y PDF regenerados; el contenido no cambia.",
+  "estado": "Edición unificada para revisión del director: manuscrito, matemáticas Lean, workspace Rust y evidencia en un solo repositorio. Manuscrito y Lean conservan el alcance de las comprobaciones del 20 de octubre; el workspace Rust se actualiza el 10 de noviembre y es posterior al manuscrito. El 1 de diciembre de 2026 se actualiza el estado del arte del manuscrito y del artículo, con Word y PDF regenerados; objetivos, teoremas, Lean y Rust no cambian. El 3 de diciembre de 2026 la portada pasa a esa fecha, con Word y PDF regenerados; el contenido no cambia. El autor la presenta como versión final.",
   "documentos": {
     "repositorio": "https://github.com/JuanDiegoSusunaga/tesis-nexus.git",
-    "commit_contexto": "fc96cc3256e9dbbc38a2c398ff65f3d6c9de7c1c",
+    "commit_contexto": "2a080fc54b1d29f9e7cb64b9af71b5134ed64f28",
     "identificacion": "El commit que contiene este manifiesto identifica todos los archivos de la edici?n unificada, incluido Rust; no hay subm?dulos ni segundo clon obligatorio.",
     "revision_conservada": "Se incorporan los cambios documentales previos, la gu?a explicada y la evidencia del ciclo durable; las descripciones sin commit/push corresponden a sus etapas hist?ricas.",
     "actualizacion_estado_l1": "Solo se consolida el repositorio Rust. Los cambios documentales locales anteriores se preservan y sus huellas se actualizan sin incorporarlos a un nuevo commit documental.",
@@ -87,8 +87,8 @@
     },
     {
       "archivo": "BITACORA_TG2.md",
-      "bytes": 227233,
-      "sha256": "c9b19fec3e8e392667a6cee9abca4d84dd06edbb309d309672cdbf182861cec3"
+      "bytes": 227477,
+      "sha256": "5c008b67f5089178dac83b9b456ffad30f325c77a8b9b967cafc951242a71644"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Capitulos/Cap1-Introduccion.md",
@@ -49197,13 +49197,13 @@
     },
     {
       "archivo": "PENDIENTES.md",
-      "bytes": 45742,
-      "sha256": "913c3af20201d4f948f3d381a37e239c573255bb5819dba7d1fa3d32027fcc1b"
+      "bytes": 45920,
+      "sha256": "934125633bd6fb55cb7d58847d6d6f00533204dd13a7e12fd41e3f9a713849f3"
     },
     {
       "archivo": "README.md",
-      "bytes": 7691,
-      "sha256": "3081602142a8e3aa67beef3e8b3f0cf6fbe4ac57470a5f0888bf1e764ef82075"
+      "bytes": 7077,
+      "sha256": "5c796c6f19013b923cedeca79aec95d1e61e9400383da74634db7e2f9c8857b6"
     },
     {
       "archivo": "RUTA_DE_ESTUDIO.md",
