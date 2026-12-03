@@ -4,7 +4,7 @@
 
 **Director: Pedro Mario Wightman Rojas**
 
-Edición organizada para revisión: **29 de octubre de 2026**. Manuscrito y resultados conservados del 20 de octubre. Prototipo Rust y artículo actualizados el **10 de noviembre de 2026**. Estado del arte del manuscrito y del artículo actualizado el **1 de diciembre de 2026**.
+Edición organizada para revisión: **29 de octubre de 2026**. Manuscrito y resultados conservados del 20 de octubre. Prototipo Rust y artículo actualizados el **10 de noviembre de 2026**. Estado del arte del manuscrito y del artículo actualizado el **1 de diciembre de 2026**. Portada de la tesis fechada el **3 de diciembre de 2026**.
 
 NEXUS estudia firmas digitales poscuánticas, gestión de claves y registros verificables para sistemas en general. La arquitectura blockchain de dos capas sirve como modelo de referencia. Este repositorio reúne el manuscrito, las demostraciones Lean, el prototipo Rust y su evidencia.
 

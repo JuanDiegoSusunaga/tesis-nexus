@@ -1,12 +1,12 @@
 {
   "esquema": 2,
-  "edicion": "nexus-unificado-revision-2026-12-01",
-  "fecha": "2026-12-01",
+  "edicion": "nexus-unificado-revision-2026-12-03",
+  "fecha": "2026-12-03",
   "fecha_utc": "2026-10-20T21:28:55.836301+00:00",
-  "estado": "Edición unificada para revisión del director: manuscrito, matemáticas Lean, workspace Rust y evidencia en un solo repositorio. Manuscrito y Lean conservan el alcance de las comprobaciones del 20 de octubre; el workspace Rust se actualiza el 10 de noviembre y es posterior al manuscrito. El 1 de diciembre de 2026 se actualiza el estado del arte del manuscrito y del artículo, con Word y PDF regenerados; objetivos, teoremas, Lean y Rust no cambian.",
+  "estado": "Edición unificada para revisión del director: manuscrito, matemáticas Lean, workspace Rust y evidencia en un solo repositorio. Manuscrito y Lean conservan el alcance de las comprobaciones del 20 de octubre; el workspace Rust se actualiza el 10 de noviembre y es posterior al manuscrito. El 1 de diciembre de 2026 se actualiza el estado del arte del manuscrito y del artículo, con Word y PDF regenerados; objetivos, teoremas, Lean y Rust no cambian. El 3 de diciembre de 2026 la portada pasa a esa fecha, con Word y PDF regenerados; el contenido no cambia.",
   "documentos": {
     "repositorio": "https://github.com/JuanDiegoSusunaga/tesis-nexus.git",
-    "commit_contexto": "2c0cfe01a483aff9dec80734c3bff4d31ea85f90",
+    "commit_contexto": "fc96cc3256e9dbbc38a2c398ff65f3d6c9de7c1c",
     "identificacion": "El commit que contiene este manifiesto identifica todos los archivos de la edici?n unificada, incluido Rust; no hay subm?dulos ni segundo clon obligatorio.",
     "revision_conservada": "Se incorporan los cambios documentales previos, la gu?a explicada y la evidencia del ciclo durable; las descripciones sin commit/push corresponden a sus etapas hist?ricas.",
     "actualizacion_estado_l1": "Solo se consolida el repositorio Rust. Los cambios documentales locales anteriores se preservan y sus huellas se actualizan sin incorporarlos a un nuevo commit documental.",
@@ -87,8 +87,8 @@
     },
     {
       "archivo": "BITACORA_TG2.md",
-      "bytes": 226641,
-      "sha256": "3f37211fa180294062bd14d4977f8a8383576047e444b3cfb063788f5318399f"
+      "bytes": 227233,
+      "sha256": "c9b19fec3e8e392667a6cee9abca4d84dd06edbb309d309672cdbf182861cec3"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Capitulos/Cap1-Introduccion.md",
@@ -133,7 +133,7 @@
     {
       "archivo": "Documentos/01-Manuscrito/Capitulos/_tesis-frontmatter.md",
       "bytes": 5688,
-      "sha256": "a9b255ac3633585a373f6d939cd3e50fbd6e48470a6f920d826f45b9546bdd2e"
+      "sha256": "937c4dbcbc070208554ceb7ee5c275aed5faf1353713d27554f257c04b50fdca"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Capitulos/_tesis-glosario.md",
@@ -192,28 +192,28 @@
     },
     {
       "archivo": "Documentos/01-Manuscrito/README.md",
-      "bytes": 14638,
-      "sha256": "6cc198a4c6a34b59ad27adc39780a1364eccec3adf393798ff96fa21164bfb9a"
+      "bytes": 15134,
+      "sha256": "0e813689a2bfe2cca63c2ff489fe1b898961f1ade4d246f56a8b443b7ff25dfb"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Tesis-NEXUS-completa.docx",
-      "bytes": 667464,
-      "sha256": "791d028114f0124681be413c1730ff648aa334b5d45ffae2a26ca1752ee3e0bf"
+      "bytes": 667424,
+      "sha256": "cf7e2f49827e6349114df1a20bd117da30d07e1fc389b225c086e06ff0c87903"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Tesis-NEXUS-completa.md",
       "bytes": 260008,
-      "sha256": "f1adf0c4ec672a16a1cf37d4a1cd56a9a011e7b43a2739409c900dceb67f0c58"
+      "sha256": "f17fc0d574a506dc32eeda9c61699e2fc299ff9a04da377965980e1e39733a07"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Tesis-NEXUS-completa.pdf",
-      "bytes": 3029360,
-      "sha256": "0ab3b2fd893121b1575a365a74a17f1fc58272edf1dd95508909c7cd6f466b41"
+      "bytes": 3029363,
+      "sha256": "dfd59f99d8fc08ce73d97eee224d24f1437fa4287432b1326332be141f4ec1de"
     },
     {
       "archivo": "Documentos/01-Manuscrito/plantilla-referencia.docx",
       "bytes": 11079,
-      "sha256": "9bd4dfcf09599d16c59bc0f4f5c3265033b0b3ae6e2a2fbc5542bfaea3318246"
+      "sha256": "231593975a765a2a245cf720bbfd2e287de8542f35db5b61d324a2360e81625a"
     },
     {
       "archivo": "Documentos/02-Investigacion-y-Notas/Alcance-y-Objetivos-v2.md",
@@ -49146,6 +49146,16 @@
       "sha256": "f4f1f58112d73d2e3854632723cec80d4e32c6f989594e1d4563c9f48883c01a"
     },
     {
+      "archivo": "Documentos/06-Evidencia-TG2/2026-12-03/formato-manuscrito.json",
+      "bytes": 4711,
+      "sha256": "43c26feab7c71961bb81d4caa571c98b1b25ca934ed8a7be3bf9fb797ec56fa2"
+    },
+    {
+      "archivo": "Documentos/06-Evidencia-TG2/2026-12-03/revision-exportacion.json",
+      "bytes": 3385,
+      "sha256": "4a34b5f68cc9314c02f13a0aceed37a3fc5296aa11de18bceaa9573d2c4295d1"
+    },
+    {
       "archivo": "Documentos/06-Evidencia-TG2/README.md",
       "bytes": 26408,
       "sha256": "b88a677dc89d245f2f2d5e9a895722908f737c00bd39d00b828e1df3dd0ad73c"
@@ -49187,13 +49197,13 @@
     },
     {
       "archivo": "PENDIENTES.md",
-      "bytes": 45464,
-      "sha256": "95d0e152c4b05e8a22719654a15d70c494539a48e1e4145a1c8ea900f6bc61ad"
+      "bytes": 45742,
+      "sha256": "913c3af20201d4f948f3d381a37e239c573255bb5819dba7d1fa3d32027fcc1b"
     },
     {
       "archivo": "README.md",
-      "bytes": 7632,
-      "sha256": "da320bbf62e5189d06b6716ba97b84d866e14eb2156c5b51ba039760c084f47c"
+      "bytes": 7691,
+      "sha256": "3081602142a8e3aa67beef3e8b3f0cf6fbe4ac57470a5f0888bf1e764ef82075"
     },
     {
       "archivo": "RUTA_DE_ESTUDIO.md",
