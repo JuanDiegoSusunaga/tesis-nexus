@@ -1,124 +1,84 @@
-\chapter{Conclusiones y Trabajo Futuro}\label{conclusiones-y-trabajo-futuro}
+\chapter{Conclusiones y Trabajo Futuro}\label{cap7-conclusiones}
 
-\section{Síntesis: el arco completado}\label{suxedntesis-el-arco-completado}
+\section{Síntesis general}\label{cap7-sintesis}
 
-Esta tesis se construyó como una sola cadena de razonamiento, y cada capítulo entregó su eslabón:
+A lo largo de este trabajo se caracterizó y probó un conjunto de herramientas orientadas a autenticar operaciones frente a amenazas poscuánticas, gestionar el ciclo de vida de sus claves y estudiar el sobrecosto de datos mediante una arquitectura de dos capas. La Tabla 7.1 resume qué se abordó en cada capítulo.
 
 {\small
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
-\caption{Síntesis: el arco completado.}\tabularnewline
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1800}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2400}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5800}}@{}}
+\caption{Resumen general de los resultados por capítulo.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Eslabón
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Capítulo
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Qué se estableció
+Componente
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado principal
 \end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Eslabón
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Capítulo
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Qué se estableció
+Componente
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado principal
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Amenaza & 1 & El adversario cuántico recupera claves (Shor) y falsifica firmas digitales de los sistemas; HNDL hace la migración urgente. \\
-Fundamentos & 2 & Retículos, ML-DSA, estándares NIST y entropía; distinción entre emparejamientos vulnerables a Shor y argumentos hash/FRI cuya seguridad cuántica exige justificación propia. \\
-Costo + Respuesta + Coherencia & 3 & Modelo de sobrecosto de datos y amortización por lotes; El modelo explicita condiciones y sensibilidad en la sección 6.6.5. \\
-Solución & 4 & Dilithium implementado y ligado a la transacción; derivación determinística por KDF. \\
-Capa operativa & 5 & Monitor de salud y rotación por épocas; fuente, custodia y borrado condicionan las garantías de entropía y secrecia hacia adelante. \\
-Validación & 6 & Fundamentos citados, complejidad, evidencia de componentes y cota conservadora ROM demostrada en Lean; equivalencia universal con Rust no demostrada. \\
+Capítulo 1 & Problema y alcance & Delimitación del foco en autenticación poscuántica frente al algoritmo de Shor y planteamiento de objetivos y límites. \\
+Capítulo 2 & Fundamentos & Revisión de retículos, estándares NIST (FIPS 203--206), min-entropía, pruebas de validez basadas en hash/FRI y estado del arte. \\
+Capítulo 3 & Arquitectura dual & Cuantificación del sobrecosto de datos de ML-DSA, modelo de amortización en dos capas, cuenta con clave rotable y requisitos de DA y consenso. \\
+Capítulo 4 & Núcleo criptográfico & Integración multinivel de ML-DSA mediante \texttt{fips204}, enlace con transacciones, higiene de memoria y derivación determinística desde semilla. \\
+Capítulo 5 & Gestión de claves & Monitoreo por min-entropía y pruebas RCT/APT (NIST SP 800-90B), bloqueo ante fallo, rotación por épocas, registro local y estudio de residencia efímera. \\
+Capítulo 6 y Anexo B & Validación formal y empírica & Revisión de reducciones de ML-DSA, análisis de complejidad, mediciones reproducibles en Rust y cota conservadora ROM demostrada en Lean 4 para AIR/FRI. \\
 \end{longtable}
 }
 
-El resultado es un modelo para proteger firmas digitales de sistemas de distintos dominios y estudiar la amortización de su sobrecosto. La viabilidad del sistema completo depende de probar la lógica de aplicación, disponer de los datos y satisfacer las condiciones de seguridad e integración identificadas en el análisis.
+El resultado integra diseño, prototipo por componentes y validación delimitada. Llevar este modelo a un sistema operativo completo depende de expresar la lógica real dentro de la capa de pruebas, implementar disponibilidad de datos y consenso en red y cerrar las obligaciones de seguridad identificadas en el análisis.
 
-\section{Balance de los objetivos}\label{balance-de-los-objetivos}
+\section{Balance de los objetivos}\label{cap7-balance-objetivos}
 
-Se reporta el grado de cumplimiento de cada objetivo con honestidad, distinguiendo lo modelado, lo implementado/verificado y lo pendiente:
+El grado de cumplimiento alcanzado en cada objetivo distingue entre lo especificado como modelo, lo comprobado en código o formalización y lo que permanece abierto.
 
-Objetivo 1 --- Diseñar la arquitectura Dual-Chain. \emph{Cumplido como modelo de referencia.} Se especificaron los roles de L1/L2, el camino de la firma post-cuántica, el modelo de cuenta (identidad estable vs. clave rotable), la disponibilidad de datos estilo PeerDAS, la secuenciación con incentivos y la finalidad rápida (Cap. 3). La realización operativa del consenso y la DA es trabajo futuro; el verificador post-cuántico (Nitro Verifier) cuenta ya con un PoC STARK implementado (Cap. 3, sección 3.5).
+El Objetivo 1 (diseñar la arquitectura Dual-Chain) se cumplió como modelo de referencia. Se definieron los roles de L1 y L2, el recorrido de la firma poscuántica, el modelo de cuenta con identidad estable y clave rotable, la disponibilidad de datos podable, la secuenciación con incentivos y el requisito de finalidad rápida (Capítulo 3). El despliegue en red del consenso y la disponibilidad de datos queda como trabajo futuro, mientras que el verificador cuenta con una prueba de concepto AIR/FRI implementada (sección 3.5).
 
-Objetivo 2 --- Núcleo criptográfico PQC. \emph{Cumplido funcionalmente.} La firma/verificación multinivel está implementada y comprobada mediante \texttt{fips204}. Las transacciones firman un digest externo SHA3-256; la garantía de contenido depende de su resistencia a colisiones, de la codificación y de las correspondencias de R1 (Cap. 4 y sección 6.4). La derivación determinística desde semilla está comprobada (\texttt{from\_seed} y \texttt{test\_deterministic\_from\_seed}); no equivale a certificación independiente del backend ni de la fuente.
+El Objetivo 2 (núcleo criptográfico poscuántico) se cumplió funcionalmente. La generación, firma y verificación multinivel de ML-DSA operan mediante \texttt{fips204}, ligadas a la validación previa de transacciones y con derivación determinística desde semilla verificada por pruebas unitarias (Capítulo 4). Como se documentó en la sección 4.3, el hash externo SHA3-256 introduce una restricción de composición para los perfiles mayores y las pruebas funcionales no sustituyen una certificación independiente del backend.
 
-Objetivo 3 --- Lógica de seguridad activa. \emph{Implementación y validación funcional del prototipo local; garantía de secrecia hacia adelante condicionada.} El gestor incorpora evaluación por lotes, bloqueo ante fallos de salud, recuperación mediante reevaluación y renovación de semilla, rotación de claves operativas y un registro autenticado de épocas. La suite de 197 pruebas incluye recuperación del historial público, rechazo de épocas retiradas y detección de retrocesos respecto de un punto de control confiable. Permanecen pendientes la custodia durable, la integración con L2/L1 y la vinculación y calificación de una fuente concreta (Cap. 5, secciones 5.3 y 5.8); no se atribuye a esos ensayos una demostración de eliminación de todas las copias ni de secrecia hacia adelante del despliegue.
+El Objetivo 3 (lógica de seguridad activa del ciclo de vida de claves) se implementó y probó a nivel de componente local, con la secrecia hacia adelante condicionada al despliegue. El gestor incorpora evaluación por lotes de 65.536 muestras, pruebas continuas RCT y APT con corte binomial exacto, bloqueo automático y recuperación, rotación atómica en memoria y un registro público autenticado de épocas verificado en la suite de 197 pruebas de referencia (Capítulo 5). Quedan pendientes la calificación de una fuente física concreta, la custodia durable de secretos y la integración del registro con L2 y L1.
 
-Objetivo 4 --- Validación formal y empírica. \emph{Cumplimiento parcial de la reducción concreta de seguridad de las firmas; resultados demostrados para los modelos y validación de componentes.} El análisis identifica el perfil ML-DSA implementado, distingue ROM y QROM y explicita las condiciones que impiden atribuir automáticamente las reducciones citadas al código. Se presenta la complejidad de las operaciones y evidencia de componentes: 29 casos Criterion, 40 mediciones STARK y 40 repeticiones multinúcleo. Las series H1/H2 conservan límites de procedencia. Los contraejemplos de proximidad justifican distinguir el verificador básico del verificador vinculado con raíz compartida. Este contrato está incorporado a Rust y conectado con \texttt{ActiveChain} mediante contexto local, con pruebas aisladas de aceptación, rechazo y concurrencia. Para el verificador matemático se demuestra en Lean una cota conservadora de aceptación falsa en ROM clásico finito, con consultas adaptativas, trabajo, reinicios y muestra compartida (sección 6.7.9). El refinamiento universal del ejecutable, una garantía concreta de inforjabilidad del código y la transferencia cuántica completa de AIR/FRI no se deducen de ese resultado.
+El Objetivo 4 (validación formal y empírica) tiene cumplimiento parcial en la reducción concreta de seguridad de las firmas, junto con resultados formales demostrados para el verificador del modelo y mediciones reproducibles de componentes. Se contrastaron las reducciones entre ML-DSA, Module-LWE, SelfTargetMSIS, Module-SIS y Mod-SIVP junto con las condiciones pendientes para trasladarlas al ejecutable (sección 6.4). Se caracterizó la complejidad \(O(k\ell\,n\log n)\) y se recopilaron mediciones controladas de firmas, verificación multinúcleo y pruebas STARK (sección 6.6). Además, tras encontrar contraejemplos en el verificador básico, se incorporó a Rust el verificador vinculado con raíz compartida conectado a \texttt{ActiveChain}, y en Lean 4 se demostró una cota conservadora de aceptación falsa para el verificador matemático de bytes en un ROM clásico finito (Anexo B). De ese resultado no se deducen equivalencia universal con el binario Rust ni transferencia cuántica (QROM).
 
-\section{Contribuciones}\label{contribuciones}
+\section{Contribuciones}\label{cap7-contribuciones}
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Un modelo formal y prototipo de referencia de firmas post-cuánticas (Dilithium) en una arquitectura dual-chain para sistemas en general, con operaciones de firma implementadas y comprobadas funcionalmente.
-\item
-  El análisis cuantificado del sobrecosto post-cuántico (Cap. 3): la cuantificación del aumento de datos y un modelo de amortización sujeto a prueba de la lógica, disponibilidad y costo del prover. La sensibilidad del modelo (sección 6.6.5) explicita cómo cambian los resultados con esos supuestos.
-\item
-  El requisito de coherencia post-cuántica de la capa de pruebas (su seguridad debe justificarse en el modelo de amenaza), con la tensión Dilithium-vs-STARK-friendliness identificada como decisión de diseño consciente.
-\item
-  La trazabilidad de los fundamentos de seguridad: identificación de MLWE, SelfTargetMSIS y MSIS, de las condiciones de las reducciones y de los límites para aplicarlas al prototipo (Cap. 6, sección 6.4).
-\item
-  La gestión activa de claves mediante min-entropía, pruebas de salud y rotación por épocas, con las condiciones de custodia y destrucción necesarias para evaluar secrecia hacia adelante (sección 5.8).
-\item
-  El modelo de cuenta (identidad estable, política de verificación, \emph{epoch}) + Registro de Claves, que resuelve la coexistencia de rotación/migración PQC con identidad estable.
-\item
-  La evaluación de residencia efímera de claves: comparación de clave cacheada y reexpansión por firma, con sobrecostos históricos aproximados de 0,75 ms en H1 y 0,12 ms en H2. R5 incorpora inventario de representaciones, modelo de captura, sensibilidad y tres pruebas. Conservar la semilla mantiene la capacidad de firma. W describe regiones y tiempos bajo hipótesis explícitas; la observación de todas las copias y la custodia protegida siguen pendientes (Cap. 5, sección 5.6).
-\item
-  La cota conservadora de aceptación falsa en ROM clásico finito (sección 6.7.9), demostrada en Lean para el verificador matemático de bytes, con trabajo, consultas adaptativas, muestra compartida y reinicios. Sus ejemplos numéricos se enlazan con la probabilidad del modelo. No acredita equivalencia universal con Rust ni seguridad cuántica del protocolo.
-\end{enumerate}
+El aporte principal de la tesis es la caracterización e integración cuantificada de herramientas poscuánticas existentes dentro de un mismo marco de evaluación. En el plano arquitectónico, el trabajo mide el sobrecosto de datos de ML-DSA frente a ECDSA, formula el modelo de amortización por lotes en dos capas junto con su sensibilidad a la disponibilidad de datos y al costo del probador (secciones 3.4 y 6.6.5), y propone separar identidad estable y política de verificación por época mediante un registro de claves (sección 3.6). También deja explícito el requisito de coherencia poscuántica en la capa de pruebas y el compromiso de ingeniería que implica combinar ML-DSA con pruebas STARK (sección 3.5.1).
 
-\section{Limitaciones}\label{limitaciones}
+En el plano criptográfico y operativo, el proyecto documenta el paso desde una métrica inadecuada de entropía de Shannon hacia min-entropía y pruebas de salud en línea RCT/APT según NIST SP 800-90B con bloqueo automático, además de ofrecer un inventario de representaciones en memoria y un modelo de residencia efímera para comparar firma cacheada y reexpansión desde semilla (sección 5.6).
 
-Se declaran con franqueza, pues delimitan honestamente el aporte:
+En el plano de validación formal, se explicitan las obligaciones que separan las reducciones bibliográficas de ML-DSA del código implementado (sección 6.4), se documentan contraejemplos de diseño que motivaron el verificador AIR/FRI vinculado y se aporta una cota conservadora de aceptación falsa mecanizada en Lean 4 en el modelo ROM clásico finito, considerando consultas adaptativas, muestra compartida, trabajo del \emph{nonce} y reinicios (Anexo B).
 
-\begin{itemize}
-\tightlist
-\item
-  Alcance del prototipo. La arquitectura dual se entrega como modelo y el STARK como PoC de una transición ilustrativa. \texttt{ActiveChain} ya verifica el contrato desde contexto local antes de registrar envíos de validez; no se mantiene la aceptación heredada por formato o tamaño. El AIR escalar no valida las raíces SHA3 generales del motor L2: los lotes fuera del modelo se rechazan, sin truncarlas ni anunciar una prueba de transacciones. Los positivos de integración son casos escalares sintéticos. La recuperación del testigo pequeño, los límites de soundness y la separación del modo optimista se detallan en la sección 6.7. Las mediciones no validan una aplicación completa y el control de duplicados en memoria no demuestra consenso entre reinicios.
-\item
-  Garantías condicionales. La seguridad del esquema de firma requiere los supuestos y la correspondencia descritos en Cap. 6. La autorización, la vigencia de claves, las transiciones, el consenso y la disponibilidad de datos requieren validación propia.
-\item
-  Alcance de la prueba ROM. El resultado de la sección 6.7.9 usa un solo oráculo clásico ideal, perfiles de 16 a 4096 filas, trabajo de 12 o 20 bits y límite de 512 extracciones del selector. La cota conserva el error de acoplamiento y las excepciones explícitas. La equivalencia universal con Rust, sus codecs y operaciones de máquina no está demostrada; tampoco se deducen garantías de SHA3 determinista ni QROM.
-\item
-  Aplicabilidad a distintos dominios. El modelo se plantea para sistemas en general; su adaptación a cada aplicación requiere definir y validar sus reglas de autorización y transición de estado. Los experimentos del prototipo no acreditan su funcionamiento en todos los dominios.
-\item
-  Novedad de síntesis. El aporte no es un resultado de frontera ---la frontera (Ethereum, Solana) converge hacia lo mismo---, sino su síntesis formal y cuantificada para sistemas en general; las coincidencias con propuestas externas aportan contexto y no sustituyen la validación propia.
-\item
-  El Objetivo 3 es una rama necesaria pero lateral del arco central (firmas + dual-chain + validación).
-\item
-  Fuera de alcance: confidencialidad post-cuántica (requeriría un KEM), seguridad de implementación (canales laterales, fallos), y la biometría (eliminada).
-\end{itemize}
+\section{Limitaciones}\label{cap7-limitaciones}
 
-\section{Trabajo futuro}\label{trabajo-futuro}
+El trabajo conserva fronteras claras derivadas de su carácter de prototipo y modelo de referencia. La arquitectura de dos capas no opera todavía sobre una red con consenso bizantino ni disponibilidad de datos distribuida, y el verificador STARK actual comprueba una recurrencia escalar ilustrativa sin aritmetizar ML-DSA ni ocultar el testigo (no ofrece conocimiento cero). En \texttt{ActiveChain}, el rechazo de raíces SHA3 generales fuera del dominio escalar y el control de envíos repetidos en memoria son controles locales y no demuestran persistencia ni consenso ante reinicios.
 
-Agenda priorizada, derivada de las limitaciones:
+En seguridad formal, las reducciones de ML-DSA están sujetas a las condiciones pendientes de la sección 6.4, y la demostración en Lean 4 del Anexo B cubre un único oráculo aleatorio clásico ideal para perfiles de 16 a 4.096 filas, trabajo de 12 o 20 bits y límite de 512 extracciones del selector, sin demostrar equivalencia universal con el binario Rust ni seguridad en QROM. Asimismo, trasladar el modelo a un dominio específico requiere definir y validar sus propias reglas de autorización y transición. Finalmente, quedaron declaradamente fuera del alcance la confidencialidad poscuántica mediante KEM, la protección contra canales laterales en hardware y la autenticación biométrica con extractores difusos.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Evidencia empírica y reproducibilidad. Completar los metadatos ausentes de las series H1/H2 antes de atribuirles capacidad sostenida o comparaciones causales. Las 197 pruebas funcionales y las mediciones de componentes no sustituyen la validación de una aplicación completa ni la medición de todas las copias de secretos.
-\item
-  Cierre del Objetivo 3. Tras comprobar monitor, rotación efectiva y registro local, integrar la custodia durable y la política de épocas en L2, y validar el anclaje externo. Para un despliegue concreto debe vincularse el flujo observado con la fuente utilizada y documentar su calificación. La reexpansión de una misma semilla por firma y la rotación de épocas son operaciones diferentes.
-\item
-  Refinamiento de la implementación y extensión cuántica. Demostrar la correspondencia universal entre el verificador matemático y el ejecutable, incluidas codificaciones, operaciones de máquina y comportamiento del selector. La cota conservadora del modelo ROM ya está demostrada. La transferencia QROM de AIR/FRI, incluida una cota útil de omisión cuántica, constituye una línea de investigación independiente. La aritmetización de ML-DSA y de una aplicación completa, la vinculación integral de raíces y la ocultación del testigo son extensiones adicionales.
-\item
-  Detección mediante señuelos. Evaluar como idea complementaria el \emph{Deception Engine}: conmutar a un par señuelo ML-DSA bajo una condición de alarma y detectar su uso mediante un verificador que actúe como \emph{honeychecker}. La condición de alarma, la protección de la clave legítima y la respuesta deben especificarse antes de atribuirle una garantía. El mecanismo no está implementado ni constituye una contribución de seguridad demostrada; los antecedentes de señuelos {[}JR13; US10521584{]} y una búsqueda exploratoria no establecen prioridad de la propuesta.
-\end{enumerate}
+\section{Trabajo futuro}\label{cap7-trabajo-futuro}
 
-\section{Reflexión final}\label{reflexiuxf3n-final}
+Las limitaciones anteriores sugieren cuatro líneas directas de continuación. En evidencia experimental, conviene ampliar las mediciones hacia cargas completas de transacción —más allá de operaciones aisladas— y evaluar en entornos controlados la eliminación efectiva de copias de secretos en memoria.
 
-La amenaza cuántica motiva estudiar esquemas de autenticación y sus costos de integración. NEXUS aporta un modelo de arquitectura dual, componentes de firma y gestión de claves comprobados funcionalmente, y resultados formales bajo hipótesis explícitas. La cota de aceptación falsa del verificador matemático en ROM clásico es un resultado demostrado del modelo; la reducción concreta de seguridad de las firmas implementadas y las garantías del sistema completo conservan el alcance parcial y las condiciones declaradas en esta tesis.
+Para cerrar el ciclo operativo del Objetivo 3, el siguiente paso es vincular y calificar una fuente física de entropía conforme a NIST SP 800-90B, incorporar custodia persistente en hardware para la semilla e integrar la política de épocas y su registro autenticado dentro del secuenciador L2 y el anclaje en L1.
 
-NEXUS aporta una síntesis de arquitectura, gestión de claves y evaluación de componentes, con resultados reproducibles y límites explícitos. Completar las obligaciones formales identificadas por R1 y las integraciones pendientes permitirá evaluar el paso del modelo a un sistema operativo; la coincidencia con propuestas externas no demuestra ese resultado.
+En verificación formal y criptografía poscuántica, quedan abiertos el refinamiento de implementación entre el verificador matemático en Lean y el ejecutable Rust, la transferencia completa al modelo cuántico (QROM) del protocolo AIR/FRI —incluyendo una cota útil de omisión cuántica—, la aritmetización de ML-DSA y la ocultación del testigo para obtener conocimiento cero.
+
+Como línea exploratoria adicional de defensa en profundidad, puede evaluarse un mecanismo de detección mediante claves señuelo (\emph{honeychecker}) inspiradas en trabajos previos {[}JR13; US10521584{]}, especificando previamente sus condiciones de activación, la protección de la clave legítima y la respuesta operativa antes de atribuirle garantías de seguridad.
+
+\section{Reflexión final}\label{cap7-reflexion-final}
+
+La transición hacia firmas resistentes a computadores cuánticos no se reduce a sustituir una primitiva por otra: obliga a equilibrar tamaño de datos, calidad de la aleatoriedad, manejo de claves y verificación formal. En ese contexto, NEXUS aporta una caracterización reproducible y una prueba integrada de un conjunto de herramientas —ML-DSA, arquitectura de dos capas, controles NIST SP 800-90B, implementación en Rust y formalización en Lean 4— dejando documentados tanto los resultados verificados como las brechas concretas que separan un prototipo de referencia de un sistema en producción.

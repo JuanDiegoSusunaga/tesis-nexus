@@ -1,60 +1,56 @@
-\chapter{Introducción}\label{introducciuxf3n}
+\chapter{Introducción}\label{cap1-introduccion}
 
-\section{Contexto y motivación}\label{contexto-y-motivaciuxf3n}
+\section{Contexto y motivación}\label{cap1-contexto-y-motivacion}
 
-Los sistemas digitales emplean criptografía de clave pública para autenticar operaciones, verificar la integridad de registros y proteger comunicaciones: las firmas digitales sustentan la autenticación y los esquemas de cifrado protegen la confidencialidad. Hoy esa criptografía es, casi universalmente, RSA y criptografía de curva elíptica (ECC), cuya seguridad se apoya en la dureza de la factorización y del logaritmo discreto.
+Los sistemas digitales dependen de la criptografía de clave pública para autenticar operaciones, verificar la integridad de registros y proteger comunicaciones. Hoy esa base recae casi por completo en RSA y en la criptografía de curva elíptica (ECC), cuya seguridad depende de la dificultad de factorizar enteros grandes y de resolver el logaritmo discreto.
 
-La computación cuántica amenaza ese cimiento. El algoritmo de Shor resuelve ambos problemas en tiempo polinómico sobre un computador cuántico suficientemente grande, rompiendo RSA y ECC. Aunque tal computador no existe aún, la amenaza es presente por el fenómeno "Harvest Now, Decrypt Later" (HNDL): un adversario puede cosechar hoy información (datos cifrados, claves públicas expuestas) y explotarla mañana, cuando disponga de capacidad cuántica. Para sistemas que requieren preservar la autenticidad o la confidencialidad de su información a largo plazo, esto motiva adoptar criptografía post-cuántica (PQC) desde ya, no cuando la amenaza se materialice. La estandarización del NIST (FIPS 203/204/205, finalizados en 2024) y la migración de las grandes cadenas (Cap. 2) confirman que esta transición está en marcha.
+La computación cuántica cambia ese panorama porque el algoritmo de Shor resuelve ambos problemas en tiempo polinómico sobre una máquina cuántica suficientemente grande y tolerante a fallos. Aunque esa máquina todavía no existe, los sistemas que necesitan conservar autenticidad o confidencialidad a largo plazo deben preparar la transición con anticipación. La publicación de los estándares poscuánticos del NIST en 2024 (FIPS 203, FIPS 204 y FIPS 205) y los planes de migración de distintas redes distribuidas (Capítulo 2) muestran que el cambio ya está en marcha.
 
-\section{Modelo de amenaza}\label{modelo-de-amenaza}
+\section{Modelo de amenaza}\label{cap1-modelo-de-amenaza}
 
-Una validación de seguridad requiere un modelo de amenaza preciso. NEXUS distingue cuidadosamente dos amenazas cuánticas, frecuentemente confundidas:
+Al analizar la amenaza cuántica conviene separar dos problemas distintos que suelen mezclarse:
 
 \begin{enumerate}
 \def\labelenumi{(\Alph{enumi})}
 \item
-  Amenaza a la confidencialidad (HNDL en sentido estricto). Datos cifrados con un esquema clásico y cosechados hoy podrían descifrarse en el futuro. Mitigar esto requiere un mecanismo de encapsulado de claves (KEM) post-cuántico (p. ej. ML-KEM / Kyber, FIPS 203). Esta amenaza queda fuera del alcance de esta tesis, que se centra en las firmas; se enuncia como trabajo futuro (Cap. 7).
+  Confidencialidad (cosechar hoy para descifrar mañana). Un atacante puede guardar tráfico cifrado con esquemas clásicos hoy y descifrarlo en el futuro cuando tenga capacidad cuántica. Mitigar esto requiere un mecanismo poscuántico de encapsulado de claves (KEM), como ML-KEM (FIPS 203). Este frente queda fuera del alcance de la tesis y se deja como trabajo futuro.
 \item
-  Amenaza a la autenticación (el foco de NEXUS). Una clave pública clásica expuesta permite a un adversario con capacidad cuántica suficiente aplicar Shor a los problemas de factorización o logaritmo discreto y falsificar firmas. NEXUS estudia la sustitución de ECDSA por ML-DSA, derivado de CRYSTALS-Dilithium (Cap. 4). La validación de sus fundamentos y las obligaciones para obtener una garantía concreta de la implementación se presentan en la sección 6.4; el funcionamiento de la API no constituye por sí solo una prueba de inforjabilidad.
+  Autenticación y firmas digitales (el foco de este trabajo). Si una clave pública clásica queda expuesta, un atacante con suficiente capacidad cuántica podría recuperar la clave privada mediante el algoritmo de Shor y falsificar firmas. NEXUS estudia la sustitución de ECDSA por ML-DSA, basado en CRYSTALS-Dilithium (Capítulo 4), junto con los supuestos que respaldan su seguridad (sección 6.4).
 \end{enumerate}
 
-Magnitud estimada de la amenaza (B). Las estimaciones de recursos publicadas en 2026 sitúan el logaritmo discreto en curvas de 256 bits, base de ECDSA sobre secp256k1, en circuitos de unos 1200 a 1450 cúbits lógicos y entre 70 y 90 millones de puertas Toffoli. Con hardware superconductor de tasa de error \(10^{-3}\), investigadores de Google, la Ethereum Foundation y Stanford estiman menos de medio millón de cúbits físicos y una ejecución de minutos {[}BZG+26{]}. Un análisis independiente para iones atrapados estima 19 397 cúbits físicos y unos 26 días {[}HTY+26{]}. Son estimaciones de recursos para máquinas tolerantes a fallos que aún no existen, no demostraciones de un ataque. Aun así, una ejecución de minutos vuelve relevante la ventana entre la difusión de una transacción que revela la clave pública y su confirmación (véase la mitigación complementaria más abajo).
+Las estimaciones de recursos publicadas en 2026 ubican el ataque al logaritmo discreto en curvas de 256 bits (como secp256k1, usada en ECDSA) en circuitos de entre 1.200 y 1.450 cúbits lógicos y entre 70 y 90 millones de puertas Toffoli. Con hardware superconductor de tasa de error \(10^{-3}\), equipos de Google, la Ethereum Foundation y Stanford estiman menos de medio millón de cúbits físicos y una ejecución del orden de minutos {[}BZG+26{]}; un análisis independiente para iones atrapados calcula 19.397 cúbits físicos y unos 26 días {[}HTY+26{]}. Aunque se trata de estimaciones para hardware tolerante a fallos que aún no existe, una ventana de minutos hace relevante el tiempo entre la difusión de una transacción que expone la clave pública y su confirmación.
 
-Adversario. El análisis de las firmas considera los modelos clásicos y cuánticos de las reducciones citadas, incluido QROM cuando corresponde a R1. Para AIR/FRI se distingue la derivación interactiva ideal de la cota demostrada para el verificador matemático en ROM clásico (secciones 6.7.8--6.7.9); su extensión QROM completa permanece como trabajo futuro (sección 6.7.10). Los canales laterales, fallos de implementación y el consenso operativo quedan fuera de esta validación; el diseño asume las condiciones de consenso de la sección 3.10.
+Derivar direcciones mediante un hash de la clave pública, \(H(pk)\), evita exponerla antes del primer uso, pero esa protección desaparece en cuanto se transmite una transacción y depende de la resistencia a preimagen del hash y del protocolo de uso. Por ello no reemplaza a una firma poscuántica; en la sección 3.6 se describe cómo combinar una identidad estable con claves rotables por época.
 
-Mitigación complementaria de la exposición. Derivar la dirección como \(H(pk)\) evita mostrar directamente la clave pública mientras no se revele por otro canal. Esta condición deja de cumplirse cuando la transacción transmite la clave. La protección depende también de la resistencia de preimagen del hash y del protocolo de uso; no garantiza que la clave sea irrecuperable ni sustituye una firma post-cuántica. El modelo de identidad estable y claves por época se desarrolla en la sección 3.6.
+En cuanto al adversario, el estudio de las firmas revisa las reducciones clásicas y cuánticas publicadas en la literatura (incluyendo el modelo de oráculo aleatorio cuántico cuando aplica en la sección 6.4). Para el verificador de pruebas AIR/FRI del prototipo, la formalización demostrada en Lean 4 cubre el modelo de oráculo aleatorio clásico finito (Anexo B), mientras su extensión cuántica completa queda como trabajo futuro. Los ataques de canal lateral, los fallos físicos de implementación y el consenso en red real están fuera del alcance de esta validación.
 
-\section{El problema: seguridad post-cuántica a un costo tractable}\label{el-problema-seguridad-post-cuuxe1ntica-a-un-costo-tractable}
+\section{El problema}\label{cap1-el-problema}
 
-Adoptar firmas post-cuánticas no es gratis. Una firma Dilithium es \textasciitilde50× más grande que una firma ECDSA (3 309 B vs. 64 B). Aplicada de forma ingenua sobre una blockchain de cadena única, el modelo limitado por ancho de banda estima una reducción de rendimiento de orden 20× bajo sus tamaños y capacidad asumidos (Cap. 3, sección 3.3); no es una medición de un sistema completo, reabriendo el trilema de la blockchain (escalabilidad, seguridad, descentralización) que se creía en vías de solución.
+Pasar de firmas clásicas a firmas poscuánticas tiene un costo directo en datos. Una firma ML-DSA (perfil Dilithium3) ocupa 3.309 bytes frente a los 64 bytes de ECDSA, es decir, alrededor de 52 veces más. Si se colocan esas firmas tal cual sobre una cadena de un solo nivel limitada por ancho de banda, el modelo analítico del Capítulo 3 estima una caída de rendimiento cercana a un factor de 20 bajo sus parámetros base, lo que tensiona el equilibrio entre seguridad, escalabilidad y descentralización.
 
-El problema central de esta tesis es, por tanto:
+La pregunta central que guía este trabajo es:
 
-¿Cómo proteger las firmas digitales de sistemas en general frente a la amenaza cuántica y gestionar su sobrecosto mediante una arquitectura blockchain dual escalable?
+¿Cómo proteger las firmas digitales de sistemas en general frente a la amenaza cuántica y manejar su sobrecosto mediante una arquitectura blockchain de dos capas?
 
-La respuesta de NEXUS es un modelo de arquitectura dual: L2 ejecuta operaciones y L1 recibe compromisos y pruebas por lote. La amortización depende de aritmetizar la lógica pertinente, disponer de los datos y asumir el costo de generación de las pruebas (sección 6.6.5). La PoC actual evalúa una recurrencia ilustrativa y no demuestra todavía la verificación de firmas ML-DSA dentro de ese flujo completo.
+La alternativa estudiada en NEXUS separa el trabajo en dos niveles: una capa activa (L2) ejecuta operaciones y agrupa lotes, mientras una capa de anclaje (L1) recibe compromisos y pruebas resumidas. Que ese esquema logre amortizar el costo depende de tres factores prácticos: disponer de los datos necesarios, asumir el costo de generar pruebas y expresar la lógica real dentro del sistema de pruebas (sección 6.6.5). En el prototipo actual la prueba de concepto evalúa una recurrencia sencilla de ejemplo y todavía no verifica firmas ML-DSA completas dentro de ese flujo.
 
-\section{Propuesta y contribución}\label{propuesta-y-contribuciuxf3n}
+\section{Propuesta y contribución}\label{cap1-propuesta-y-contribucion}
 
-NEXUS modela y prototipa firmas digitales post-cuánticas y gestión activa de claves para sistemas en general. Analiza los fundamentos de seguridad de CRYSTALS-Dilithium/ML-DSA y el sobrecosto de datos que motiva una arquitectura blockchain dual con pruebas de validez post-cuánticas; la validación se delimita a las condiciones y los componentes estudiados.
+Este trabajo se plantea como un proyecto de caracterización y prueba de un conjunto de herramientas juntas para autenticar operaciones frente a amenazas poscuánticas y administrar el ciclo de vida de las claves. En lugar de proponer un primitivo criptográfico nuevo, NEXUS reúne herramientas existentes —firmas ML-DSA, una arquitectura de referencia en dos capas, controles en línea de aleatoriedad y rotación de claves, y verificación en Rust y Lean 4— para medir cuánto cuestan, comprobar cómo encajan y delimitar con claridad qué garantizan y qué no.
 
-El trabajo se organiza como una sola cadena de razonamiento:
+La Figura 1.1 resume cómo se conectan las etapas del trabajo, desde la amenaza cuántica hasta la evaluación de componentes.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{../Figuras/figura-1-1-arco.pdf}
-\caption{Secuencia del argumento de la tesis. Fuente: elaboración propia. El esquema organiza el argumento; el estado y los límites de su validación se detallan en los capítulos 5 y 6.}
+\caption{Secuencia general del trabajo: amenaza cuántica, firmas poscuánticas, sobrecosto de datos, arquitectura de dos capas, pruebas de validez y validación. Fuente: elaboración propia.}
 \end{figure}
 
-Naturaleza del aporte. El entregable es un modelo matemático-computacional acompañado de un prototipo de referencia. La arquitectura se especifica y modela; el núcleo de firmas cuenta con implementación y registros de pruebas. La gestión activa de claves conserva las integraciones pendientes de la sección 5.8. El análisis de seguridad presenta fundamentos citados y condiciones cuya correspondencia con el prototipo debe completarse (sección 6.4). La capa de computación verificable se entrega como PoC STARK de una transición ilustrativa, con los límites de la sección 6.7; la aritmetización completa y el consenso bizantino operativo permanecen como diseño de referencia y trabajo futuro.
+El entregable combina un modelo documentado con un prototipo de referencia por componentes. El núcleo de firmas ML-DSA y la derivación determinística desde semilla están implementados y probados en Rust (Capítulo 4); el gestor de claves con monitoreo de entropía, rotación por épocas y registro local autenticado está implementado a nivel de componente con las integraciones externas pendientes señaladas en la sección 5.8; la capa de pruebas se entrega como una prueba de concepto AIR/FRI sobre una transición ilustrativa, auditada y acotada en Lean 4 en el modelo clásico (Capítulo 6 y Anexo B).
 
-Novedad. La criptografía post-cuántica, los esquemas de firma reticulares y los \emph{rollups} existen por separado. La contribución de NEXUS es la síntesis específica:
+Las firmas reticulares, los controles de entropía y los esquemas de dos capas existen por separado en la literatura y en iniciativas como Ethereum y Solana (Capítulo 2). El aporte de esta tesis está en caracterizarlos juntos de manera cuantificada: medir el sobrecosto real de las firmas poscuánticas, formular las condiciones bajo las cuales una arquitectura dual permite amortizarlo y documentar las brechas técnicas que aparecen al pasar del modelo a una implementación en Rust y a una verificación formal en Lean.
 
-el estudio formal y cuantificado del sobrecosto de datos de las firmas post-cuánticas y de su amortización en una arquitectura dual-chain. El costo de anclaje por operación tiende al de su diferencia de estado si el tamaño de prueba crece sublinealmente con el lote y la política de disponibilidad permite ese presupuesto de publicación; la realización completa de la capa de pruebas conserva las condiciones de la sección 6.7.
-
-Las propuestas de Ethereum y Solana aportan antecedentes para esta dirección de diseño (Cap. 2); su coincidencia no demuestra la seguridad ni la viabilidad de la implementación de NEXUS.
-
-\section{Objetivos}\label{objetivos}
+\section{Objetivos}\label{cap1-objetivos}
 
 Objetivo general. Diseñar, modelar y validar formalmente un modelo matemático-computacional de firmas digitales post-cuánticas (CRYSTALS-Dilithium) para una arquitectura blockchain dual orientada a sistemas seguros y resilientes de distintos dominios, incorporando la gestión activa del ciclo de vida de claves y la prueba formal de su seguridad (reducción a Module-LWE) y de su complejidad computacional.
 
@@ -73,27 +69,29 @@ Objetivos específicos.
   Formalizar y validar la seguridad y la complejidad: reducción de la in-forjabilidad de Dilithium a Module-LWE / SelfTargetMSIS / Module-SIS \ensuremath{\rightarrow} Mod-SIVP, con el argumento de resistencia cuántica; y análisis de complejidad (notación O) (Cap. 6).
 \end{enumerate}
 
-Alcance de cumplimiento. El componente de reducción de seguridad del objetivo general y del objetivo específico 4 tiene cumplimiento parcial: se identifican los resultados publicados, sus condiciones y las correspondencias pendientes para ML-DSA implementado (sección 6.4), sin afirmar una cadena concreta completa para el ejecutable. Las demostraciones propias incluyen resultados de los modelos y la cota conservadora de aceptación falsa del verificador matemático AIR/FRI en ROM clásico (sección 6.7.9); esa cota no es una prueba de inforjabilidad de ML-DSA. En el objetivo 3 se comprueban monitor, rotación por épocas y registro local; la secrecia hacia adelante permanece condicionada por la custodia y la eliminación de secretos (sección 5.5). El capítulo 7 evalúa los objetivos con estas distinciones.
+Respecto al grado de cumplimiento, conviene precisar dos puntos desde el inicio. En el Objetivo 4, la reducción concreta de seguridad de las firmas se cubre de forma parcial: se contrastan las demostraciones publicadas y se documentan los pasos pendientes para ligarlas al ejecutable implementado (sección 6.4), mientras las demostraciones propias en Lean 4 corresponden a la cota conservadora de aceptación falsa del verificador AIR/FRI en ROM clásico (Anexo B). En el Objetivo 3, el monitor de salud, la rotación por épocas y el registro local se prueban a nivel de software, pero la secrecia hacia adelante en despliegue depende también de la custodia y del borrado efectivo de secretos (sección 5.5). El Capítulo 7 presenta el balance completo frente a cada objetivo.
 
-\section{Alcance}\label{alcance}
+\section{Alcance}\label{cap1-alcance}
 
-Dominio de aplicación. NEXUS se plantea para sistemas en general que necesitan autenticar operaciones, conservar registros verificables y gestionar el ciclo de vida de sus claves. En este trabajo, una transacción representa una operación firmada que modifica el estado de una aplicación; puede corresponder, por ejemplo, a la actualización de un registro o de un permiso. La arquitectura blockchain dual es el entorno de referencia del modelo y del prototipo. Cada aplicación debe definir sus reglas de autorización y transición de estado; los resultados de los componentes no constituyen validación de todas las aplicaciones posibles.
+NEXUS está orientado a sistemas que requieren autenticar operaciones, conservar registros verificables y administrar claves de firma. En este texto una transacción representa una operación firmada que actualiza un estado —por ejemplo, un registro o un permiso—, y la arquitectura de dos capas sirve como entorno de referencia para evaluar esos requisitos. Aplicar el enfoque a un dominio concreto exige definir y validar sus propias reglas de autorización y transición.
 
-Dentro del alcance: diseño y especificación de la arquitectura dual; implementación y comprobación funcional de ML-DSA y su enlace a las transacciones; derivación determinística contextual desde semilla; gestión activa de claves; estudio de las reducciones de seguridad y de sus condiciones de aplicación; demostraciones para los modelos declarados, incluida la cota ROM del verificador matemático; análisis de complejidad y mediciones de componentes. Este alcance no acredita una reducción completa de seguridad del ejecutable ni una garantía operativa de secrecia hacia adelante.
+Dentro del alcance se incluyen el diseño de la arquitectura de dos capas, la implementación y pruebas funcionales de ML-DSA y su derivación determinística desde semilla, el módulo de gestión activa de claves, la revisión de los fundamentos de seguridad de ML-DSA, el análisis de complejidad, las mediciones de rendimiento por componentes y la formalización en Lean 4 del verificador matemático AIR/FRI en ROM clásico.
 
-Fuera del alcance (declarado): autenticación biométrica / extractores difusos (eliminados); implementación operativa de la capa ZK, del consenso BFT en red y de la disponibilidad de datos (diseño de referencia + trabajo futuro); confidencialidad post-cuántica (KEM); seguridad de implementación (canales laterales).
+Quedan declaradamente fuera del alcance la autenticación biométrica con extractores difusos (descartada al depurar el alcance), el cifrado poscuántico para confidencialidad (KEM), la protección contra canales laterales en hardware, y la puesta en producción de un consenso bizantino en red, de una capa de disponibilidad de datos operativa o de la aritmetización completa de ML-DSA dentro del STARK.
 
-\section{Estructura del documento}\label{estructura-del-documento}
+\section{Estructura del documento}\label{cap1-estructura-del-documento}
+
+La Tabla 1.1 resume el contenido de cada capítulo y de los anexos técnicos al final del documento.
 
 {\small
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2727}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2727}}
-  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4545}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5800}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2200}}@{}}
 \caption{Estructura del documento.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Cap.
+Sección
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Contenido
 \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
@@ -103,7 +101,7 @@ Objetivo
 \endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Cap.
+Sección
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Contenido
 \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
@@ -113,12 +111,14 @@ Objetivo
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-1 & Introducción, modelo de amenaza, objetivos & --- \\
-2 & Marco teórico y estado del arte & --- \\
-3 & Diseño de la arquitectura Dual-Chain (overhead \ensuremath{\rightarrow} respuesta \ensuremath{\rightarrow} coherencia) & Obj 1 \\
-4 & Núcleo criptográfico post-cuántico (Dilithium + KDF) & Obj 2 \\
-5 & Gestión activa del ciclo de vida de claves & Obj 3 \\
-6 & Validación formal de seguridad y complejidad & Obj 4 \\
-7 & Conclusiones y trabajo futuro & --- \\
+Capítulo 1 & Introducción, modelo de amenaza, objetivos y alcance & --- \\
+Capítulo 2 & Marco teórico y estado del arte & --- \\
+Capítulo 3 & Diseño de la arquitectura de dos capas y análisis de sobrecosto & Obj. 1 \\
+Capítulo 4 & Núcleo criptográfico poscuántico (ML-DSA y derivación desde semilla) & Obj. 2 \\
+Capítulo 5 & Gestión activa del ciclo de vida de claves & Obj. 3 \\
+Capítulo 6 & Validación de seguridad, análisis de complejidad y pruebas empíricas & Obj. 4 \\
+Capítulo 7 & Conclusiones, balance de objetivos y trabajo futuro & --- \\
+Anexo A & Glosario de términos y guía de notación & --- \\
+Anexo B & Auditoría formal extendida del verificador AIR/FRI y cotas en Lean & Obj. 4 \\
 \end{longtable}
 }

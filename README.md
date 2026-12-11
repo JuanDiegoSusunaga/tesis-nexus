@@ -4,7 +4,7 @@
 
 **Director: Pedro Mario Wightman Rojas**
 
-**Edición en LaTeX en revisión (11 de diciembre de 2026):** se incorporó una versión limpia en LaTeX (`Documentos/01-Manuscrito/LaTeX/main.pdf`, 72 páginas de cuerpo principal más bibliografía y anexos A y B) sin negrillas en prosa ni recuadros. La edición anterior del 3 de diciembre de 2026 (Word/PDF desde Markdown) se conserva como respaldo. El estado del arte se actualizó el 1 de diciembre de 2026; el prototipo Rust y el artículo, el 10 de noviembre; las comprobaciones de referencia del manuscrito corresponden al 20 de octubre.
+**Edición en LaTeX en revisión (11 de diciembre de 2026):** se incorporó una versión limpia en LaTeX (`Documentos/01-Manuscrito/LaTeX/main.pdf`, 60 páginas de cuerpo principal más bibliografía y anexos A y B) sin negrillas en prosa ni recuadros. La edición anterior del 3 de diciembre de 2026 (Word/PDF desde Markdown) se conserva como respaldo. El estado del arte se actualizó el 1 de diciembre de 2026; el prototipo Rust y el artículo, el 10 de noviembre; las comprobaciones de referencia del manuscrito corresponden al 20 de octubre.
 
 NEXUS estudia firmas digitales poscuánticas, gestión de claves y registros verificables para sistemas en general. La arquitectura blockchain de dos capas sirve como modelo de referencia. Este repositorio reúne el manuscrito, las demostraciones Lean, el prototipo Rust y su evidencia.
 
@@ -12,7 +12,7 @@ NEXUS estudia firmas digitales poscuánticas, gestión de claves y registros ver
 
 | Lectura | Acceso directo | Propósito |
 |---|---|---|
-| 1. Tesis (LaTeX, formato limpio) | [PDF LaTeX](Documentos/01-Manuscrito/LaTeX/main.pdf) · [Descargar PDF](https://github.com/JuanDiegoSusunaga/tesis-nexus/raw/refs/heads/main/Documentos/01-Manuscrito/LaTeX/main.pdf) · [Fuentes LaTeX](Documentos/01-Manuscrito/LaTeX/README.md) | Edición en LaTeX (Times New Roman 12, interlineado 1,5, sin negrillas ni bloques de cita; cuerpo principal de 72 páginas + bibliografía y anexos A y B) |
+| 1. Tesis (LaTeX, formato limpio) | [PDF LaTeX](Documentos/01-Manuscrito/LaTeX/main.pdf) · [Descargar PDF](https://github.com/JuanDiegoSusunaga/tesis-nexus/raw/refs/heads/main/Documentos/01-Manuscrito/LaTeX/main.pdf) · [Fuentes LaTeX](Documentos/01-Manuscrito/LaTeX/README.md) | Edición en LaTeX (Times New Roman 12, interlineado 1,5, sin negrillas ni bloques de cita; cuerpo principal de 60 páginas + bibliografía y anexos A y B) |
 | 1b. Tesis (respaldo 3 dic.) | [PDF anterior](Documentos/01-Manuscrito/Tesis-NEXUS-completa.pdf) · [Word anterior](Documentos/01-Manuscrito/Tesis-NEXUS-completa.docx) | Edición previa generada desde Markdown (conservada como respaldo histórico) |
 | 2. Resultados y objetivos | [Balance de objetivos](Documentos/04-Administrativo-TG2/Entrega-Final/Balance-Objetivos-TG2.md) · [Pendientes](PENDIENTES.md) | Lo alcanzado frente a cada objetivo, con sus límites y el trabajo futuro |
 | 3. Matemáticas | [Guía de la formalización Lean](formalizacion/README.md) · [Derivaciones en Word](Documentos/04-Administrativo-TG2/Avances/Derivaciones-Matematicas-TG2-2026-10-12.docx) | Hipótesis, demostraciones y correspondencia con el manuscrito |

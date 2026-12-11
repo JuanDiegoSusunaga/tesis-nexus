@@ -1,144 +1,97 @@
-\chapter{Núcleo Criptográfico Post-Cuántico}\label{nuxfacleo-criptogruxe1fico-post-cuuxe1ntico}
+\chapter{Núcleo Criptográfico Poscuántico}\label{cap4-nucleo-criptografico}
 
-\section{Introducción}\label{introducciuxf3n}
+\section{Introducción}\label{cap4-introduccion}
 
-La autenticación requiere un esquema de firma y un protocolo de uso: mensaje y dominio correctos, asociación entre identidad y clave, política de vigencia y verificación antes de aplicar cambios. NEXUS emplea ML-DSA, derivado de CRYSTALS-Dilithium, mediante \texttt{fips204}. El capítulo 6 identifica MLWE, SelfTargetMSIS y MSIS y las obligaciones de correspondencia para el código. Este capítulo conserva la descripción del núcleo del Objetivo 2 con ese alcance de validación.
+Autenticar operaciones de forma segura requiere elegir un esquema de firma adecuado e integrarlo correctamente con el resto del sistema: definir el mensaje a firmar, asociar identidad y clave pública, comprobar la firma antes de modificar el estado y manejar con cuidado las claves privadas. Este capítulo aborda el Objetivo 2 y documenta la caracterización e integración del núcleo criptográfico basado en ML-DSA (estándar FIPS 204, derivado de CRYSTALS-Dilithium) mediante la biblioteca Rust \texttt{fips204}.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  La implementación verificada de Dilithium (firma y verificación reales mediante el backend \texttt{fips204}), sección 4.2.
-\item
-  El enlace de la firma a la transacción y la verificación en la transición de estado, con las obligaciones de composición entre hash, codificación, firma y autorización (Cap. 6, sección 6.4), secciones 4.3--4.4.
-\item
-  La derivación determinística de claves desde una semilla retenida, cuya generación y protección requieren hipótesis explícitas (Cap. 5), sección 4.5; y la justificación de la elección de Dilithium frente a esquemas alternativos, sección 4.6.
-\end{enumerate}
+A lo largo del capítulo se presentan los tres niveles de seguridad soportados y su integración en el prototipo (sección 4.2), el enlace entre la firma y las transacciones junto con los límites del hash externo (sección 4.3), las medidas básicas de higiene de memoria para el material secreto (sección 4.4), la derivación determinística de claves a partir de una semilla (sección 4.5) y la comparación de ML-DSA frente a alternativas como Falcon y los esquemas basados en hash (sección 4.6). Los fundamentos matemáticos y las obligaciones formales de seguridad se tratan en el Capítulo 6.
 
-\section{CRYSTALS-Dilithium en NEXUS}\label{crystals-dilithium-en-nexus}
+\section{ML-DSA (CRYSTALS-Dilithium) en NEXUS}\label{cap4-dilithium}
 
-\subsection{Selección multinivel}\label{selecciuxf3n-multinivel}
+\subsection{Selección multinivel}\label{cap4-multinivel}
 
-NEXUS soporta los tres niveles estandarizados, seleccionables según el compromiso seguridad/tamaño (Cap. 6, sección 6.2.3):
+NEXUS incorpora los tres perfiles estandarizados de ML-DSA (denominados históricamente Dilithium2, Dilithium3 y Dilithium5), lo que permite escoger el equilibrio adecuado entre nivel de seguridad y tamaño de datos, como muestra la Tabla 4.1.
 
 {\small
 \begin{longtable}[]{@{}lcrrl@{}}
-\caption{CRYSTALS-Dilithium en NEXUS.}\tabularnewline
+\caption{Perfiles de ML-DSA / CRYSTALS-Dilithium soportados en NEXUS.}\tabularnewline
 \toprule\noalign{}
-Nivel & Seguridad NIST & Clave pública & Firma & Uso recomendado \\
+Nivel & Seguridad NIST & Clave pública & Firma & Uso previsto \\
 \midrule\noalign{}
 \endfirsthead
 \toprule\noalign{}
-Nivel & Seguridad NIST & Clave pública & Firma & Uso recomendado \\
+Nivel & Seguridad NIST & Clave pública & Firma & Uso previsto \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Dilithium2 & 2 & 1312 B & 2420 B & operaciones de alto volumen \\
-Dilithium3 & 3 & 1952 B & 3309 B & por defecto en el prototipo \\
-Dilithium5 & 5 & 2592 B & 4627 B & activos de máxima criticidad \\
+Dilithium2 (ML-DSA-44) & 2 & 1.312 B & 2.420 B & Operaciones de alto volumen \\
+Dilithium3 (ML-DSA-65) & 3 & 1.952 B & 3.309 B & Perfil por defecto en el prototipo \\
+Dilithium5 (ML-DSA-87) & 5 & 2.592 B & 4.627 B & Operaciones de máxima criticidad \\
 \end{longtable}
 }
 
-Las claves y firmas tienen tamaños fijos por nivel, validados contra los tamaños reportados por la biblioteca antes de cualquier operación criptográfica.
+En todos los niveles las claves y firmas tienen tamaños fijos que el código verifica frente a las longitudes declaradas por el estándar antes de ejecutar cualquier operación.
 
-\subsection{Implementación verificada}\label{implementaciuxf3n-verificada}
+\subsection{Integración con \texttt{fips204}}\label{cap4-implementacion}
 
-La implementación (\texttt{nexus-crypto/src/dilithium.rs}) delega en \texttt{fips204} (backend Rust de ML-DSA / FIPS 204, versión 0.4.6 en R1), no en código criptográfico propio. Es una decisión de diseño deliberada: la criptografía post-cuántica de bajo nivel es delicada (canales laterales, \emph{rejection sampling}) y debe descansar sobre implementaciones revisadas. Se eligió \texttt{fips204} por exponer una \texttt{KeyGen} determinística basada en semilla (sección 4.5), necesaria para el Objetivo 2.
+El módulo criptográfico delega las primitivas en el paquete Rust \texttt{fips204} (versión 0.4.6) en lugar de reimplementar la aritmética reticular desde cero. Esta decisión responde a un criterio básico de ingeniería de seguridad: implementar criptografía poscuántica de bajo nivel (como el muestreo con rechazo o la protección contra canales laterales) es propenso a errores sutiles y conviene apoyarse en bibliotecas especializadas. Se escogió \texttt{fips204} porque ofrece generación determinística de claves a partir de una semilla de 32 bytes, requisito directo del Objetivo 2.
 
-\begin{itemize}
-\tightlist
-\item
-  Generación de claves: \texttt{ml\_dsa\_N::KG::try\_keygen()} (aleatoria) o \texttt{keygen\_from\_seed(\ensuremath{\xi})} (determinística, sección 4.5) producen \((pk, sk)\) reales.
-\item
-  Firma: \texttt{sk.try\_sign(mensaje,\ ctx)} produce una firma genuina; no hay bytes de firma fijos o simulados.
-\item
-  Verificación: \texttt{pk.verify(mensaje,\ firma,\ ctx)} propaga el resultado real (booleano); un mensaje o firma incorrectos producen \texttt{false}. No existe un verificador que retorne \texttt{true} incondicionalmente.
-\end{itemize}
+Sobre esta biblioteca, el prototipo expone generación de claves aleatoria (\texttt{try\_keygen}) y determinística desde semilla (\texttt{keygen\_from\_seed}), firmado real de mensajes (\texttt{try\_sign}) y verificación booleana estricta (\texttt{verify}) que rechaza mensajes o firmas alterados. Las pruebas unitarias confirman el ciclo completo de firmado y verificación sobre mensajes válidos e inválidos. Aun así, estas pruebas comprueban el comportamiento funcional sobre el mismo backend y no equivalen a una certificación oficial independiente (ACVP/KAT) ni a una auditoría contra canales laterales.
 
-Una prueba unitaria de ida y vuelta confirma que una firma sobre un mensaje verifica como válida y que sobre un mensaje distinto verifica como inválida.
+\section{Enlace criptográfico de la firma a la transacción}\label{cap4-enlace-transaccion}
 
-La API genera claves y firmas y ejecuta verificación real. R1 contrasta mensajes, contextos y modos, pero sus pruebas comparten backend: no equivalen a KAT/ACVP independientes, una auditoría de canales laterales o una reducción mecanizada de la implementación.
+Para que una firma proteja realmente el estado del sistema debe ligarse al contenido exacto de la transacción y verificarse antes de aplicar cambios. En el prototipo, el procedimiento sigue tres pasos consecutivos. Primero, la operación se serializa con \texttt{bincode} (incluyendo identificador de cadena, \emph{nonce}, tipo de transacción y valores) y se calcula su resumen SHA3-256 (\texttt{signing\_hash}); esos 32 bytes se firman con ML-DSA puro y contexto vacío. La autenticidad del contenido exige, por tanto, una codificación sin ambigüedades, resistencia a colisiones del hash externo y control de cadena y \emph{nonce} para evitar repeticiones.
 
-\section{Enlace criptográfico de la firma a la transacción}\label{enlace-criptogruxe1fico-de-la-firma-a-la-transacciuxf3n}
+Segundo, la validación estructural recalcula la dirección del remitente como \(H(pk)\) y rechaza la operación si no coincide con el remitente declarado, vinculando la cuenta a la clave pública presentada bajo los supuestos del hash. Tercero, tanto el motor de ejecución de L2 como la validación de bloques de L1 invocan \texttt{verify\_signed\_transaction} antes de modificar balances o estado, de modo que ninguna transacción con firma inválida surte efecto.
 
-La autenticación de transacciones requiere ligar la firma al contenido y comprobarla antes de aplicar cambios. El código de referencia incorpora los controles siguientes; la correspondencia criptográfica y las políticas de autorización conservan las obligaciones de la sección 6.4:
+Conviene señalar un límite importante sobre el hash externo. La sección 5.4 de FIPS 204 advierte que, al firmar un resumen precalculado a nivel de aplicación, ese resumen debe igualar la fuerza de colisión y segunda preimagen del perfil elegido (\(\lambda = 128, 192\) o \(256\) bits, lo que exige al menos 256, 384 o 512 bits de salida) {[}NIST24, sección 5.4{]}. Usar SHA3-256 cubre los 128 bits clásicos de colisión (acorde con ML-DSA-44), pero no traslada automáticamente la fuerza nominal de ML-DSA-65 o ML-DSA-87 a las transacciones completas. Esta limitación de composición no implica un fallo en la primitiva ML-DSA, pero queda documentada como condición de diseño junto con las obligaciones de la sección 6.4.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  Mensaje de firma (\texttt{signing\_hash}). La ruta serializa \(tx\) con \texttt{bincode}, calcula SHA3-256 y firma sus 32 bytes mediante ML-DSA puro con contexto vacío; no invoca HashML-DSA. El contenido incluye \texttt{chain\_id}, \texttt{nonce}, tipo de transacción y montos. La autenticidad del contenido requiere una codificación de aplicación inequívoca y resistencia a colisiones del hash externo, además de la inforjabilidad de la firma sobre el digest. Las reglas de aceptación deben comprobar cadena y nonce para impedir repeticiones.
-\item
-  Enlace clave pública \ensuremath{\leftrightarrow} dirección. La validación de estructura recomputa \(\mathrm{dirección} = H(pk)\) y rechaza la transacción si no coincide con el remitente declarado. Este control liga el remitente a la clave presentada bajo los supuestos del hash; no es una imposibilidad incondicional de sustitución de clave.
-\item
-  Verificación en la transición de estado. El motor de ejecución (\texttt{nexus-active/src/execution.rs}) llama a \texttt{verify\_signed\_transaction} ---que recomputa \texttt{signing\_hash} y ejecuta la verificación Dilithium--- antes de aplicar el débito/crédito; lo mismo hace la validación de bloques de la Anchor Layer. Una transacción con firma inválida no modifica el estado.
-\end{enumerate}
+\section{Higiene del material secreto}\label{cap4-higiene-secreto}
 
-Fuerza de la composición. FIPS 204 sección 5.4 trata tanto el hash a nivel de aplicación como HashML-DSA: para mantener la fuerza del perfil exige que el digest tenga fuerza clásica de colisión y segunda preimagen de al menos \(\lambda\). La Tabla 1 fija \(\lambda=128/192/256\), con longitudes necesarias de al menos 256/384/512 bits respectivamente. El SHA3-256 externo no permite trasladar automáticamente la fuerza de ML-DSA-65/87 a las transacciones. Esta observación limita la composición; no demuestra un ataque concreto ni un incumplimiento de la operación ML-DSA pura que firma el digest {[}NIST24, sección 5.4{]}. Los localizadores de la ruta son \texttt{nexus-core/src/transaction.rs}, \texttt{signing\_hash}; \texttt{nexus-core/src/types.rs}, \texttt{Hash256::hash}; y \texttt{nexus-crypto/src/signer.rs}, \texttt{sign\_transaction} y \texttt{verify\_signed\_transaction}.
+El tratamiento en memoria de las claves privadas incorpora tres controles de buena práctica en Rust. La estructura de clave secreta implementa \texttt{ZeroizeOnDrop} para sobrescribir sus bytes con ceros al liberarse; la salida de depuración (\texttt{Debug}) sustituye el contenido sensible por una marca redactada para evitar filtraciones accidentales en registros de ejecución; y el par de claves administra la clave secreta por valor para asegurar que su destructor se ejecute al salir de ámbito.
 
-Una garantía de autenticación requiere el supuesto de firma correspondiente y demostrar el puente de la implementación al protocolo de transacción, incluido su hash externo. R1-B conserva la obligación de codificaciones y sUF-CMA, y R3 distingue vigencia de época de validación histórica. El AIR ilustrativo de la sección 6.7 no acredita ese puente ni demuestra verificación ML-DSA dentro de la prueba.
+Como limitación explícita, el tipo de clave secreta deriva \texttt{Clone}, lo que permite copias transitorias en memoria cuya limpieza depende de cuándo se destruya cada copia. Además, optimizaciones del compilador o copias en pila pueden dejar residuos temporales, por lo que en la sección 5.6 se analiza con más detalle la residencia de material secreto en memoria.
 
-\section{Higiene del material secreto}\label{higiene-del-material-secreto}
+\section{Derivación determinística de claves desde semilla}\label{cap4-derivacion-semilla}
 
-El manejo de claves secretas sigue buenas prácticas, verificadas en el código:
+\subsection{Fundamento en FIPS 204}\label{cap4-fundamento-semilla}
 
-\begin{itemize}
-\tightlist
-\item
-  Borrado de memoria (\texttt{zeroize}). La clave secreta implementa \texttt{ZeroizeOnDrop}: sus bytes se sobrescriben al liberarse, reduciendo la ventana de exposición en memoria.
-\item
-  \texttt{Debug} redactado. Las representaciones de depuración de la clave secreta y del par de claves muestran \texttt{{[}REDACTED{]}}, evitando filtraciones accidentales por \emph{logs}.
-\item
-  Posesión por valor. El par de claves mantiene una representación de la clave secreta cuyo destructor aplica el mecanismo de borrado. Las copias, temporales, semilla retenida y efectos del compilador requieren el análisis de residencia de la sección 5.6; no se deduce borrado de todo el material secreto del proceso.
-\end{itemize}
-
-La clave secreta deriva \texttt{Clone}, lo que permite copias transitorias cuyo borrado depende de que cada copia se destruya. Deben restringirse o auditarse los usos de \texttt{.clone()} sobre material secreto antes de atribuir garantías de eliminación de todas sus representaciones.
-
-\section{Derivación determinística de claves desde semilla}\label{derivaciuxf3n-determinuxedstica-de-claves-desde-semilla}
-
-El Objetivo 2 incluye la generación determinística de claves a partir de una semilla. Permite reproducir una clave desde una semilla custodiada y se conecta con la gestión de claves (Cap. 5). La propiedad de reproducción no acredita por sí sola la distribución, imprevisibilidad ni protección de esa semilla.
-
-\subsection{Fundamento: ML-DSA.KeyGen desde semilla}\label{fundamento-ml-dsa.keygen-desde-semilla}
-
-FIPS 204 / ML-DSA define \texttt{KeyGen\_internal} determinística a partir de una semilla de 32 bytes \(\xi\): los valores necesarios para generar el par se derivan expandiendo \(\xi\) con SHAKE. La función externa \texttt{KeyGen} obtiene primero esa semilla de un generador de bits aleatorios. El determinismo de la función interna no exige biometría ni certifica cualquier fuente que suministre \(\xi\).
-
-La ruta implementada por Sentinel deriva la entrada de esa función interna:
+El estándar FIPS 204 define la función interna \texttt{KeyGen\_internal}, que genera un par de claves ML-DSA de forma completamente determinística a partir de una semilla \(\xi\) de 32 bytes expandida internamente con SHAKE. En el módulo de gestión de claves del prototipo (Sentinel), la semilla de cada clave operativa se deriva combinando un prefijo de dominio fijo \(D\) (\texttt{NEXUS\_SENTINEL\_DERIVE}), el número de época \(e\), un contador de derivaciones \(j\), la semilla retenida de la época \(s_e\) y el contexto de uso:
 
 \[
 \begin{aligned}
-\xi_{e,j}&=\mathrm{SHA3\text{-}256}\big(D\parallel\operatorname{LE64}(e)\parallel\operatorname{LE64}(j)\parallel s_e\parallel\mathrm{contexto}\big),\\
-(pk,sk)&=\mathsf{ML\text{-}DSA.KeyGen\_internal}(\xi_{e,j}).
+\xi_{e,j} &= \mathrm{SHA3\text{-}256}\big(D \parallel \operatorname{LE64}(e) \parallel \operatorname{LE64}(j) \parallel s_e \parallel \mathrm{contexto}\big),\\
+(pk, sk) &= \mathsf{ML\text{-}DSA.KeyGen\_internal}(\xi_{e,j}).
 \end{aligned}
 \]
 
-Aquí \(D\) es el dominio fijo \texttt{NEXUS\_SENTINEL\_DERIVE}, \(e\) la época, \(j\) el contador de derivaciones y \(s_e\) la semilla retenida. El flujo recibido por \texttt{ingest\_source} condiciona la autorización para derivar; sus muestras no se incorporan a esta expresión. La semilla inicial se obtiene mediante un CSPRNG inicializado desde el sistema operativo y la renovación mezcla material fresco de \texttt{OsRng} (secciones 5.3--5.5). La calidad de esos generadores, la función de derivación y su composición mantienen obligaciones propias; el monitor no las acredita automáticamente.
+El flujo de muestras evaluado por el monitor de salud actúa como compuerta que autoriza o bloquea la derivación; la semilla inicial proviene del generador criptográfico del sistema operativo y las renovaciones mezclan entropía fresca de \texttt{OsRng} (Capítulo 5). El determinismo facilita reconstruir claves desde una semilla protegida, pero no certifica por sí mismo la calidad ni la custodia de dicha semilla.
 
-\subsection{Implementación (verificada)}\label{implementaciuxf3n-verificada-1}
+\subsection{Implementación en Rust}\label{cap4-implementacion-semilla}
 
-\texttt{DilithiumKeypair::from\_seed(\ensuremath{\xi},\ esquema)} invoca la \texttt{KeyGen} semillada del crate \texttt{fips204} (\texttt{ml\_dsa\_N::KG::keygen\_from\_seed(\ensuremath{\xi})}), de modo que la misma semilla produce siempre el mismo par de claves. El test \texttt{test\_deterministic\_from\_seed} verifica que dos derivaciones con la misma semilla coinciden, que semillas distintas difieren, y que la clave derivada firma/verifica. El determinismo prometido por el Objetivo 2 está implementado y verificado.
+El método \texttt{DilithiumKeypair::from\_seed} invoca directamente la generación semillada de \texttt{fips204}, garantizando que una misma semilla produzca siempre el mismo par \((pk, sk)\). Las pruebas automatizadas verifican que dos llamadas con igual semilla coinciden, que semillas distintas generan pares distintos y que las claves derivadas firman y verifican correctamente. Adoptar \texttt{fips204} frente a bibliotecas anteriores permitió acceder directamente a los perfiles finales de FIPS 204 y a esta derivación determinística.
 
-La migración de \texttt{pqcrypto-dilithium} a \texttt{fips204} permitió reconstruir claves desde semilla y adoptó los perfiles ML-DSA definidos en FIPS 204. Las pruebas funcionales no acreditan conformidad independiente del conjunto, fuente aprobada ni comportamiento completo en casos extremos (sección 6.4).
+\section{Elección del esquema de firma poscuántica}\label{cap4-eleccion-esquema}
 
-\section{Elección del esquema de firma post-cuántica}\label{elecciuxf3n-del-esquema-de-firma-post-cuuxe1ntica}
-
-La elección de Dilithium debe justificarse explícitamente, porque el sobrecosto de \textasciitilde50× (Cap. 3) es específico de Dilithium y existen alternativas con perfiles distintos. La estandarización NIST y las decisiones de las cadenas líderes ofrecen anclas reales.
+Dado que el sobrecosto de tamaño (~52 veces frente a ECDSA) condiciona la arquitectura del Capítulo 3, conviene contrastar ML-DSA frente a las principales alternativas poscuánticas de firma, resumidas en la Tabla 4.2.
 
 {\small
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3077}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}@{}}
-\caption{Esquemas de firma post-cuántica.}\tabularnewline
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3092}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2400}}@{}}
+\caption{Comparativa de esquemas de firma poscuántica.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Esquema (estándar)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Tamaño de firma
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Perfil
+Perfil técnico
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Adopción real
+Adopción / referencia
 \end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
@@ -148,46 +101,40 @@ Esquema (estándar)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Tamaño de firma
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Perfil
+Perfil técnico
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Adopción real
+Adopción / referencia
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Dilithium / ML-DSA (FIPS 204, final) & 2,4--4,6 KB & Reticular (Module-LWE); balanceado, robusto, fácil de implementar & NEXUS; estándar de referencia \\
-Falcon / FN-DSA (FIPS 206, estandarización en curso) & \textasciitilde666 B & Reticular (NTRU); firma pequeña, pero usa punto flotante y es sensible a canales laterales & preparación estudiada por Anza {[}Anza-PQ26{]} \\
-SLH-DSA / SPHINCS+ (FIPS 205, final) & 7,9--49,9 KB & Firma hash-based sin estado; tamaños según parámetros {[}FIPS205, Tabla 2{]} & alternativa de firma con costos propios \\
-Winternitz OTS (hash-based, un solo uso) & según perfil & Requiere respetar el uso único de cada clave & propuesta de custodia a nivel de aplicación \\
-leanXMSS (hash-based, XMSS) & 2--4 KB & Conservador + STARK-friendly; requiere agregación & propuesta de Lean Consensus {[}Eth-PQ26{]} \\
+ML-DSA / Dilithium (FIPS 204, final) & 2,4--4,6 KB & Reticular (Module-LWE); equilibrado y sin punto flotante & Usado en NEXUS; estándar de referencia \\
+FN-DSA / Falcon (FIPS 206, en curso) & \(\approx\) 666 B & Reticular (NTRU); firma pequeña, usa punto flotante & Estudiado por Anza / Solana {[}Anza-PQ26{]} \\
+SLH-DSA / SPHINCS+ (FIPS 205, final) & 7,9--49,9 KB & Basado en hash sin estado {[}FIPS205, Tabla 2{]} & Alternativa muy conservadora \\
+Winternitz OTS (hash, un uso) & Según perfil & Exige respetar estrictamente un solo uso por clave & Custodia a nivel de aplicación \\
+leanXMSS (hash, XMSS) & 2--4 KB & Conservador y amigable con STARK; requiere agregación & Propuesta en Lean Consensus {[}Eth-PQ26{]} \\
 \end{longtable}
 }
 
-Justificación de Dilithium para NEXUS. Se elige Dilithium por el equilibrio entre seguridad, tamaño e implementabilidad correcta (es el esquema reticular más maduro y fácil de implementar sin errores). Las alternativas y sus trade-offs:
+NEXUS escoge ML-DSA por su madurez como estándar finalizado y porque evita la aritmética de punto flotante requerida al firmar en Falcon, que complica la implementación segura y mantiene su estándar aún en desarrollo {[}NIST-PQC26{]}. Frente a los esquemas basados puramente en hash (como SLH-DSA o propuestas con estado tipo XMSS), ML-DSA ofrece firmas más compactas y tiempos de firmado mucho menores, aunque con mayor fricción si se busca verificarlo dentro de un STARK (sección 3.5.1).
 
-\begin{itemize}
-\tightlist
-\item
-  Falcon recortaría el sobrecosto de \textasciitilde50× a \textasciitilde10× (firma \textasciitilde666 B), atacando el problema de tamaño de frente; pero su firma con punto flotante es delicada y su proceso de estandarización sigue en curso {[}NIST-PQC26{]}. Es la apuesta de Solana, que prioriza el tamaño.
-\item
-  Hash-based (SPHINCS+/Winternitz) maximiza la confianza (seguridad conservadora) a costa de firmas mayores; es la apuesta de Ethereum para los validadores (donde el conservadurismo y la STARK-friendliness importan más), y un buen modelo para custodia en frío (la bóveda Winternitz de Solana).
-\end{itemize}
+Las distintas apuestas de la industria —esquemas basados en hash para validadores en Ethereum, estudios sobre Falcon en Solana y ML-DSA como estándar general en NEXUS— muestran que no existe una solución única: cada arquitectura prioriza distinto entre tamaño, simplicidad de implementación, conservadurismo criptográfico y facilidad de agregación.
 
-La elección de Dilithium se compensa con la amortización dual-chain: el sobrecosto de tamaño se paga una vez fuera de cadena y se amortiza en L1. La divergencia Ethereum (hash-based) / Solana (Falcon) / NEXUS (Dilithium) muestra que no hay una respuesta única; cada sistema elige según sus prioridades, y NEXUS justifica la suya. \emph{(Recuérdese además la tensión Dilithium-vs-STARK-friendliness del Cap. 3, sección 3.5.1.)}
+\section{Estado de implementación y limitaciones}\label{cap4-estado-implementacion}
 
-\section{Estado de implementación y limitaciones}\label{estado-de-implementaciuxf3n-y-limitaciones}
+La Tabla 4.3 resume el estado de verificación funcional de las herramientas del núcleo criptográfico en el prototipo.
 
 {\small
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
-\caption{Estado de implementación y limitaciones.}\tabularnewline
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5400}}@{}}
+\caption{Estado de implementación de los componentes del núcleo criptográfico.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Componente
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Estado
+Estado en el prototipo
 \end{minipage} \\
 \midrule\noalign{}
 \endfirsthead
@@ -195,33 +142,20 @@ Estado
 \begin{minipage}[b]{\linewidth}\raggedright
 Componente
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Estado
+Estado en el prototipo
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Firma/verificación Dilithium (niveles 2/3/5) & Implementado y verificado (vía \texttt{fips204} / ML-DSA) \\
-Enlace firma\ensuremath{\leftrightarrow}transacción + verificación en ejecución & Implementado \\
-Higiene de claves (\texttt{zeroize}, \texttt{Debug} redactado) & Implementado (auditar \texttt{.clone()} de secretos) \\
-Generación determinística desde semilla & Implementado y verificado: \texttt{from\_seed} usa la \texttt{KeyGen} semillada de \texttt{fips204} (test \texttt{test\_deterministic\_from\_seed}); ver sección 4.5 \\
-Comparativa formal de esquemas PQ & desarrollada (sección 4.6) \\
+Firma y verificación ML-DSA (niveles 2, 3 y 5) & Implementado y probado mediante \texttt{fips204} \\
+Enlace firma--transacción y verificación previa & Implementado (limitación de SHA3-256 documentada en sección 4.3) \\
+Higiene de claves (\texttt{zeroize} y \texttt{Debug} redactado) & Implementado (auditoría de copias por \texttt{Clone} pendiente) \\
+Generación determinística desde semilla & Implementado y probado (\texttt{from\_seed} sobre \texttt{fips204}) \\
+Comparativa de esquemas poscuánticos & Desarrollada y justificada (sección 4.6) \\
 \end{longtable}
 }
 
-\section{Conclusiones del capítulo}\label{conclusiones-del-capuxedtulo}
+\section{Cierre del capítulo}\label{cap4-cierre}
 
-Este capítulo desarrolló el núcleo criptográfico (Objetivo 2):
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Dilithium está implementado y verificado mediante el backend \texttt{fips204}, con selección multinivel y verificación real (no \emph{stubs}).
-\item
-  La ruta de referencia firma el digest SHA3-256 de la transacción y verifica antes de la transición de estado. La garantía de autenticación conserva las obligaciones de hash externo, codificación, correspondencia y autorización de la sección 4.3 y sección 6.4; no hereda automáticamente la fuerza del perfil de firma.
-\item
-  La generación determinística desde semilla está implementada y comprobada funcionalmente mediante \texttt{keygen\_from\_seed} de \texttt{fips204} y la derivación SHA3-256 de \texttt{SentinelSeed}. La evaluación del flujo recibido es una compuerta operativa; la generación y protección de la semilla retenida requieren justificación separada (sección 5.4).
-\item
-  La elección de Dilithium se justifica frente a Falcon (menor tamaño, menor madurez) y a los esquemas hash-based (mayor conservadurismo, mayor tamaño), con anclas reales en Ethereum y Solana y conexión con la amortización del Cap. 3.
-\end{enumerate}
+El núcleo criptográfico descrito cumple funcionalmente el Objetivo 2: ML-DSA opera en sus tres perfiles estándar mediante \texttt{fips204}, se enlaza a la verificación previa de transacciones y soporta generación determinística desde semilla. Sin embargo, contar con firmas poscuánticas no basta por sí solo si las semillas provienen de una fuente degradada o si las claves nunca se renuevan; el Capítulo 5 aborda precisamente la capa de monitoreo de entropía y gestión activa del ciclo de vida de claves.

@@ -1,27 +1,12 @@
 \chapter{Validación Formal de la Seguridad}\label{validaciuxf3n-formal-de-la-seguridad}
 
-\section{Introducción y alcance}\label{introducciuxf3n-y-alcance}
+\section{Introducción y alcance}\label{cap6-introduccion}
 
-La inforjabilidad de las firmas que autorizan transacciones es uno de los requisitos de seguridad de NEXUS. Su aplicación también depende del hash externo, la codificación, la custodia y las políticas de autorización. Este capítulo examina los fundamentos de inforjabilidad de ML-DSA frente a adversarios clásicos y cuánticos, distingue los resultados citados de sus condiciones de aplicación y caracteriza su costo computacional.
+La inforjabilidad de las firmas digitales es un requisito central de NEXUS, pero la seguridad de una operación depende también del hash externo, la codificación, la custodia de claves y las políticas de autorización. Este capítulo cubre el Objetivo 4 examinando los fundamentos de seguridad de ML-DSA frente a adversarios clásicos y cuánticos, analizando su complejidad asintótica y caracterizando el rendimiento empírico de los componentes implementados.
 
-Por validación formal entendemos un procedimiento de cuatro pasos, que estructura todo el capítulo:
+El análisis sigue cuatro pasos: primero se fija el modelo de seguridad y las capacidades del adversario (sección 6.3); luego se revisan las reducciones publicadas y sus condiciones de aplicación al perfil implementado (secciones 6.4.1 y 6.4.2); a continuación se examinan los supuestos cuánticos y por qué el algoritmo de Shor no aplica directamente a retículos (sección 6.4.3); finalmente se acota la complejidad computacional y se contrasta con mediciones empíricas (secciones 6.5 y 6.6).
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Fijar un modelo de seguridad preciso: qué es un adversario, qué significa "romper" el esquema y bajo qué capacidades (sección 6.3).
-\item
-  Revisar las reducciones publicadas y sus condiciones de correspondencia con los perfiles implementados (secciones 6.4.1--6.4.2).
-\item
-  Examinar los supuestos y ataques cuánticos conocidos, distinguiendo la no aplicabilidad directa de Shor de una demostración general de dureza (sección 6.4.3).
-\item
-  Acotar el costo computacional de las operaciones del esquema mediante notación asintótica, y validarlo empíricamente (secciones 6.5--6.6).
-\end{enumerate}
-
-Alcance. Se revisan fundamentos de inforjabilidad en el modelo de caja negra y condiciones pendientes de aplicación a la firma implementada. No se acredita una garantía concreta de todo el sistema. Quedan fuera del alcance los canales laterales y ataques por fallos, la seguridad del consenso, la confidencialidad vía KEM y el conocimiento cero no demostrado del PoC (sección 6.7).
-
-Aclaración metodológica. Se enuncian los teoremas fundacionales y sus condiciones sin volver a demostrarlos. El aporte identifica pasos para aplicarlos a NEXUS y particulariza el análisis de complejidad y de \emph{overhead} a la arquitectura dual. La revisión de la sección 6.4 explicita las correspondencias pendientes.
+Se enuncian los teoremas fundacionales y sus hipótesis sin volver a demostrarlos, para enfocar el aporte en verificar sus condiciones de aplicación, particularizar el análisis de costos a la arquitectura de dos capas y documentar las pruebas de componentes. Quedan fuera de este alcance los canales laterales en hardware, el consenso operativo en red, la confidencialidad mediante KEM y la ocultación del testigo en la prueba de concepto STARK (sección 6.7 y Anexo B).
 
 \section{Preliminares matemáticos}\label{preliminares-matemuxe1ticos}
 
@@ -561,20 +546,9 @@ Verificación & 48,8 µs & 77,6 µs & 129,2 µs \\
 \end{longtable}
 }
 
-Contraste teoría--práctica.
+En conjunto, las mediciones muestran tres comportamientos consistentes con el análisis teórico. Primero, la latencia de verificación oscila entre 48,8 y 390 µs según el perfil y el nivel de seguridad; aunque el inverso de 77,6 µs equivale aritméticamente a unas 12.900 verificaciones por segundo en un hilo, esa cifra refleja latencia aislada y no la capacidad sostenida de un sistema completo. Segundo, las tres operaciones crecen de forma monótona al subir de Dilithium2 a Dilithium5: mientras el producto \(k\ell\) pasa por 16, 30 y 56, la verificación entre Dilithium5 y Dilithium2 crece un factor de 2,77 en H1 y 2,65 en H2 (y la generación de claves 2,41 y 2,14), un aumento menor que el de \(k\ell\) y compatible con la presencia de términos de orden inferior y constantes de implementación. Tercero, la firma resulta siempre la operación más costosa debido al bucle de muestreo con rechazo (\emph{rejection sampling}), cuya mediana resume un número esperado constante de iteraciones bajo las hipótesis de la sección 6.5.2.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Latencia y capacidad estimada. La verificación histórica tarda entre 48,8 y 390 µs según perfil y nivel. El inverso de 77,6 µs es aproximadamente 12.900 verificaciones/s; es una conversión ideal de latencia, no una medición de capacidad sostenida del sistema. El costo de datos y el de CPU deben evaluarse según la carga de la aplicación.
-\item
-  Razones observadas y modelo de costo. Las tres operaciones crecen de forma monótona con el nivel, mientras el producto \(k\ell\) pasa por 16, 30 y 56 para D2/D3/D5. Verify D5/D2 es ×2,77 en H1 y ×2,65 en H2; KeyGen D5/D2, ×2,41 y ×2,14. Estas razones son menores que las del producto \(k\ell\) y son compatibles con un costo que incluye términos de orden inferior y constantes de implementación (cf. \(O((k+\ell)\,n\log n + k\ell\,n)\)). Tres niveles con \(n=256\) fijo no prueban una ley asintótica, no aíslan el efecto del hardware y no establecen que la forma del costo sea independiente de él. Las diferencias H1/H2 describen exclusivamente las series históricas conservadas.
-\item
-  La firma es la operación más costosa en las tablas anteriores. Su bucle de \emph{rejection sampling} produce un número variable de iteraciones. El modelo independiente y la cota positiva uniforme de aceptación de la sección 6.5.2 justifican iteraciones esperadas \(O(1)\) bajo esas hipótesis; no una cota constante de peor caso ni una propiedad incondicional del backend. La mediana resume las latencias observadas.
-\end{enumerate}
-
-Throughput de verificación multinúcleo (H2). El registro del harness \texttt{nexus-crypto/examples/throughput\_tps.rs} reporta 12.485 verificaciones/s con un hilo, 49.843 con cuatro y 199.218 con 24, sobre un lote de 4.096 mensajes y firmas. Son verificaciones de firmas aisladas; no miden ejecución, persistencia, consenso ni generación de pruebas de transacciones completas de una aplicación. R4 detectó que los trabajadores podían contar operaciones antes del inicio del reloj principal. Por ello, estas cifras se conservan como antecedente con sesgo temporal posible y no sustentan una conclusión de escalado validada. El harness experimental corregido sincroniza el inicio y mide hasta la finalización de todos los trabajadores; su primera ejecución optimizada quedó bloqueada por Windows (sección 6.6.4) y posteriormente se completó en la serie complementaria (sección 6.6.6).
+En cuanto al rendimiento multinúcleo de la serie histórica H2, el banco \texttt{throughput\_tps.rs} registró 12.485 verificaciones/s con un hilo, 49.843 con cuatro y 199.218 con 24 sobre un lote de 4.096 mensajes y firmas aisladas. Sin embargo, al revisar ese banco se detectó que los hilos trabajadores podían contar operaciones antes del inicio del cronómetro principal, por lo que esas cifras se conservan únicamente como antecedente y se sustituyen por el ensayo sincronizado con barreras de la sección 6.6.6.
 
 \subsection{Comparativa medida con criptografía clásica}\label{comparativa-medida-con-criptografuxeda-cluxe1sica}
 
@@ -625,22 +599,9 @@ Dilithium3 (ML-DSA-65) & 142,1 µs & 290,0 µs & 77,6 µs & 3309 B \\
 \end{longtable}
 }
 
-Cuatro lecturas:
+En verificación, Dilithium3 resulta el más rápido de esta serie H2: 1,9 veces más rápido que ECDSA P-256, 1,2 veces más rápido que RSA-2048 y 2,6 veces más rápido que RSA-3072 (en la corrida previa H1 el patrón fue similar, con RSA-2048 ligeramente por delante de Dilithium3 a 218 frente a 232 µs y ECDSA en 301 µs). En firma, Dilithium3 es 3,3 veces más lento que ECDSA, pero 2,6 y 8,5 veces más rápido que RSA-2048 y RSA-3072. En generación de claves, los 142 µs de Dilithium3 frente a los 106,6 ms de RSA-2048 muestran por qué la rotación frecuente de claves resulta computacionalmente viable, mientras que el principal costo diferencial permanece en el tamaño de la firma (3.309 B frente a 64 B en ECDSA).
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  En verificación, Dilithium3 es el esquema más rápido de la tabla: 1,9× más rápido que ECDSA P-256, 1,2× que RSA-2048 y 2,6× que RSA-3072. La verificación es precisamente la operación caliente de una blockchain (cada firma se genera una vez y se verifica muchas veces, por el sequencer y por cada validador); la ventaja observada pertenece a esta serie y a las implementaciones medidas. \emph{(La corrida H1 de la misma comparativa ---README del repo, 2026-07-31--- muestra el mismo cuadro con una salvedad: allí RSA-2048 verificaba marginalmente más rápido que Dilithium3, 218 vs. 232 µs, con ECDSA última a 301 µs.)}
-\item
-  En firma, Dilithium3 es 3,3× más lento que ECDSA pero 2,6× y 8,5× más rápido que RSA-2048 y RSA-3072 --- los esquemas clásicos incluidos como líneas base en este experimento.
-\item
-  En generación de claves, los 142 µs de Dilithium3 (vs. 106,6 ms de RSA-2048: 750× más rápido) son el ancla empírica de la política de rotación agresiva del Cap. 5: la viabilidad de generar claves por firma depende de la carga y de su presupuesto de latencia; la reexpansión desde una misma semilla no constituye una nueva época.
-\item
-  Tamaño y costo total. La firma ML-DSA-65 ocupa 3309 B, unas 52 veces la ECDSA medida. Su latencia de firma también es mayor que la ECDSA de esta serie. El costo total debe considerar operaciones, datos, prueba y disponibilidad.
-\end{enumerate}
-
-no se auditó el código máquina para excluir SIMD o ensamblador de todas las dependencias. La comparación describe las bibliotecas, configuración y equipo registrados; no predice los resultados de otros backends.
+Conviene aclarar que no se auditó el código máquina generado para descartar instrucciones SIMD o ensamblador en las dependencias, por lo que estas cifras describen las bibliotecas, compilador y equipo evaluados sin generalizarse a otras implementaciones.
 
 \subsection{Verificador STARK: serie histórica de escalado}\label{verificador-stark-serie-histuxf3rica-de-escalado}
 
@@ -672,38 +633,19 @@ Traza (pasos) & Prueba & Generación & Verificación \\
 
 \emph{(La unidad rotulada KB en el registro histórico corresponde a KiB = 1024 B. La longitud serializada depende de la estructura; igualdad de longitud no significa igualdad de los bytes de pruebas con distintos enunciados.)}
 
-Contraste teoría--práctica.
+Al multiplicar el número de pasos probados por 16.384 (de \(2^4\) a \(2^{18}\)), el tamaño de prueba crece solo en un factor de 6,0 y el tiempo de verificación en un factor de 6,2 (7,74 ms en el mayor tamaño evaluado), en consonancia con el crecimiento polilogarítmico de las capas FRI y los caminos Merkle. Por el contrario, el tiempo de generación del probador crece de forma mucho más pronunciada hasta alcanzar 10,25 s en \(2^{18}\) filas, influido además por la búsqueda de \emph{nonce} (lo que explica variaciones no monótonas en trazas pequeñas como el punto de \(2^6\) filas). En el perfil previo H1 (rango \(2^4\) a \(2^{12}\)), los tiempos de verificación se situaron entre 4,5 y 11,4 ms con tamaños de prueba coincidentes.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Crecimiento observado. Al multiplicar el cómputo probado por 16.384 (de \(2^4\) a \(2^{18}\) pasos), la prueba crece solo ×6,0 y la verificación ×6,2. Si la relación fuera lineal, verificar a \(2^{18}\) pasos costaría \textasciitilde20 s; cuesta 7,74 ms.
-\item
-  Tamaño y estructura de aperturas. Los incrementos de tamaño por cada cuadruplicación de la traza son aproximadamente +61,3; +71,3; +81,3; +91,3; +101,3; +111,3; +121,3 KiB, compatibles con el crecimiento de capas y caminos del PoC. La verificación también aumenta en el rango ensayado. Los puntos finitos de latencia no demuestran un ajuste cuadrático ni una cota asintótica; su interpretación requiere separar estructura, constantes y dispersión.
-\item
-  Asimetría prover/verificador. La generación histórica alcanza 10,25 s en \(2^{18}\) filas. El tiempo total combina construcción de la prueba y búsqueda de nonce; estos puntos finitos no prueban una ley asintótica ni miden el costo de una aplicación completa.
-\item
-  Nota metodológica (\emph{grinding}). La búsqueda determinista de nonce depende del enunciado y contribuye al tiempo de generación, incluido el punto no monótono de \(2^6\) (826 ms históricos). Sin cronometraje separado no se atribuye toda la variación al nonce ni se concluye que su peso desaparezca; R4 conserva testigos distintos y dispersión (sección 6.6.4).
-\item
-  Comparación histórica de perfiles. En H1 (julio de 2026, rango \(2^4\)--\(2^{12}\)) la verificación midió 4,5\ensuremath{\rightarrow}11,4 ms, aproximadamente 3,5× los tiempos H2 correspondientes, con tamaños de prueba coincidentes. Es un antecedente limitado a esos registros, sin acreditar la misma forma de curva ni aislar causalmente el equipo.
-\end{enumerate}
+En términos de balance práctico, la prueba de 768,2 KiB equivale al tamaño de unas 238 firmas Dilithium3, pero distribuida entre \(2^{18}\) pasos representa cerca de 3 B por paso probado. No obstante, una fila de esta recurrencia ilustrativa no equivale a una transacción ML-DSA completa, y el tiempo del probador fija la latencia mínima de conformación del lote; su paralelización y la aritmetización de la lógica real quedan como trabajo futuro (Capítulo 7).
 
-El \emph{trade-off}, declarado. Una prueba histórica de 768,2 KiB equivale a \textasciitilde238 firmas Dilithium3 de 3309 B; pero se paga una vez por lote: a \(2^{18}\) pasos equivale a \textasciitilde3 B por paso probado, y su verificación histórica tarda 7,74 ms para esta recurrencia. Una fila del AIR no equivale a una transacción de la aplicación. La cadencia del prover (\textasciitilde10 s en un hilo a \(2^{18}\)) fija la latencia mínima de bacheo del PoC; su paralelización es trabajo futuro (Cap. 7).
+\subsection{Serie de validación controlada: resultados y procedencia}\label{cap6-serie-controlada}
 
-Las cifras dependen del perfil y del backend. Su crecimiento en el rango observado es compatible con el análisis de la estructura del PoC; una serie finita de tiempos no demuestra una cota asintótica.
+Para obtener medidas con dispersión e intervalos de confianza se ejecutó una serie controlada sobre el equipo de pruebas (Intel Core Ultra 9 275HX de 24 núcleos, Windows 11, plan Equilibrado, \texttt{rustc} 1.97.1 en perfil optimizado y ejecución en serie sin aislamiento de núcleos), guardando metadatos, fuentes y salidas en los registros de reproducibilidad. Esta serie reúne ocho casos clásicos, nueve casos de residencia y expansión de claves y cuarenta ejecuciones STARK cronometradas; las mediciones de latencia de ML-DSA y de escalado multinúcleo se reportan aparte en la sección 6.6.6.
 
-\subsection{Serie R4 del 22 de septiembre: resultados y procedencia}\label{serie-r4-del-22-de-septiembre-resultados-y-procedencia}
-
-La nueva serie se ejecutó en el Intel Core Ultra 9 275HX de 24 núcleos/hilos, Windows 11 compilación 26200 y plan de energía Equilibrado, con rustc 1.97.1, Cargo.lock conservado y perfil optimizado. Los comandos se ejecutaron en serie, sin afinidad ni aislamiento exclusivo de la CPU. Se preservaron las fuentes y sus hashes, estado Git, metadatos del equipo, argumentos, salidas originales y resultados en los registros de reproducibilidad. El repositorio tenía cambios locales: el commit por sí solo no identifica esta ejecución.
-
-Cobertura experimental. Se reportan ocho casos clásicos, nueve de residencia/expansión y cuarenta pruebas STARK cronometradas. Las mediciones de latencia ML-DSA y capacidad multinúcleo se identifican por separado en la sección 6.6.6, con sus condiciones de ejecución. Los registros de reproducibilidad conservan las incidencias y los resultados originales; no se imputan mediciones a experimentos fallidos ni se mezclan configuraciones distintas.
-
-Criterion. Calentamiento de un segundo, objetivo de medición de dos segundos y 50 muestras por caso; la generación RSA-2048 usa diez muestras, según el harness. Los intervalos son IC bootstrap del 95 \% de la mediana calculados por Criterion dentro de esta ejecución. No representan variación entre equipos o días. Las firmas efímeras incluyen la expansión desde semilla; las cacheadas reutilizan el par. La expansión aislada no incluye obtención de entropía nueva.
+Los ensayos con Criterion usaron calentamiento de un segundo, ventana de medición de dos segundos y 50 muestras por caso (10 para la generación RSA-2048), reportando medianas e intervalos de confianza \emph{bootstrap} al 95 \% dentro de la misma corrida. Las firmas efímeras incluyen la expansión desde semilla, mientras las cacheadas reutilizan el par codificado.
 
 {\small
 \begin{longtable}[]{@{}lrrr@{}}
-\caption{Serie R4: firmas clásicas, tiempos en microsegundos.}\tabularnewline
+\caption{Serie de validación controlada: firmas clásicas (tiempos en microsegundos).}\tabularnewline
 \toprule\noalign{}
 Operación / nivel & n & Mediana (µs) & IC 95 \% (µs) \\
 \midrule\noalign{}
@@ -727,7 +669,7 @@ Verificación / RSA-3072 & 50 & 221,01 & 219,07--222,22 \\
 
 {\small
 \begin{longtable}[]{@{}lrrr@{}}
-\caption{Serie R4: residencia y expansión de claves, tiempos en microsegundos.}\tabularnewline
+\caption{Serie de validación controlada: residencia y expansión de claves (microsegundos).}\tabularnewline
 \toprule\noalign{}
 Operación / nivel & n & Mediana (µs) & IC 95 \% (µs) \\
 \midrule\noalign{}
@@ -752,7 +694,7 @@ Expansión / dilithium5 & 50 & 215,83 & 212,68--219,23 \\
 
 {\small
 \begin{longtable}[]{@{}rrrr@{}}
-\caption{Serie R4: STARK; mediana {[}mínimo--máximo{]} de cinco repeticiones.}\tabularnewline
+\caption{Serie de validación controlada: STARK; mediana {[}mínimo--máximo{]} de cinco repeticiones.}\tabularnewline
 \toprule\noalign{}
 Filas del AIR & Prueba (KiB) & Generación (ms) & Verificación (ms) \\
 \midrule\noalign{}
@@ -774,9 +716,9 @@ Filas del AIR & Prueba (KiB) & Generación (ms) & Verificación (ms) \\
 \end{longtable}
 }
 
-STARK. El harness preservado de medición STARK llama a la API heredada \texttt{prove\_state\_transition}/\texttt{verify\_state\_transition}; sus tiempos no corresponden al verificador vinculado con FRI de traza vinculado. Se descartó un calentamiento de 16 filas y se generaron cinco pruebas por tamaño, con testigos distintos por repetición. Cada prueba se verificó veinte veces; se reporta la mediana y el rango de las cinco medias de verificación. La generación incluye la búsqueda de nonce con 20 bits de trabajo y varía ampliamente para trazas pequeñas. Se mide la serialización de \texttt{StarkProof}, sin el enunciado envolvente; KiB significa 1024 bytes. Son filas de la recurrencia demostrativa, sin transacciones ni verificación ML-DSA dentro del AIR. El rango observado no es un intervalo de confianza.
+Para el banco STARK se ejecutó la API del verificador básico (los tiempos no corresponden al verificador vinculado del Anexo B), descartando un calentamiento de 16 filas y generando cinco pruebas con testigos distintos por tamaño, verificadas veinte veces cada una. La generación incluye búsqueda de \emph{nonce} con 20 bits de trabajo y los tamaños se reportan en KiB (1.024 bytes).
 
-En ML-DSA-65, las medianas de firma cacheada y efímera fueron 327,42 y 478,74 µs; la diferencia descriptiva calculada desde los valores fuente completos, antes de redondear, es 151,33 µs. No se presenta como una muestra pareada ni como medida directa de residencia secreta. En la traza mayor, la mediana de generación fue 14,00 s y la de verificación 7,79 ms, con 768,16 KiB de prueba. Las diferencias respecto de H2 no se atribuyen a una regresión: cambian los enunciados, la repetición y las condiciones observadas. La serie de agosto y la caché recuperada conservan su identidad histórica.
+En ML-DSA-65, las medianas de firma cacheada y efímera fueron 327,42 y 478,74 µs (una diferencia descriptiva de 151,33 µs calculada antes del redondeo). En la traza mayor de \(2^{18}\) filas, la mediana de generación alcanzó 14,00 s y la verificación 7,79 ms con 768,16 KiB de prueba.
 
 \subsection{Sensibilidad de la amortización}\label{sensibilidad-de-la-amortizaciuxf3n}
 
@@ -784,15 +726,13 @@ Para un lote de \(m\) operaciones, el modelo de datos de anclaje es \(F(m)=d+(c+
 
 Como sensibilidad aritmética, tomando \(d=32\) B, \(c=128\) B y una prueba fija de 786.600 B, el modelo da 800,289 B por operación para \(m=1024\), 80,018 para \(m=16.384\) y 35,001 para \(m=262.144\). Si se duplica únicamente la prueba, el último valor pasa a 38,002 B. Si la disponibilidad requiere publicar 3309 B adicionales por operación, el costo total de datos de ese escenario pasa de 35,001 a 3344,001 B por operación. Estos valores ilustran dependencia de supuestos; no son mediciones de NEXUS. En particular, no se ha establecido una correspondencia entre las filas del AIR medido y esas operaciones.
 
-\subsection{Serie complementaria R4: ejecución de los dos experimentos pendientes}\label{serie-complementaria-r4-ejecuciuxf3n-de-los-dos-experimentos-pendientes}
+\subsection{Serie complementaria: latencias ML-DSA y escalado multinúcleo}\label{cap6-serie-complementaria}
 
-El autor desactivó Control inteligente de aplicaciones y comunicó el cambio. Se comprobó el estado desactivado antes de repetir los dos experimentos. Ambos finalizaron; los fallos y la configuración inicial de la sección 6.6.4 permanecen preservados. La carpeta \texttt{R4-complemento/} contiene fuentes, hashes, comandos, toolchain, estado de Windows, resultados Criterion, CSV y corpus público de verificación. El equipo y el perfil optimizado se mantienen; las series no son una comparación pareada y el cambio de configuración forma parte de su procedencia.
-
-ML-DSA utiliza 50 muestras, calentamiento de un segundo y objetivo de medición de dos segundos. Se informa la mediana con IC bootstrap del 95 \% para cada operación y nivel. En esta ejecución, ML-DSA-65 verifica en 84,61 µs. Frente a los 149,05 µs de ECDSA y 98,07 µs de RSA-2048 de la ejecución anterior del mismo día, se observa menor latencia en los perfiles ensayados; no se atribuye una diferencia causal a un único cambio ni se generaliza a otras bibliotecas o cargas.
+Tras desactivar el bloqueo de Control inteligente de aplicaciones en Windows, se completaron en el mismo equipo y perfil optimizado las dos mediciones faltantes de la serie controlada: latencias de ML-DSA con Criterion (50 muestras por caso e intervalos \emph{bootstrap} al 95 \%) y el ensayo de verificación multinúcleo sincronizado con barreras. En esta ejecución, ML-DSA-65 verifica en 84,61 µs, frente a los 149,05 µs de ECDSA y 98,07 µs de RSA-2048 medidos en la sección anterior.
 
 {\small
 \begin{longtable}[]{@{}lrrr@{}}
-\caption{Complemento R4: ML-DSA; mediana e IC 95 \%, microsegundos.}\tabularnewline
+\caption{Serie complementaria: ML-DSA (mediana e IC 95 \%, microsegundos).}\tabularnewline
 \toprule\noalign{}
 Operación / nivel & n & Mediana (µs) & IC 95 \% (µs) \\
 \midrule\noalign{}
@@ -820,7 +760,7 @@ Verificación / dilithium5 & 50 & 137,07 & 136,84--137,29 \\
 
 {\small
 \begin{longtable}[]{@{}rrrr@{}}
-\caption{Complemento R4: verificaciones/s de ML-DSA-65 con inicio coordinado.}\tabularnewline
+\caption{Serie complementaria: verificaciones/s de ML-DSA-65 con inicio coordinado.}\tabularnewline
 \toprule\noalign{}
 Hilos & Mediana (verif./s) & Mínimo--máximo & Razón frente a 1 hilo \\
 \midrule\noalign{}
@@ -842,51 +782,22 @@ Hilos & Mediana (verif./s) & Mínimo--máximo & Razón frente a 1 hilo \\
 \end{longtable}
 }
 
-Ensayo multinúcleo corregido. Cada repetición verifica un corpus de 4096 mensajes y firmas ML-DSA-65. Los trabajadores esperan en barreras, comparten el inicio y el denominador cubre la finalización de todos los hilos. Hay cinco repeticiones por punto, al menos un segundo por repetición y orden ascendente/descendente alternado. No se fijó afinidad ni se aisló la CPU del sistema operativo. Los rangos representan mínimos y máximos de las cinco repeticiones; la razón usa las medianas respecto de un hilo, sin afirmar que sea una estimación pareada.
+En el ensayo multinúcleo corregido, cada una de las cinco repeticiones verifica un corpus de 4.096 mensajes y firmas ML-DSA-65 con barreras de inicio compartido y cronometraje hasta la finalización de todos los hilos. Las medianas pasan de 12.349 verificaciones/s con un hilo a 136.390 con 24 hilos (factor de 11,04), reemplazando la cifra histórica previa de 199.218 que presentaba posible sesgo de reloj. Estas mediciones evalúan únicamente verificación de firmas aisladas y no incluyen consenso, persistencia ni generación de pruebas STARK.
 
-Las medianas pasan de 12.349 verificaciones/s con un hilo a 136.390 con 24, razón 11,04. La cifra histórica de 199.218 queda como antecedente con posible sesgo temporal; el nuevo resultado no permite atribuir toda la diferencia al reloj, pues las condiciones y repeticiones también cambian. Ninguna cifra mide transacciones completas, consenso, persistencia o generación STARK. El corpus conservado contiene únicamente mensajes, claves públicas y firmas.
+\section{Limitaciones y alcance de la validación}\label{cap6-limitaciones}
 
-\section{Limitaciones y alcance de la validación}\label{limitaciones-y-alcance-de-la-validaciuxf3n}
+La validación realizada tiene fronteras claras que conviene resumir en cuatro grupos. En primer lugar, respecto al esquema de firmas, el análisis de la sección 6.4 se sitúa en el modelo de caja negra y expone las condiciones pendientes para trasladar las reducciones publicadas al código implementado. Quedan fuera los canales laterales y fallos en hardware, y una garantía sobre el primitivo de firma no basta por sí sola para probar la seguridad de un libro mayor completo, que depende además de autorización, vigencia de claves, transiciones y consenso.
 
-Se declaran explícitamente las fronteras de esta validación formal:
+En segundo lugar, respecto al verificador STARK del prototipo, la auditoría reveló que la primera ruta heredada admitía atajos de aceptación y alias en la codificación de raíces. La ruta activa actual exige el certificado vinculado con raíz Merkle compartida, ambos recorridos FRI, lectura canónica estricta y contexto suministrado por \texttt{ActiveChain}, rechazando lotes cuyas raíces SHA3 generales caen fuera del dominio escalar. Sin embargo, el AIR implementado sigue siendo una recurrencia ilustrativa que no verifica firmas ML-DSA ni oculta el testigo (una prueba automatizada muestra que el testigo puede recuperarse por interpolación, por lo que no se acredita conocimiento cero).
 
-\begin{itemize}
-\tightlist
-\item
-  Modelo de caja negra / QROM. El análisis citado se refiere a la inforjabilidad del esquema bajo sus hipótesis; la correspondencia concreta sigue pendiente. Quedan fuera los canales laterales (temporización, consumo) y los ataques por fallos, relevantes en hardware real.
-\item
-  Alcance de la inforjabilidad. sección 6.4 expone fundamentos de seguridad del primitivo y obligaciones de correspondencia pendientes. Una transacción requiere además verificar identidad, mensaje autorizado y vigencia de la clave; la integridad del libro mayor depende del consenso y de las transiciones de estado. No se deduce una garantía del sistema completo de una reducción del esquema de firma.
-\item
-  Aceptación heredada comprobada. La evidencia R4 conserva la aceptación de cuatro bytes sin STARK cuando coinciden entradas públicas y el registro indebido de la raíz, así como las omisiones del sobre exterior de la ruta heredada. Es un diagnóstico de aquella ruta, no el comportamiento de la entrada activa de validez: esta exige contexto externo y certificado vinculado, sin aceptación por compatibilidad o tamaño. El código heredado se conserva como referencia fuera de la aceptación nueva; sus resultados no respaldan seguridad de transiciones ni el anclaje del registro R3.
-\item
-  Codificación de raíces y verificación canónica. El puente heredado ignora los últimos 24 bytes de cada raíz y admite alias al reducir los ocho primeros módulo Goldilocks. La ruta activa rechaza esos alias: comprueba tipo, contexto, EOF estricto, cantidades, campos canónicos, formas y ambos recorridos FRI antes de aceptar. Admite exclusivamente escalares menores que el primo en ocho bytes y 24 bytes finales nulos. \texttt{ActiveChain} obtiene raíces, altura y metadatos de una instantánea local del lote, con filas y trabajo fijados por configuración; no toma ese contexto del certificado. La altura no pertenece al enunciado AIR y el control de envíos repetidos es local en memoria. El motor L2 usa raíces SHA3 generales: un lote fuera del dominio escalar se rechaza sin recortar su raíz. La conexión de API no prueba validez de transacciones completas ni consenso entre reinicios.
-\item
-  Ausencia de garantía de conocimiento cero. En una prueba de 16 filas, las aperturas públicas permiten interpolar el polinomio de traza y recuperar su segunda fila, el testigo. Este caso se reproduce en una prueba automatizada; el PoC no implementa enmascaramiento de la traza. La etiqueta histórica ZK del modo no acredita ocultación del testigo.
-\item
-  Presupuesto de soundness. La auditoría de la sección 6.7.1 identifica consultas efectivas, transcripción, proximidad y obligaciones de composición. sección 6.7.2 desarrolla el paso algebraico bajo hipótesis explícitas. La cifra histórica de 100 bits no se acredita para el ejecutable. El análisis clásico citado no se convierte automáticamente en una cota QROM para NEXUS {[}BGK+23; BT24{]}.
-\item
-  Alcance de las pruebas de software. La ejecución global de referencia pasó \texttt{cargo\ check}, \texttt{cargo\ build} y 197 pruebas antes de adaptar la ruta activa. Después pasaron comprobaciones aisladas de \texttt{nexus-zk} y \texttt{nexus-active} con 113 pruebas, trece nuevas; la integración de \texttt{ActiveChain} pasó check/build y 55 pruebas de \texttt{nexus-active}, otras trece nuevas. Son ejecuciones de distinto alcance: los conteos no se suman ni se anuncian como una nueva ejecución global. Los ensayos optimizados históricos del AIR y la construcción vinculada conservan su trabajo de 20 bits; las comprobaciones aisladas en desarrollo usan 12 bits. Estos casos no demuestran soundness general, resistencia a todos los mensajes hostiles ni seguridad del sistema completo. El AIR sigue siendo una recurrencia ilustrativa, no la lógica L2 ni la verificación de firmas ML-DSA.
-\item
-  Tensión de diseño (apuntada para el Cap. 3). Probar la verificación de Dilithium dentro de un STARK es costoso; las firmas \emph{hash-based} son más STARK-friendly. La elección de Dilithium optimiza la verificación directa a costa de fricción con la agregación probada; se discute como decisión consciente en el Cap. 3.
-\end{itemize}
+En tercer lugar, respecto al presupuesto de seguridad y las pruebas de software, la cifra heurística de 100 bits no se acredita para el ejecutable, y los resultados clásicos en ROM no se trasladan automáticamente a QROM {[}BGK+23; BT24{]}. Las pruebas automatizadas en Rust (197 pruebas globales de referencia más las pruebas aisladas del verificador vinculado e integración con \texttt{ActiveChain}) verifican comportamiento de componentes concretos, no seguridad general de una red operativa. Por último, la elección de ML-DSA mantiene la fricción de diseño con la aritmetización en STARK comentada en la sección 3.5.1.
 
-El desarrollo técnico extendido de esta auditoría ---incluidos los parámetros efectivos del verificador STARK, el contraejemplo a la premisa de proximidad, el verificador vinculado con raíz compartida, el análisis de Merkle y Fiat--Shamir y la cota conservadora formalizada en Lean 4--- se presenta de forma íntegra en el Anexo B para facilitar la lectura del capítulo.
+El desarrollo técnico extendido de esta auditoría —incluidos los parámetros efectivos del verificador STARK, el contraejemplo a la premisa de proximidad, el verificador vinculado con raíz compartida, el análisis de Merkle y Fiat--Shamir y la cota conservadora formalizada en Lean 4— se presenta de forma íntegra en el Anexo B.
 
-\section{Conclusiones del capítulo}\label{conclusiones-del-capuxedtulo}
+\section{Cierre del capítulo}\label{cap6-conclusiones}
 
-Este capítulo reúne los fundamentos de seguridad, el análisis de complejidad y la evidencia experimental de los componentes de NEXUS:
+Este capítulo atiende el Objetivo 4 combinando revisión de fundamentos matemáticos, análisis de complejidad y validación empírica de componentes. En el frente de seguridad de firmas se identificaron las reducciones entre ML-DSA, Module-LWE, SelfTargetMSIS, Module-SIS y Mod-SIVP junto con las condiciones pendientes para llevar esos resultados al ejecutable, lo que configura un cumplimiento parcial de la reducción concreta.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Fundamentos de seguridad (Obj. 4.1). Se identifican MLWE, SelfTargetMSIS y MSIS, las correcciones de las pruebas citadas y las condiciones de las reducciones de peor caso. R1 identifica el perfil real, reproduce una pérdida de referencia y descarta la aplicación directa de JMW24 a sus parámetros. Se explicitan los pasos restantes entre plantilla y código; no se presenta una prueba concreta nueva ni una demostración general de dureza cuántica.
-\item
-  Análisis de complejidad (Obj. 4.2). El recuento de productos da la cota \(O(k\ell\,n\log n)\). Para \(\mathsf{Sign}\) es una cota esperada bajo el modelo de rechazos independientes y la probabilidad de aceptación uniformemente acotada por debajo de la sección 6.5.2; no se afirma terminación constante de peor caso. Las constantes medidas y el costo de datos dependen del perfil. La amortización queda condicionada a disponibilidad, prueba de la lógica pertinente y costo del prover (sección 6.6.5).
-\item
-  Validación empírica (Obj. 4.2). Las series históricas H1/H2 y la caché recuperada conservan identidades separadas; reconstruir sus fuentes exactas permanece pendiente. La conciliación de R4 y su complemento pasó 451 comprobaciones de fuentes y estadísticas: 29 casos Criterion, 40 mediciones STARK del verificador básico y 40 repeticiones multinúcleo, con dispersión preservada. No se atribuyen esos tiempos STARK al verificador vinculado con FRI vinculado. La cifra multinúcleo histórica conserva su limitación temporal y se presenta una nueva serie corregida. La ejecución global de referencia de 197 pruebas y las comprobaciones aisladas de la adaptación y de \texttt{ActiveChain} verifican casos concretos de sus respectivos componentes, sin acreditar una blockchain completa ni conocimiento cero del PoC.
-\end{enumerate}
+En complejidad computacional, el costo esperado de las operaciones de ML-DSA sigue la cota \(O(k\ell\,n\log n)\) dominada por la NTT, y las mediciones controladas confirman verificación competitiva frente a ECDSA y RSA, escalado multinúcleo hasta 136.390 verificaciones/s en 24 hilos y crecimiento sublineal en tamaño y verificación sobre la traza STARK ilustrativa (con el costo del probador como principal cuello de botella).
 
-La cota conservadora de ROM clásico de la sección 6.7.9, su puente causal, el trabajo y los reinicios están demostrados en Lean bajo las hipótesis allí declaradas. La derivación ideal y los resultados bibliográficos conservan sus propios alcances. La transferencia QROM completa de AIR/FRI queda como trabajo futuro; R1 mantiene sus obligaciones propias. El catálogo enlaza las afirmaciones y la evidencia, y la auditoría formal no sustituye la correspondencia universal con el ejecutable.
-
-El Objetivo 4 reúne resultados formales para los modelos y validación de componentes. Su componente de reducción concreta de inforjabilidad de las firmas tiene cumplimiento parcial: las correspondencias identificadas en la sección 6.4 no están demostradas para todo el ejecutable. La cota ROM de AIR/FRI no sustituye esa reducción. Los resultados medidos tampoco validan la arquitectura completa, cuya realización depende de la integración y de los supuestos declarados.
+Finalmente, la formalización en Lean 4 (Anexo B) establece una cota conservadora de aceptación falsa para el verificador matemático AIR/FRI a nivel de bytes en un modelo de oráculo aleatorio clásico finito, bajo sus hipótesis explícitas. Ese resultado no reemplaza la reducción concreta de ML-DSA ni demuestra equivalencia universal con el binario Rust, y la transferencia cuántica completa (QROM) del protocolo AIR/FRI queda registrada como trabajo futuro.
