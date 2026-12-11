@@ -1,0 +1,131 @@
+\chapter{Marco Teórico y Estado del Arte}\label{marco-teuxf3rico-y-estado-del-arte}
+
+\section{Blockchain, el trilema y las arquitecturas de capas}\label{blockchain-el-trilema-y-las-arquitecturas-de-capas}
+
+Una blockchain es un libro mayor distribuido y replicado, cuyo estado evoluciona mediante transacciones autenticadas por firmas digitales y ordenadas por un protocolo de consenso. Su diseño enfrenta el llamado trilema de la blockchain: la dificultad de lograr simultáneamente escalabilidad, seguridad y descentralización.
+
+La respuesta dominante de la industria es la arquitectura de capas (\emph{rollup-centric}): una capa base L1 que provee consenso, finalidad y disponibilidad de datos, y capas de ejecución L2 (\emph{rollups}) que procesan transacciones a alta velocidad y asientan en L1 un compromiso de su estado, acompañado de una prueba (de validez, en los \emph{ZK-rollups}, o impugnable, en los \emph{optimistic rollups}) {[}Buterin21{]}. NEXUS adopta esta separación (Anchor L1 / Active L2; Cap. 3), pero por una razón adicional y específica: amortizar el sobrecosto de las firmas post-cuánticas (Cap. 3, sección 3.4).
+
+\section{La amenaza cuántica: Shor y Grover}\label{la-amenaza-cuuxe1ntica-shor-y-grover}
+
+Dos algoritmos cuánticos definen la amenaza:
+
+\begin{itemize}
+\tightlist
+\item
+  Algoritmo de Shor (1997). Resuelve la factorización de enteros y el logaritmo discreto en tiempo polinómico, rompiendo RSA, Diffie-Hellman y ECC. Para una blockchain, implica que un adversario cuántico puede recuperar la clave privada desde la pública expuesta y falsificar firmas (Cap. 1, sección 1.2).
+\item
+  Algoritmo de Grover (1996). Ofrece una aceleración cuadrática para búsqueda no estructurada. Para búsqueda de claves o preimágenes ideales, el costo de consultas pasa de orden \(2^b\) a \(2^{b/2}\); esta interpretación no se aplica automáticamente a búsqueda de colisiones, al costo físico ni a todos los ataques reticulares. Las estimaciones de retículos y los supuestos específicos se tratan separadamente en la sección 6.4.3.
+\end{itemize}
+
+La combinación de ambos con el fenómeno HNDL (Cap. 1) hace que la migración a criptografía post-cuántica sea urgente para infraestructura de larga vida.
+
+\section{Criptografía post-cuántica basada en retículos}\label{criptografuxeda-post-cuuxe1ntica-basada-en-retuxedculos}
+
+La familia post-cuántica más madura para firmas se basa en retículos. Un retículo es el conjunto de combinaciones enteras de un conjunto de vectores base; sobre él se definen problemas computacionales ---hallar el vector más corto (SVP), o \(n\) vectores cortos independientes (SIVP)--- que se conjeturan difíciles tanto clásica como cuánticamente (a diferencia de la factorización, Shor no se les aplica; Cap. 6, sección 6.4.3).
+
+La seguridad práctica se apoya en dos problemas promedio sobre retículos de módulo, eficientes en tamaño de clave:
+
+\begin{itemize}
+\tightlist
+\item
+  Module-LWE (\emph{Learning With Errors}): distinguir \((\mathbf{A}, \mathbf{A}\mathbf{s}+\mathbf{e})\) de uniforme, con \(\mathbf{s},\mathbf{e}\) "pequeños".
+\item
+  Module-SIS (\emph{Short Integer Solution}): hallar un vector corto no nulo en el núcleo de \(\mathbf{A}\).
+\end{itemize}
+
+CRYSTALS-Dilithium y su estándar ML-DSA emplean Fiat--Shamir con abortos {[}Lyu09, Lyu12{]}. El capítulo 6 identifica MLWE, SelfTargetMSIS y MSIS, así como las condiciones de las reducciones de peor caso. La correspondencia de distribuciones y parámetros es parte de la obligación de validación; no se atribuye una cadena concreta completa al prototipo a partir de esas definiciones expositivas.
+
+La dureza cuántica de estos problemas es una conjetura. En noviembre de 2026 se publicó un algoritmo cuántico asintótico para la versión de búsqueda de Module-LWE con rango fijo y grado del anillo grande; el propio repositorio que lo publica declara que no es práctico para los parámetros de ML-DSA {[}Ant-Lat26{]}. La sección 6.4.3 lo sitúa frente a los supuestos de esta tesis.
+
+\section{El panorama PQC y la estandarización NIST}\label{el-panorama-pqc-y-la-estandarizaciuxf3n-nist}
+
+El NIST estandarizó en 2024 los primeros esquemas post-cuánticos, con un cuarto en camino:
+
+{\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{El panorama PQC y la estandarización NIST.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Estándar
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Esquema
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tipo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estado
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Estándar
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Esquema
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tipo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+FIPS 203 & ML-KEM (Kyber) & KEM reticular (cifrado) & final (2024) \\
+FIPS 204 & ML-DSA (Dilithium) & firma reticular & final (2024) --- \emph{usado por NEXUS} \\
+FIPS 205 & SLH-DSA (SPHINCS+) & firma hash-based & final (2024) \\
+FIPS 206 & FN-DSA (Falcon) & firma reticular (NTRU) & estandarización en curso {[}NIST-PQC26{]} \\
+\end{longtable}
+}
+
+Estos esquemas difieren en sus compromisos (tamaño de firma, conservadurismo, facilidad de implementación). El Capítulo 4, sección 4.6 desarrolla la comparativa y justifica la elección de Dilithium para NEXUS frente a Falcon (firma menor) y a los esquemas hash-based (más conservadores).
+
+El NIST mantiene además un proceso de firmas adicionales para diversificar los supuestos de seguridad. En mayo de 2026 avanzaron nueve candidatos a su tercera ronda {[}NIST-R3-26{]}. El único basado en retículos, HAWK, fue retirado por su equipo en julio de 2026, después de la publicación de un ataque de recuperación de clave que reduce el problema a SVP en dimensión \(n/2+1\) y baja el costo estimado de HAWK-512 de \(2^{150}\) a \(2^{108}\) {[}Ant-HAWK26{]}. El ataque explota la estructura propia de HAWK; según su anuncio, no afecta a Falcon ni a ML-DSA. El episodio muestra que un candidato puede caer durante la evaluación y respalda la preferencia por un esquema ya estandarizado.
+
+\section{Aleatoriedad, entropía y derivación de claves}\label{aleatoriedad-entropuxeda-y-derivaciuxf3n-de-claves}
+
+La seguridad de toda clave depende de la calidad de la aleatoriedad de la que nace. La medida pertinente no es la entropía de Shannon de una muestra, sino la min-entropía de la fuente, \(H_\infty(X) = -\log_2 \max_x \Pr[X{=}x]\), que captura la imprevisibilidad en el peor caso. El estándar NIST SP 800-90B define la estimación de min-entropía y las pruebas de salud en línea (\emph{Repetition Count Test}, \emph{Adaptive Proportion Test}) que vigilan la degradación de un generador. A partir de una fuente sana, una función de derivación de claves (KDF) con separación de dominio (HKDF, RFC 5869 / SHAKE256) produce semillas para las claves. Estos fundamentos sustentan la gestión activa de claves del Capítulo 5.
+
+\section{Pruebas de conocimiento cero y su coherencia post-cuántica}\label{pruebas-de-conocimiento-cero-y-su-coherencia-post-cuuxe1ntica}
+
+Las pruebas de conocimiento cero (ZK) permiten demostrar la validez de una afirmación sin revelar su contenido, y son el mecanismo que hace que un \emph{ZK-rollup} pueda asentar en L1 una prueba sucinta de que un \emph{batch} de transacciones es correcto (Cap. 3, sección 3.4). Dos familias son relevantes:
+
+\begin{itemize}
+\tightlist
+\item
+  SNARKs de emparejamientos (p. ej. Groth16): pruebas muy pequeñas (\textasciitilde200 B), pero su seguridad descansa en el logaritmo discreto en curvas \ensuremath{\rightarrow} rotas por Shor (no post-cuánticas).
+\item
+  STARKs (basados en compromisos hash y pruebas de proximidad como FRI): permiten construir argumentos transparentes sin emparejamientos. Su seguridad poscuántica requiere justificar los compromisos, la compilación Fiat--Shamir, las distribuciones de retos y los parámetros en el modelo cuántico. La denominación STARK no acredita por sí sola una implementación, un nivel de seguridad ni conocimiento cero.
+\end{itemize}
+
+La coherencia del diseño exige que la capa de pruebas tenga garantías compatibles con la amenaza poscuántica. Solidez, extracción y conocimiento cero son propiedades distintas: un AIR demostrativo y FRI no prueban automáticamente las tres. La validación de NEXUS las delimita en la sección 6.7.
+
+\section{Estado del arte y posicionamiento de NEXUS}\label{estado-del-arte-y-posicionamiento-de-nexus}
+
+Los sistemas blockchain poscuánticos constituyen un área de investigación {[}Yang23{]}. Las referencias de diseño analizadas incluyen dos líneas de preparación, consultadas en fuentes primarias el 12 de octubre de 2026 y actualizadas el 1 de diciembre de 2026:
+
+\begin{itemize}
+\tightlist
+\item
+  Ethereum. Su hoja de ruta plantea firmas hash-based y agregación por pruebas dentro del programa Lean Ethereum. Los hitos publicados son objetivos de migración, no una afirmación de que la transición completa esté operativa {[}Eth-PQ26{]}.
+\item
+  Solana. Anza estudia Falcon y las modificaciones necesarias para incorporar firmas poscuánticas {[}Anza-PQ26{]}. Su nuevo consenso, Alpenglow, se activó en mainnet-beta el 21 de octubre de 2026 {[}Decrypt26{]}, y Anza publicó Quantumglow, un diseño de investigación que sustituye las primitivas de curva elíptica de Alpenglow por alternativas poscuánticas {[}Anza-QG26{]}. Esa preparación no acredita una adopción completa de firmas poscuánticas en producción.
+\item
+  Magnitud de la amenaza. Las estimaciones de recursos de 2026 para el logaritmo discreto en curvas de 256 bits, una de ellas firmada con investigadores de la Ethereum Foundation, se resumen en la sección 1.2 {[}BZG+26; HTY+26{]}.
+\item
+  Verificación formal de argumentos basados en FRI. Existen una formalización en Lean 4 de la solidez de FRI con parámetros concretos {[}ZkLin26{]}, una formalización en Isabelle/HOL de un protocolo tipo STARK con solidez acotada por consultas en un ROM clásico {[}Mar26{]} y una cadena de herramientas que extrae a Lean 4 componentes de verificadores Rust de producción, como el plegado FRI de Plonky3 {[}KCT26{]}. La formalización de la sección 6.7.9 se distingue por su objeto: el verificador de bytes de NEXUS, con su lector canónico, la tabla ROM compartida, el trabajo del nonce y el selector acotado. No demuestra la equivalencia universal con el ejecutable Rust, problema que la tercera línea aborda para otros sistemas.
+\item
+  Supuestos de dureza. Las conjeturas de brechas de proximidad «hasta la capacidad» para códigos Reed--Solomon, usadas para fijar parámetros de FRI, fueron refutadas {[}CS25; KKH26{]}. La cota mecanizada de la sección 6.7.9 no las usa como hipótesis, y la tesis no acredita una cifra de bits basada en ellas. En retículos, el resultado cuántico asintótico de noviembre de 2026 para Module-LWE se discute en la sección 6.4.3 {[}Ant-Lat26{]}.
+\item
+  Custodia de claves. Conservar la semilla permite regenerar claves ML-DSA, por lo que su protección forma parte del modelo. R5 distingue tamaño serializado, representaciones en memoria y política de residencia (sección 5.6). Los ataques de canal lateral contra ML-DSA publicados en 2026 añaden una limitación a la política de reexpansión (sección 5.6.5) {[}BD26; ZHC+26{]}. Las propuestas de atestación y señuelos quedan como trabajo futuro complementario; el corpus bibliográfico no demuestra la inexistencia de otras soluciones ni garantiza indistinguibilidad del sistema propuesto.
+\end{itemize}
+
+Posicionamiento. NEXUS aporta una síntesis de arquitectura, firmas y gestión de claves para sistemas en general. La comparación externa contextualiza las decisiones; las garantías del prototipo dependen de la correspondencia, derivaciones y evidencia propias de los capítulos 5 y 6. Coincidir con una hoja de ruta no valida la seguridad ni la ejecución del sistema completo.
+
+\section{Síntesis del marco}\label{suxedntesis-del-marco}
+
+Este capítulo estableció: el contexto de capas L1/L2 (sección 2.1), la amenaza cuántica concreta (sección 2.2), los fundamentos reticulares y de Dilithium (sección 2.3), el panorama de estándares (sección 2.4), la entropía y derivación de claves (sección 2.5), el papel y la coherencia post-cuántica de las pruebas ZK (sección 2.6), y el estado del arte que contextualiza y posiciona a NEXUS (sección 2.7). Sobre estos fundamentos se construyen el diseño (Cap. 3), el núcleo criptográfico (Cap. 4), la gestión de claves (Cap. 5) y la validación formal (Cap. 6).

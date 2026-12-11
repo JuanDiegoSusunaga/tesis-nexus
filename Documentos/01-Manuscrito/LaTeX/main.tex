@@ -1,0 +1,162 @@
+\documentclass[12pt,letterpaper,oneside]{report}
+
+% Compilar con XeLaTeX:
+%   xelatex -interaction=nonstopmode main.tex
+%   xelatex -interaction=nonstopmode main.tex
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont[Scale=0.88]{Consolas}
+
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-nolists]{babel}
+\usepackage[letterpaper,margin=2.54cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+
+% Compatibilidad con comandos emitidos por Pandoc (calc ya provee \real)
+\newcounter{none}
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+
+% Configuración de tablas y figuras sobrias (sin negrillas en el cuerpo)
+\setlength{\LTcapwidth}{\textwidth}
+\captionsetup{font=small,labelfont=up,textfont=up,justification=justified,singlelinecheck=false}
+\renewcommand{\arraystretch}{1.15}
+
+% Encabezados y pies de página sobrios
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Formato clásico de títulos de capítulo y sección (sin adornos)
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries}{\chaptertitlename\ \thechapter}{10pt}{\Large}
+\titlespacing*{\chapter}{0pt}{-15pt}{20pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{\thesubsubsection}{1em}{}
+
+% Párrafos académicos estándar
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{4pt}
+\sloppy
+\emergencystretch=3em
+
+% Entorno con sangría francesa para la bibliografía
+\newenvironment{groupbib}{%
+  \begingroup
+  \setlength{\parindent}{0pt}
+  \setlength{\parskip}{6pt}
+  \everypar{\hangindent=1.0cm\hangafter=1}
+}{%
+  \endgroup
+}
+
+\begin{document}
+
+% ============================================================================
+% PORTADA INSTITUCIONAL
+% ============================================================================
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+{\large UNIVERSIDAD DEL ROSARIO\par}
+\vspace{0.3cm}
+{\normalsize ESCUELA DE CIENCIAS E INGENIERÍA\par}
+{\normalsize PROGRAMA DE MATEMÁTICAS APLICADAS Y CIENCIAS DE LA COMPUTACIÓN (MACC)\par}
+
+\vfill
+
+{\Large\bfseries Arquitectura Blockchain Dual NEXUS: Un Modelo Matemático-Computacional para Sistemas Seguros y Resilientes Post-Cuánticos\par}
+
+\vfill
+
+{\normalsize Trabajo de grado presentado como requisito parcial para optar al título de\par}
+{\normalsize Matemático Aplicado y Científico de la Computación\par}
+
+\vspace{1.5cm}
+
+{\normalsize Autor:\par}
+{\large Juan Diego Susunaga Velasquez\par}
+
+\vspace{1cm}
+
+{\normalsize Director:\par}
+{\large Pedro Mario Wightman Rojas\par}
+
+\vfill
+
+{\normalsize Bogotá D. C., Colombia\par}
+{\normalsize Diciembre de 2026\par}
+\end{titlepage}
+
+% ============================================================================
+% PÁGINAS PRELIMINARES
+% ============================================================================
+\pagenumbering{roman}
+
+\input{capitulos/frontmatter.tex}
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+\listoffigures
+\clearpage
+
+\input{capitulos/glosario.tex}
+
+% ============================================================================
+% CUERPO DE LA TESIS
+% ============================================================================
+\clearpage
+\pagenumbering{arabic}
+
+\input{capitulos/cap1.tex}
+\input{capitulos/cap2.tex}
+\input{capitulos/cap3.tex}
+\input{capitulos/cap4.tex}
+\input{capitulos/cap5.tex}
+\input{capitulos/cap6.tex}
+\input{capitulos/cap7.tex}
+
+% ============================================================================
+% BIBLIOGRAFÍA
+% ============================================================================
+\clearpage
+\input{capitulos/bibliografia.tex}
+
+% ============================================================================
+% DECLARACIÓN DE USO DE HERRAMIENTAS DE IA (OPCIONAL - REDACCIÓN DEL AUTOR)
+% Descomente e incluya su propia declaración si decide incorporarla.
+% ============================================================================
+% \clearpage
+% \chapter*{Declaración sobre el uso de herramientas de inteligencia artificial}
+% \addcontentsline{toc}{chapter}{Declaración sobre el uso de herramientas de inteligencia artificial}
+% % Redactar aquí con palabras propias el alcance del apoyo de herramientas
+% % (código, experimentos, verificación de pruebas) y las contribuciones originales.
+
+\end{document}
