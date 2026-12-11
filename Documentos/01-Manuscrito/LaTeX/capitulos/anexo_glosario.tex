@@ -1,6 +1,7 @@
-\chapter*{Glosario de términos y siglas}
-\addcontentsline{toc}{chapter}{Glosario de términos y siglas}\label{glosario-de-tuxe9rminos-y-siglas}
-\addcontentsline{toc}{chapter}{Glosario de términos y siglas}
+\chapter{Glosario de términos y guía de notación}
+\label{anexo:glosario}
+
+\section{Glosario de términos y siglas}\label{glosario-de-tuxe9rminos-y-siglas}
 
 Este glosario reúne los términos técnicos utilizados en la tesis. Las definiciones facilitan la lectura; las hipótesis, demostraciones y límites de cada resultado se establecen en los capítulos correspondientes. La sección siguiente distingue los símbolos matemáticos y sus usos locales.
 
@@ -70,18 +71,17 @@ Testigo y traza. El testigo contiene información que permite satisfacer el enun
 
 Transcripción. Registro ordenado de mensajes, compromisos y respuestas que determina el estado de una ejecución del protocolo. El orden, las etiquetas y las longitudes absorbidas por el canal forman parte de la especificación (secciones 6.7.4 y 6.7.6).
 
-\chapter*{Notación matemática}\label{notaciuxf3n-matemuxe1tica}
-\addcontentsline{toc}{chapter}{Notación matemática}
+\section{Notación matemática}\label{notaciuxf3n-matemuxe1tica}
 
 Las letras tienen el significado del contexto en que se definen. Reutilizar una letra en capítulos distintos no identifica sus cantidades. En particular, \emph{M} no es el nombre de un módulo o de una demostración. Las referencias escritas como «sección 6.7.9» remiten a apartados de la tesis, no a símbolos de una fórmula.
 
-\section{Amortización por lotes}\label{amortizaciuxf3n-por-lotes}
+\subsection{Amortización por lotes}\label{amortizaciuxf3n-por-lotes}
 
 \(M\) y \(m\). Número de operaciones agrupadas en un lote, en las secciones 3.4 y 6.6.5, respectivamente. Allí no cuentan parejas de posiciones de evaluación.
 
 \(d\), \(c\) y \(\pi(M)\). Bytes de diferencia de estado por operación, bytes fijos del lote y tamaño en bytes de la prueba. En ese modelo, \(F(M)\) es el costo de datos de anclaje por operación. El uso de \(d\) como cota de distancia en el análisis AIR/FRI es diferente.
 
-\section{Álgebra y muestreo AIR/FRI}\label{uxe1lgebra-y-muestreo-airfri}
+\subsection{Álgebra y muestreo AIR/FRI}\label{uxe1lgebra-y-muestreo-airfri}
 
 \(T\), \(k\), \(N\) y \(M\). Filas de la traza, exponente del perfil, posiciones del dominio de evaluación y parejas de posiciones opuestas. En los perfiles de la sección 6.7.9 se usan \(T=2^k\), \(N=8T\) y \(M=N/2\). Esta \emph{M} cuenta parejas, no operaciones del lote.
 
@@ -97,7 +97,7 @@ Las letras tienen el significado del contexto en que se definen. Reutilizar una 
 
 \(H(M,q,x)\) y \(h_T\). Función de omisión hipergeométrica y su especialización al perfil usado en la sección 6.7.8. La letra \(H\) en este contexto no designa un hash ni una medida de entropía.
 
-\section{Presupuesto y cota ROM}\label{presupuesto-y-cota-rom}
+\subsection{Presupuesto y cota ROM}\label{presupuesto-y-cota-rom}
 
 \(Q\) y \(B\). Máximo de llamadas adversarias al oráculo y presupuesto común, incluidas las del verificador. En la sección 6.7.9 se usa \(B=Q+24895\). \emph{B} no es la altura del árbol ni el tamaño del certificado.
 
@@ -111,7 +111,7 @@ Las letras tienen el significado del contexto en que se definen. Reutilizar una 
 
 \(\Pr[\cdot]\) y \(\operatorname{AceptaFalsa}_k\). Probabilidad de un evento y aceptación de un certificado con enunciado inválido en el perfil \emph{k}. No significan falsificación de ML-DSA ni validación de una aplicación completa.
 
-\section{Firmas y gestión de claves}\label{firmas-y-gestiuxf3n-de-claves}
+\subsection{Firmas y gestión de claves}\label{firmas-y-gestiuxf3n-de-claves}
 
 \(n\), \(q\), \(k\) y \(\ell\) en ML-DSA. Grado del anillo, módulo y dimensiones de la matriz de la plantilla reticular. En la parametrización descrita se fijan \(n=256\) y \(q=8380417\); \emph{k} y \emph{q} no tienen aquí el significado del exponente de perfil y las cuarenta consultas AIR/FRI (sección 6.2.3).
 

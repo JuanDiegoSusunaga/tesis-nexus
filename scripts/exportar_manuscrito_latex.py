@@ -312,22 +312,68 @@ def postprocesar_tex(tex: str) -> str:
     return tex
 
 
-def construir_glosario() -> str:
-    """Convierte el glosario y guía de notación a LaTeX limpio."""
+def construir_anexo_glosario() -> str:
+    """Convierte el glosario y guía de notación en el Anexo A."""
     texto = (DIR_CAPITULOS / "_tesis-glosario.md").read_text(encoding="utf-8")
     texto = limpiar_markdown_a_pandoc(texto, es_capitulo=False)
-    # Quitar atributos {.unnumbered} y convertir h1 a chapter* vía Pandoc
-    tex = pandoc_md_a_tex(texto, top_level="chapter", id_prefix="glos-")
-    # Asegurar que los encabezados principales del glosario aparezcan en el índice
-    tex = tex.replace(
-        "\\chapter*{Glosario de términos y siglas}",
-        "\\chapter*{Glosario de términos y siglas}\n\\addcontentsline{toc}{chapter}{Glosario de términos y siglas}",
+    # Promover h1 (# Glosario..., # Guía de notación) a secciones dentro del Anexo A
+    # y degradar h2 (## ...) a subsecciones.
+    lineas_adj = []
+    for ln in texto.splitlines():
+        if ln.startswith("## "):
+            lineas_adj.append("### " + ln[3:])
+        elif ln.startswith("# "):
+            titulo = re.sub(r"\s*\{\.unnumbered\}\s*$", "", ln[2:]).strip()
+            lineas_adj.append("## " + titulo)
+        else:
+            lineas_adj.append(ln)
+    cuerpo = pandoc_md_a_tex("\n".join(lineas_adj), top_level="chapter", id_prefix="anexo-a-")
+    return "\\chapter{Glosario de términos y guía de notación}\n\\label{anexo:glosario}\n\n" + cuerpo
+
+
+def dividir_cap6_y_anexo_b(md_cap6: str) -> tuple[str, str]:
+    """Separa las subsecciones extensas 6.7.1–6.7.10 del Capítulo 6 hacia el Anexo B."""
+    inicio_m = re.search(r"^### 6\.7\.1\b", md_cap6, flags=re.M)
+    fin_m = re.search(r"^## 6\.8\b", md_cap6, flags=re.M)
+    if not inicio_m or not fin_m or inicio_m.start() >= fin_m.start():
+        return md_cap6, ""
+
+    antes = md_cap6[: inicio_m.start()].rstrip()
+    detalle = md_cap6[inicio_m.start() : fin_m.start()].strip()
+    despues = md_cap6[fin_m.start() :].lstrip()
+
+    nota_puente = (
+        "\n\nEl desarrollo técnico extendido de esta auditoría —incluidos los parámetros "
+        "efectivos del verificador STARK, el contraejemplo a la premisa de proximidad, "
+        "el verificador vinculado con raíz compartida, el análisis de Merkle y Fiat–Shamir "
+        "y la cota conservadora formalizada en Lean 4— se presenta de forma íntegra en el "
+        "Anexo B para facilitar la lectura del capítulo.\n\n"
     )
-    tex = tex.replace(
-        "\\chapter*{Guía de notación}",
-        "\\chapter*{Guía de notación}\n\\addcontentsline{toc}{chapter}{Guía de notación}",
+    cap6_aligerado = antes + nota_puente + despues
+
+    # En el Anexo B, promover ### 6.7.X -> ## Título y #### -> ###
+    lineas_b = []
+    for ln in detalle.splitlines():
+        if re.match(r"^####\s+", ln):
+            lineas_b.append("### " + re.sub(r"^####\s+", "", ln))
+        elif re.match(r"^###\s+6\.7\.\d+\s+", ln):
+            lineas_b.append("## " + re.sub(r"^###\s+6\.7\.\d+\s+", "", ln))
+        elif re.match(r"^###\s+", ln):
+            lineas_b.append("## " + re.sub(r"^###\s+", "", ln))
+        else:
+            lineas_b.append(ln)
+    return cap6_aligerado, "\n".join(lineas_b)
+
+
+def construir_anexo_auditoria(md_anexo_b: str) -> str:
+    """Genera el Anexo B a partir de las secciones 6.7.1–6.7.10."""
+    md_limpio = limpiar_markdown_a_pandoc(md_anexo_b, es_capitulo=False)
+    cuerpo = pandoc_md_a_tex(md_limpio, top_level="chapter", id_prefix="anexo-b-")
+    return (
+        "\\chapter{Auditoría formal extendida del verificador AIR/FRI y demostraciones en Lean}\n"
+        "\\label{anexo:auditoria-stark}\n\n"
+        + cuerpo
     )
-    return tex
 
 
 def construir_bibliografia() -> str:
@@ -360,14 +406,9 @@ def construir_frontmatter() -> str:
     texto = (DIR_CAPITULOS / "_tesis-frontmatter.md").read_text(encoding="utf-8")
     texto = limpiar_markdown_a_pandoc(texto, es_capitulo=False)
     # Convertir ## Resumen, ## Abstract, ## Alcance de la tesis en capítulos sin numerar
+    # (Pandoc emite automáticamente \addcontentsline para {.unnumbered})
     texto = re.sub(r"^## (Resumen|Abstract|Alcance de la tesis)\s*$", r"# \1 {.unnumbered}", texto, flags=re.M)
-    tex = pandoc_md_a_tex(texto, top_level="chapter", id_prefix="front-")
-    for titulo in ("Resumen", "Abstract", "Alcance de la tesis"):
-        tex = tex.replace(
-            f"\\chapter*{{{titulo}}}",
-            f"\\chapter*{{{titulo}}}\n\\addcontentsline{{toc}}{{chapter}}{{{titulo}}}",
-        )
-    return tex
+    return pandoc_md_a_tex(texto, top_level="chapter", id_prefix="front-")
 
 
 def generar_main_tex() -> str:
@@ -407,6 +448,9 @@ def generar_main_tex() -> str:
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
 \providecommand{\passthrough}[1]{#1}
+
+% Configuración de anexos en español
+\addto\captionsspanish{\renewcommand{\appendixname}{Anexo}}
 
 % Configuración de tablas y figuras sobrias (sin negrillas en el cuerpo)
 \setlength{\LTcapwidth}{\textwidth}
@@ -499,9 +543,6 @@ def generar_main_tex() -> str:
 \listoftables
 \clearpage
 \listoffigures
-\clearpage
-
-\input{capitulos/glosario.tex}
 
 % ============================================================================
 % CUERPO DE LA TESIS
@@ -524,6 +565,14 @@ def generar_main_tex() -> str:
 \input{capitulos/bibliografia.tex}
 
 % ============================================================================
+% ANEXOS
+% ============================================================================
+\clearpage
+\appendix
+\input{capitulos/anexo_glosario.tex}
+\input{capitulos/anexo_auditoria_stark.tex}
+
+% ============================================================================
 % DECLARACIÓN DE USO DE HERRAMIENTAS DE IA (OPCIONAL - REDACCIÓN DEL AUTOR)
 % Descomente e incluya su propia declaración si decide incorporarla.
 % ============================================================================
@@ -543,20 +592,33 @@ def main():
 
     print("Generando páginas preliminares...")
     (DIR_LATEX_CAPS / "frontmatter.tex").write_text(construir_frontmatter(), encoding="utf-8", newline="\n")
-    (DIR_LATEX_CAPS / "glosario.tex").write_text(construir_glosario(), encoding="utf-8", newline="\n")
 
+    md_anexo_b = ""
     for num in range(1, 8):
         coincidencias = sorted(DIR_CAPITULOS.glob(f"Cap{num}-*.md"))
         if not coincidencias:
             raise FileNotFoundError(f"No se encontró el capítulo {num} en {DIR_CAPITULOS}")
         ruta_cap = coincidencias[0]
         print(f"Convirtiendo {ruta_cap.name} -> cap{num}.tex ...")
-        md_limpio = limpiar_markdown_a_pandoc(ruta_cap.read_text(encoding="utf-8"), es_capitulo=True)
+        contenido_md = ruta_cap.read_text(encoding="utf-8")
+        if num == 6:
+            contenido_md, md_anexo_b = dividir_cap6_y_anexo_b(contenido_md)
+        md_limpio = limpiar_markdown_a_pandoc(contenido_md, es_capitulo=True)
         tex_cap = pandoc_md_a_tex(md_limpio, top_level="chapter", id_prefix=f"cap{num}-")
         (DIR_LATEX_CAPS / f"cap{num}.tex").write_text(tex_cap, encoding="utf-8", newline="\n")
 
     print("Generando bibliografía...")
     (DIR_LATEX_CAPS / "bibliografia.tex").write_text(construir_bibliografia(), encoding="utf-8", newline="\n")
+
+    print("Generando anexos (A: glosario y notación; B: auditoría extendida AIR/FRI y Lean)...")
+    (DIR_LATEX_CAPS / "anexo_glosario.tex").write_text(construir_anexo_glosario(), encoding="utf-8", newline="\n")
+    (DIR_LATEX_CAPS / "anexo_auditoria_stark.tex").write_text(
+        construir_anexo_auditoria(md_anexo_b), encoding="utf-8", newline="\n"
+    )
+    # Limpiar archivo antiguo glosario.tex si existía antes de moverlo a Anexo A
+    viejo_glosario = DIR_LATEX_CAPS / "glosario.tex"
+    if viejo_glosario.exists():
+        viejo_glosario.unlink()
 
     print("Generando main.tex ...")
     (DIR_LATEX / "main.tex").write_text(generar_main_tex(), encoding="utf-8", newline="\n")
