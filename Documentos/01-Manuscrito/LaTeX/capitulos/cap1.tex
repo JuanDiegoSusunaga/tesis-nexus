@@ -8,7 +8,7 @@ La computación cuántica cambia ese panorama porque el algoritmo de Shor resuel
 
 \section{Modelo de amenaza}\label{cap1-modelo-de-amenaza}
 
-Al analizar la amenaza cuántica conviene separar dos problemas distintos que suelen mezclarse:
+La amenaza cuántica plantea dos problemas distintos que suelen mezclarse:
 
 \begin{enumerate}
 \def\labelenumi{(\Alph{enumi})}
@@ -69,7 +69,7 @@ Objetivos específicos.
   Formalizar y validar la seguridad y la complejidad: reducción de la in-forjabilidad de Dilithium a Module-LWE / SelfTargetMSIS / Module-SIS \ensuremath{\rightarrow} Mod-SIVP, con el argumento de resistencia cuántica; y análisis de complejidad (notación O) (Cap. 6).
 \end{enumerate}
 
-Respecto al grado de cumplimiento, conviene precisar dos puntos desde el inicio. En el Objetivo 4, la reducción concreta de seguridad de las firmas se cubre de forma parcial: se contrastan las demostraciones publicadas y se documentan los pasos pendientes para ligarlas al ejecutable implementado (sección 6.4), mientras las demostraciones propias en Lean 4 corresponden a la cota conservadora de aceptación falsa del verificador AIR/FRI en ROM clásico (Anexo B). En el Objetivo 3, el monitor de salud, la rotación por épocas y el registro local se prueban a nivel de software, pero la secrecia hacia adelante en despliegue depende también de la custodia y del borrado efectivo de secretos (sección 5.5). El Capítulo 7 presenta el balance completo frente a cada objetivo.
+Sobre el grado de cumplimiento hay dos precisiones. En el Objetivo 4, la reducción concreta de seguridad de las firmas se cubre de forma parcial: se contrastan las demostraciones publicadas y se documentan los pasos pendientes para ligarlas al ejecutable implementado (sección 6.4), mientras las demostraciones propias en Lean 4 corresponden a la cota conservadora de aceptación falsa del verificador AIR/FRI en ROM clásico (Anexo B). En el Objetivo 3, el monitor de salud, la rotación por épocas y el registro local se prueban a nivel de software, pero la secrecia hacia adelante en despliegue depende también de la custodia y del borrado efectivo de secretos (sección 5.5). El Capítulo 7 presenta el balance completo frente a cada objetivo.
 
 \section{Alcance}\label{cap1-alcance}
 

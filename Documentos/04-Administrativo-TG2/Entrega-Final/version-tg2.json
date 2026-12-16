@@ -1,12 +1,12 @@
 {
   "esquema": 2,
-  "edicion": "nexus-unificado-revision-2026-12-03",
-  "fecha": "2026-12-03",
+  "edicion": "nexus-unificado-revision-2026-12-16",
+  "fecha": "2026-12-16",
   "fecha_utc": "2026-10-20T21:28:55.836301+00:00",
-  "estado": "Edición unificada para revisión del director: manuscrito, matemáticas Lean, workspace Rust y evidencia en un solo repositorio. Manuscrito y Lean conservan el alcance de las comprobaciones del 20 de octubre; el workspace Rust se actualiza el 10 de noviembre y es posterior al manuscrito. El 1 de diciembre de 2026 se actualiza el estado del arte del manuscrito y del artículo, con Word y PDF regenerados; objetivos, teoremas, Lean y Rust no cambian. El 3 de diciembre de 2026 la portada pasa a esa fecha, con Word y PDF regenerados; el contenido no cambia. El autor la presenta como versión final.",
+  "estado": "Edición unificada para revisión del director: manuscrito, matemáticas Lean, workspace Rust y evidencia en un solo repositorio. Manuscrito y Lean conservan el alcance de las comprobaciones del 20 de octubre; el workspace Rust se actualiza el 10 de noviembre y es posterior al manuscrito. El 1 de diciembre de 2026 se actualiza el estado del arte del manuscrito y del artículo, con Word y PDF regenerados; objetivos, teoremas, Lean y Rust no cambian. El 3 de diciembre de 2026 la portada pasa a esa fecha, con Word y PDF regenerados; el contenido no cambia. El autor la presenta como versión final. El 16 de diciembre de 2026 se incorpora la edición en LaTeX, en revisión; objetivos, teoremas, Lean y Rust no cambian.",
   "documentos": {
     "repositorio": "https://github.com/JuanDiegoSusunaga/tesis-nexus.git",
-    "commit_contexto": "2a080fc54b1d29f9e7cb64b9af71b5134ed64f28",
+    "commit_contexto": "1aa520b88fb4f8a19a1d54e5e308b455a0b1beda",
     "identificacion": "El commit que contiene este manifiesto identifica todos los archivos de la edici?n unificada, incluido Rust; no hay subm?dulos ni segundo clon obligatorio.",
     "revision_conservada": "Se incorporan los cambios documentales previos, la gu?a explicada y la evidencia del ciclo durable; las descripciones sin commit/push corresponden a sus etapas hist?ricas.",
     "actualizacion_estado_l1": "Solo se consolida el repositorio Rust. Los cambios documentales locales anteriores se preservan y sus huellas se actualizan sin incorporarlos a un nuevo commit documental.",
@@ -191,9 +191,84 @@
       "sha256": "9549020ac489b16a512b35e9a204a03b5b0c1b4358f3c4f45e7f3a58a5546ecf"
     },
     {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/README.md",
+      "bytes": 1540,
+      "sha256": "11b0fa5f13e68b4eb4913645d492139cb0bdb4afad3037d1692853c106fd2df9"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/capitulos/anexo_auditoria_stark.tex",
+      "bytes": 49337,
+      "sha256": "f6aac1b63a841cb89964e4a8468b529a6505f18786e1408f633f729e0ba93c76"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/capitulos/anexo_glosario.tex",
+      "bytes": 14557,
+      "sha256": "aff56d002bc0921d5f0bd60076daa0fb138aeb65309ad922d7448925d3ec797b"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/capitulos/cap1.tex",
+      "bytes": 12683,
+      "sha256": "a78a61532822c2824eae986444a0154f5778c4980fc8e8a219746f6fd91b9484"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/capitulos/cap2.tex",
+      "bytes": 12362,
+      "sha256": "a3273dc0dcc1e9a9669e7486a858dba01aafd8537f06c4a14508161db7abe78a"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/capitulos/cap3.tex",
+      "bytes": 19530,
+      "sha256": "94ff2ffd5543c1c27db6b32063955987c6f5a91a157e5d1789594d9365e05f42"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/capitulos/cap4.tex",
+      "bytes": 13895,
+      "sha256": "1e1a8c4a5c2c622b8a008f0714781a736ee8a6e9d20b8fa613279f8733f79347"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/capitulos/cap5.tex",
+      "bytes": 21389,
+      "sha256": "867e7c3a7aa045f84c1a7d3134a3629dbc749a4a5cc076ff095dba1f89566c87"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/capitulos/cap6.tex",
+      "bytes": 62985,
+      "sha256": "2aa65d470181344d094b3a62121ef472c78bde736c79d6590e5a1901ae1a6c89"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/capitulos/cap7.tex",
+      "bytes": 10869,
+      "sha256": "1375f54e53eaf996c110714032aa56d1cc2f4012e0f9896b2b75ff13f0be5748"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/capitulos/declaracion_ia.tex",
+      "bytes": 1946,
+      "sha256": "5673aeee38fd56079b6434c8175470bbc5a8b1428cab7bab7f461839b05a6723"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/capitulos/frontmatter.tex",
+      "bytes": 5155,
+      "sha256": "d1ba55644cc2b218294ec45a2fcb0a0e09a212ebd463ff2aa400b5f4bff656a4"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/main.pdf",
+      "bytes": 532605,
+      "sha256": "800c6ad062848dddba0f955879b3c00f630a2a2d0deeff685c0d09f5e6a5a1e9"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/main.tex",
+      "bytes": 4944,
+      "sha256": "f01833fde2140f834d8be975dc484fd3d8c416ff881d0cacb50257b589b3a28d"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/LaTeX/referencias.bib",
+      "bytes": 19156,
+      "sha256": "4cba4afcfa38fbbfcb741459bd287557b2db8e4679354fa2ff8048a080085ec8"
+    },
+    {
       "archivo": "Documentos/01-Manuscrito/README.md",
-      "bytes": 15134,
-      "sha256": "0e813689a2bfe2cca63c2ff489fe1b898961f1ade4d246f56a8b443b7ff25dfb"
+      "bytes": 15466,
+      "sha256": "08ee01ddc389d1cd1e7de644dba6a6a685dbddc2537727ae4b38cd7272bf9adb"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Tesis-NEXUS-completa.docx",
@@ -49202,8 +49277,8 @@
     },
     {
       "archivo": "README.md",
-      "bytes": 7077,
-      "sha256": "5c796c6f19013b923cedeca79aec95d1e61e9400383da74634db7e2f9c8857b6"
+      "bytes": 7911,
+      "sha256": "6ea69a4ab6c3d56bc8880beb67e8fdd8f9359405afec23215bacb96ebdb2d96f"
     },
     {
       "archivo": "RUTA_DE_ESTUDIO.md",
@@ -52094,6 +52169,11 @@
       "archivo": "scripts/expandir_verificador_qrom_tg2.py",
       "bytes": 3436,
       "sha256": "449190a41fbefba0d19c15f4dd5d616638305d60221740005c9bc724d84121af"
+    },
+    {
+      "archivo": "scripts/exportar_manuscrito_latex.py",
+      "bytes": 25107,
+      "sha256": "b2060398834408fb77b94a7ed5568d27efa3a6ad4b7d1bc076bbf0b760b4ed47"
     },
     {
       "archivo": "scripts/exportar_manuscrito_pdf.py",

@@ -6,7 +6,7 @@ Esta carpeta contiene la edición en formato académico LaTeX del manuscrito (pa
 
 - `main.tex`: documento maestro, portada institucional, índices y orden de capítulos.
 - `main.pdf`: PDF compilado desde `main.tex`.
-- `referencias.bib`: base de datos BibTeX con las 59 referencias citadas (estilo `IEEEtran`).
+- `referencias.bib`: base de datos BibTeX con las 57 referencias citadas (estilo `IEEEtran`).
 - `capitulos/frontmatter.tex`: Resumen, Abstract y Alcance.
 - `capitulos/cap1.tex` a `capitulos/cap7.tex`: los siete capítulos principales.
 - `capitulos/anexo_glosario.tex`: Anexo A (glosario de términos y guía de notación).
@@ -25,3 +25,7 @@ xelatex main.tex
 ```
 
 Las figuras vectoriales se cargan desde `../Figuras/`.
+
+## Fuente vigente
+
+Los archivos `.tex` de esta carpeta son la fuente de esta edición y se corrigen directamente. `scripts/exportar_manuscrito_latex.py` solo sirvió para la conversión inicial desde Markdown: volver a ejecutarlo sobrescribiría la redacción simplificada, la bibliografía BibTeX y las referencias a los anexos.

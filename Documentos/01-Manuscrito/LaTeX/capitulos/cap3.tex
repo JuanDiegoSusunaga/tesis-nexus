@@ -137,7 +137,7 @@ Argumentos basados en hash y FRI & Compromisos hash, proximidad FRI y Fiat--Sham
 
 El prototipo implementado en Rust construye una prueba de concepto AIR/FRI sobre el campo Goldilocks, con transformada NTT, árboles de Merkle sobre SHA3-256 y retos en extensión cuadrática, aplicada a una recurrencia ilustrativa. Tras auditar una primera versión básica, se endureció la ruta activa de validez: ahora exige dos recorridos FRI (traza y composición) vinculados mediante una raíz Merkle compartida con el AIR, lectura estricta de campos canónicos y verificación del contexto del lote suministrado desde \texttt{ActiveChain}. El verificador básico se conserva solo para reproducir los contraejemplos documentados en el Anexo B.
 
-Es importante marcar el alcance real de este componente. El AIR actual solo procesa escalares canónicos, de modo que los lotes cuyas raíces SHA3 generales quedan fuera de ese dominio son rechazados sin truncamientos; los casos positivos de integración son ensayos escalares sintéticos y no constituyen una prueba de transacciones ML-DSA completas. Tampoco se acredita una cifra heurística de 100 bits ni conocimiento cero: la cota de seguridad demostrada en Lean 4 (Anexo B) se formula en el modelo clásico de oráculo aleatorio (ROM), mientras la transferencia cuántica (QROM) queda como trabajo futuro.
+El alcance real de este componente es limitado. El AIR actual solo procesa escalares canónicos, de modo que los lotes cuyas raíces SHA3 generales quedan fuera de ese dominio son rechazados sin truncamientos; los casos positivos de integración son ensayos escalares sintéticos y no constituyen una prueba de transacciones ML-DSA completas. Tampoco se acredita una cifra heurística de 100 bits ni conocimiento cero: la cota de seguridad demostrada en Lean 4 (Anexo B) se formula en el modelo clásico de oráculo aleatorio (ROM), mientras la transferencia cuántica (QROM) queda como trabajo futuro.
 
 La Tabla 3.3 muestra mediciones de referencia del prototipo AIR ilustrativo para distintos tamaños de traza (expresadas en KB decimales redondeados; la sección 6.6 detalla las corridas con repeticiones y dispersión en KiB). Estas cifras caracterizan el comportamiento del verificador sobre la carga de ejemplo y no sustituyen el costo de aritmetizar ML-DSA.
 
@@ -175,7 +175,7 @@ Tiempo de verificación
 \end{longtable}
 }
 
-Las hojas de ruta poscuánticas de Ethereum y Solana ilustran el mismo interés por combinar firmas resistentes a ataques cuánticos con agregación mediante pruebas \cite{EthRoadmap26,Solana-QR26}, aunque sus diseños son referencias de contexto y no sustituyen la evaluación propia del prototipo.
+Las hojas de ruta poscuánticas de Ethereum y Solana ilustran el mismo interés por combinar firmas resistentes a ataques cuánticos con agregación mediante pruebas \cite{Eth-PQ26,Solana-QR26}, aunque sus diseños son referencias de contexto y no sustituyen la evaluación propia del prototipo.
 
 \subsection{Compromiso entre ML-DSA y pruebas STARK}\label{cap3-compromiso-mldsa-stark}
 
@@ -215,4 +215,4 @@ El conjunto de herramientas articulado en este capítulo atiende el Objetivo 1 c
 
 La coherencia frente a la amenaza cuántica motiva estudiar pruebas basadas en hash y FRI en lugar de emparejamientos, asumiendo el compromiso de que aritmetizar ML-DSA dentro del STARK sigue siendo un reto abierto (sección 3.5). El modelo de cuenta con identidad estable y clave rotable habilita la rotación y migración de algoritmos (sección 3.6), mientras la disponibilidad de datos podable, la secuenciación con incentivos y la finalidad determinista completan el diseño (secciones 3.7 a 3.9).
 
-Finalmente, conviene separar las garantías de cada capa: la seguridad de las firmas no reemplaza las reglas de autorización, transición de estado ni consenso. El modelo asume un protocolo bizantino con menos de \(1/3\) de peso adversario y quórums superiores a \(2/3\); su implementación en red, junto con la disponibilidad de datos distribuida y la aritmetización completa de la lógica de aplicación, queda fuera del prototipo actual y se retoma en el Capítulo 7.
+Las garantías de cada capa son distintas: la seguridad de las firmas no reemplaza las reglas de autorización, transición de estado ni consenso. El modelo asume un protocolo bizantino con menos de \(1/3\) de peso adversario y quórums superiores a \(2/3\); su implementación en red, junto con la disponibilidad de datos distribuida y la aritmetización completa de la lógica de aplicación, queda fuera del prototipo actual y se retoma en el Capítulo 7.

@@ -52,7 +52,7 @@ En la implementación actual del prototipo, \texttt{SentinelSeed} realiza la der
 
 donde \(D\) es el dominio fijo \texttt{NEXUS\_SENTINEL\_DERIVE}, \(e\) es la época, \(j\) el contador de derivaciones y \(s_e\) la semilla retenida de la época. Antes de derivar, \texttt{derive\_key} verifica el estado de salud, la edad y el límite de uso, y luego entrega \(\xi_{e,j}\) a \texttt{keygen\_from\_seed}.
 
-Conviene aclarar que las muestras enviadas a \texttt{ingest\_source} operan únicamente como compuerta de autorización y no entran directamente en la fórmula anterior. Superar RCT y APT tampoco demuestra por sí solo que \(s_e\) posea alta min-entropía ni que sus salidas sean uniformes; la justificación completa depende de la caracterización de la fuente y de la KDF elegida en producción.
+Las muestras enviadas a \texttt{ingest\_source} operan únicamente como compuerta de autorización y no entran directamente en la fórmula anterior. Superar RCT y APT tampoco demuestra por sí solo que \(s_e\) posea alta min-entropía ni que sus salidas sean uniformes; la justificación completa depende de la caracterización de la fuente y de la KDF elegida en producción.
 
 \section{Rotación por épocas y condiciones de secrecia hacia adelante}\label{cap5-rotacion}
 

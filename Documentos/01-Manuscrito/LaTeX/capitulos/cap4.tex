@@ -13,6 +13,7 @@ A lo largo del capítulo se presentan los tres niveles de seguridad soportados y
 NEXUS incorpora los tres perfiles estandarizados de ML-DSA (denominados históricamente Dilithium2, Dilithium3 y Dilithium5), lo que permite escoger el equilibrio adecuado entre nivel de seguridad y tamaño de datos, como muestra la Tabla 4.1.
 
 {\small
+\setlength{\tabcolsep}{4pt}
 \begin{longtable}[]{@{}lcrrl@{}}
 \caption{Perfiles de ML-DSA / CRYSTALS-Dilithium soportados en NEXUS.}\tabularnewline
 \toprule\noalign{}
@@ -35,7 +36,7 @@ En todos los niveles las claves y firmas tienen tamaños fijos que el código ve
 
 \subsection{Integración con \texttt{fips204}}\label{cap4-implementacion}
 
-El módulo criptográfico delega las primitivas en el paquete Rust \texttt{fips204} (versión 0.4.6) en lugar de reimplementar la aritmética reticular desde cero. Esta decisión responde a un criterio básico de ingeniería de seguridad: implementar criptografía poscuántica de bajo nivel (como el muestreo con rechazo o la protección contra canales laterales) es propenso a errores sutiles y conviene apoyarse en bibliotecas especializadas. Se escogió \texttt{fips204} porque ofrece generación determinística de claves a partir de una semilla de 32 bytes, requisito directo del Objetivo 2.
+El módulo criptográfico delega las primitivas en el paquete Rust \texttt{fips204} (versión 0.4.6) en lugar de reimplementar la aritmética reticular desde cero. Esta decisión responde a un criterio básico de ingeniería de seguridad: implementar criptografía poscuántica de bajo nivel (como el muestreo con rechazo o la protección contra canales laterales) es propenso a errores sutiles, por lo que es preferible apoyarse en bibliotecas especializadas. Se escogió \texttt{fips204} porque ofrece generación determinística de claves a partir de una semilla de 32 bytes, requisito directo del Objetivo 2.
 
 Sobre esta biblioteca, el prototipo expone generación de claves aleatoria (\texttt{try\_keygen}) y determinística desde semilla (\texttt{keygen\_from\_seed}), firmado real de mensajes (\texttt{try\_sign}) y verificación booleana estricta (\texttt{verify}) que rechaza mensajes o firmas alterados. Las pruebas unitarias confirman el ciclo completo de firmado y verificación sobre mensajes válidos e inválidos. Aun así, estas pruebas comprueban el comportamiento funcional sobre el mismo backend y no equivalen a una certificación oficial independiente (ACVP/KAT) ni a una auditoría contra canales laterales.
 
@@ -45,7 +46,7 @@ Para que una firma proteja realmente el estado del sistema debe ligarse al conte
 
 Segundo, la validación estructural recalcula la dirección del remitente como \(H(pk)\) y rechaza la operación si no coincide con el remitente declarado, vinculando la cuenta a la clave pública presentada bajo los supuestos del hash. Tercero, tanto el motor de ejecución de L2 como la validación de bloques de L1 invocan \texttt{verify\_signed\_transaction} antes de modificar balances o estado, de modo que ninguna transacción con firma inválida surte efecto.
 
-Conviene señalar un límite importante sobre el hash externo. La sección 5.4 de FIPS 204 advierte que, al firmar un resumen precalculado a nivel de aplicación, ese resumen debe igualar la fuerza de colisión y segunda preimagen del perfil elegido (\(\lambda = 128, 192\) o \(256\) bits, lo que exige al menos 256, 384 o 512 bits de salida) \cite[sección 5.4]{NIST24}. Usar SHA3-256 cubre los 128 bits clásicos de colisión (acorde con ML-DSA-44), pero no traslada automáticamente la fuerza nominal de ML-DSA-65 o ML-DSA-87 a las transacciones completas. Esta limitación de composición no implica un fallo en la primitiva ML-DSA, pero queda documentada como condición de diseño junto con las obligaciones de la sección 6.4.
+El hash externo impone un límite. La sección 5.4 de FIPS 204 advierte que, al firmar un resumen precalculado a nivel de aplicación, ese resumen debe igualar la fuerza de colisión y segunda preimagen del perfil elegido (\(\lambda = 128, 192\) o \(256\) bits, lo que exige al menos 256, 384 o 512 bits de salida) \cite[sección 5.4]{NIST24}. Usar SHA3-256 cubre los 128 bits clásicos de colisión (acorde con ML-DSA-44), pero no traslada automáticamente la fuerza nominal de ML-DSA-65 o ML-DSA-87 a las transacciones completas. Esta limitación de composición no implica un fallo en la primitiva ML-DSA, pero queda documentada como condición de diseño junto con las obligaciones de la sección 6.4.
 
 \section{Higiene del material secreto}\label{cap4-higiene-secreto}
 
@@ -74,7 +75,7 @@ El método \texttt{DilithiumKeypair::from\_seed} invoca directamente la generaci
 
 \section{Elección del esquema de firma poscuántica}\label{cap4-eleccion-esquema}
 
-Dado que el sobrecosto de tamaño (~52 veces frente a ECDSA) condiciona la arquitectura del Capítulo 3, conviene contrastar ML-DSA frente a las principales alternativas poscuánticas de firma, resumidas en la Tabla 4.2.
+Dado que el sobrecosto de tamaño (cerca de 52 veces frente a ECDSA) condiciona la arquitectura del Capítulo 3, conviene contrastar ML-DSA frente a las principales alternativas poscuánticas de firma, resumidas en la Tabla 4.2.
 
 {\small
 \begin{longtable}[]{@{}

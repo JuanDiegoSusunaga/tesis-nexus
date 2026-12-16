@@ -1,10 +1,10 @@
-# NEXUS — tesis, matemáticas y prototipo Rust
+# NEXUS: tesis, matemáticas y prototipo Rust
 
-**Juan Diego Susunaga Velasquez · Universidad del Rosario**
+Juan Diego Susunaga Velasquez · Universidad del Rosario
 
-**Director: Pedro Mario Wightman Rojas**
+Director: Pedro Mario Wightman Rojas
 
-**Edición en LaTeX en revisión (16 de diciembre de 2026):** se incorporó una versión limpia en LaTeX (`Documentos/01-Manuscrito/LaTeX/main.pdf`, 60 páginas de cuerpo principal más bibliografía BibTeX en estilo IEEE, anexos A y B y declaración de uso de IA conforme a los lineamientos de la Universidad del Rosario) sin negrillas en prosa ni recuadros. La edición anterior del 3 de diciembre de 2026 (Word/PDF desde Markdown) se conserva como respaldo. El estado del arte se actualizó el 1 de diciembre de 2026; el prototipo Rust y el artículo, el 10 de noviembre; las comprobaciones de referencia del manuscrito corresponden al 20 de octubre.
+Edición en LaTeX en revisión (16 de diciembre de 2026): se incorporó una versión limpia en LaTeX (`Documentos/01-Manuscrito/LaTeX/main.pdf`, 58 páginas de cuerpo principal más bibliografía BibTeX en estilo IEEE, anexos A y B y declaración de uso de IA siguiendo las orientaciones de la Universidad del Rosario) sin negrillas en prosa ni recuadros. La edición anterior del 3 de diciembre de 2026 (Word/PDF desde Markdown) se conserva como respaldo. El estado del arte se actualizó el 1 de diciembre de 2026; el prototipo Rust y el artículo, el 10 de noviembre; las comprobaciones de referencia del manuscrito corresponden al 20 de octubre.
 
 NEXUS estudia firmas digitales poscuánticas, gestión de claves y registros verificables para sistemas en general. La arquitectura blockchain de dos capas sirve como modelo de referencia. Este repositorio reúne el manuscrito, las demostraciones Lean, el prototipo Rust y su evidencia.
 
@@ -12,7 +12,7 @@ NEXUS estudia firmas digitales poscuánticas, gestión de claves y registros ver
 
 | Lectura | Acceso directo | Propósito |
 |---|---|---|
-| 1. Tesis (LaTeX, formato limpio) | [PDF LaTeX](Documentos/01-Manuscrito/LaTeX/main.pdf) · [Descargar PDF](https://github.com/JuanDiegoSusunaga/tesis-nexus/raw/refs/heads/main/Documentos/01-Manuscrito/LaTeX/main.pdf) · [Fuentes LaTeX](Documentos/01-Manuscrito/LaTeX/README.md) | Edición en LaTeX (Times New Roman 12, interlineado 1,5, BibTeX estilo IEEE, sin negrillas ni bloques de cita; cuerpo principal de 60 páginas + anexos A y B + declaración de uso de IA) |
+| 1. Tesis (LaTeX, formato limpio) | [PDF LaTeX](Documentos/01-Manuscrito/LaTeX/main.pdf) · [Descargar PDF](https://github.com/JuanDiegoSusunaga/tesis-nexus/raw/refs/heads/main/Documentos/01-Manuscrito/LaTeX/main.pdf) · [Fuentes LaTeX](Documentos/01-Manuscrito/LaTeX/README.md) | Edición en LaTeX (Times New Roman 12, interlineado 1,5, BibTeX estilo IEEE, sin negrillas ni bloques de cita; cuerpo principal de 58 páginas + anexos A y B + declaración de uso de IA) |
 | 1b. Tesis (respaldo 3 dic.) | [PDF anterior](Documentos/01-Manuscrito/Tesis-NEXUS-completa.pdf) · [Word anterior](Documentos/01-Manuscrito/Tesis-NEXUS-completa.docx) | Edición previa generada desde Markdown (conservada como respaldo histórico) |
 | 2. Resultados y objetivos | [Balance de objetivos](Documentos/04-Administrativo-TG2/Entrega-Final/Balance-Objetivos-TG2.md) · [Pendientes](PENDIENTES.md) | Lo alcanzado frente a cada objetivo, con sus límites y el trabajo futuro |
 | 3. Matemáticas | [Guía de la formalización Lean](formalizacion/README.md) · [Derivaciones en Word](Documentos/04-Administrativo-TG2/Avances/Derivaciones-Matematicas-TG2-2026-10-12.docx) | Hipótesis, demostraciones y correspondencia con el manuscrito |
@@ -37,7 +37,7 @@ La formalización respalda los teoremas de su modelo. Siguen pendientes la corre
 
 | Carpeta | Contenido |
 |---|---|
-| [Documentos/01-Manuscrito](Documentos/01-Manuscrito/) | Tesis en PDF, Word y Markdown; capítulos y figuras |
+| [Documentos/01-Manuscrito](Documentos/01-Manuscrito/) | Tesis en LaTeX, PDF, Word y Markdown; capítulos y figuras |
 | [formalizacion](formalizacion/) | Pruebas Lean 4 y configuración de mathlib |
 | [nexus](nexus/) | Workspace Rust completo, pruebas y ejemplo del ciclo local |
 | [Documentos/07-Paper-Lean-Rust](Documentos/07-Paper-Lean-Rust/) | Borrador de artículo en español e inglés, con fuentes LaTeX |
@@ -64,4 +64,4 @@ Para compilar o repetir experimentos, consultar las [instrucciones de reproducci
 
 [Índice de entrega](Documentos/04-Administrativo-TG2/Entrega-Final/README.md) · [Revisión matemática y obligaciones](formalizacion/REVISION-MANUSCRITO.md) · [Índice de evidencia](Documentos/06-Evidencia-TG2/README.md) · [Bitácora](BITACORA_TG2.md) · [Ruta de estudio](RUTA_DE_ESTUDIO.md).
 
-Los informes fechados conservan el estado de cada etapa. Las expresiones «sin commit», «sin push» o «local» describen aquellas ejecuciones. La entrega de esta versión final no implica dictamen ni aprobación académica.
+Los informes fechados conservan el estado de cada etapa. Las expresiones «sin commit», «sin push» o «local» describen aquellas ejecuciones. La entrega de esta edición, en revisión, no implica dictamen ni aprobación académica.

@@ -18,7 +18,7 @@ Entre las familias poscuánticas disponibles, la criptografía basada en retícu
 
 En la práctica, las construcciones eficientes sobre retículos de módulo se apoyan en dos problemas promedio derivados de LWE \cite{Reg09}. El primero es Module-LWE (\emph{Learning With Errors}), que consiste en distinguir muestras con ruido \((\mathbf{A}, \mathbf{A}\mathbf{s}+\mathbf{e})\) de muestras uniformes cuando \(\mathbf{s}\) y \(\mathbf{e}\) son pequeños. El segundo es Module-SIS (\emph{Short Integer Solution}), que pide hallar un vector corto no nulo en el núcleo de una matriz \(\mathbf{A}\).
 
-CRYSTALS-Dilithium \cite{D+18} y su versión estandarizada ML-DSA combinan estos problemas mediante el esquema Fiat--Shamir con abortos \cite{Lyu09,Lyu12}. En el Capítulo 6 se revisan las relaciones entre Module-LWE, SelfTargetMSIS, Module-SIS y las reducciones de peor caso, junto con las condiciones necesarias para aplicarlas al perfil implementado. Conviene recordar también que la dureza cuántica de los retículos sigue siendo una conjetura: en noviembre de 2026 se publicó un algoritmo cuántico asintótico para la versión de búsqueda de Module-LWE con rango fijo y grado de anillo grande, aunque sus propios autores señalan que no resulta práctico para los parámetros de ML-DSA \cite{Ant-Lat26}.
+CRYSTALS-Dilithium \cite{D+18} y su versión estandarizada ML-DSA combinan estos problemas mediante el esquema Fiat--Shamir con abortos \cite{Lyu09,Lyu12}. En el Capítulo 6 se revisan las relaciones entre Module-LWE, SelfTargetMSIS, Module-SIS y las reducciones de peor caso, junto con las condiciones necesarias para aplicarlas al perfil implementado. La dureza cuántica de los retículos sigue siendo una conjetura: en noviembre de 2026 se publicó un algoritmo cuántico asintótico para la versión de búsqueda de Module-LWE con rango fijo y grado de anillo grande, aunque sus propios autores señalan que no resulta práctico para los parámetros de ML-DSA \cite{Ant-Lat26}.
 
 \section{El panorama PQC y la estandarización NIST}\label{cap2-estandarizacion-nist}
 
@@ -60,7 +60,7 @@ Estado
 FIPS 203 & ML-KEM (Kyber) & KEM reticular (cifrado) & Final (2024) \cite{FIPS203} \\
 FIPS 204 & ML-DSA (Dilithium) & Firma reticular & Final (2024; usado en NEXUS) \cite{NIST24} \\
 FIPS 205 & SLH-DSA (SPHINCS+) & Firma basada en hash & Final (2024) \cite{FIPS205} \\
-FIPS 206 & FN-DSA (Falcon) & Firma reticular (NTRU) & En estandarización \cite{FIPS206,NIST-PQC26} \\
+FIPS 206 & FN-DSA (Falcon) & Firma reticular (NTRU) & En estandarización \cite{NIST-PQC26} \\
 \end{longtable}
 }
 
@@ -84,7 +84,7 @@ Aun así, usar un esquema tipo STARK no otorga seguridad poscuántica ni conocim
 
 \section{Estado del arte y posicionamiento de NEXUS}\label{cap2-estado-del-arte}
 
-La transición poscuántica en sistemas distribuidos es un área activa de investigación \cite{Yang23}. En el ecosistema de redes blockchain, Ethereum explora firmas basadas en hash y agregación mediante pruebas dentro de su hoja de ruta Lean Ethereum, como objetivos de migración aún en desarrollo \cite{Eth-PQ26}. Por su parte, en Solana, el equipo de Anza estudia el uso de Falcon \cite{Anza-PQ26}, activó su nuevo protocolo de consenso Alpenglow en octubre de 2026 \cite{Decrypt26} y publicó Quantumglow, una propuesta de investigación orientada a reemplazar sus primitivas de curva elíptica por alternativas poscuánticas \cite{Anza-QG26}. Estas iniciativas, junto con las estimaciones de recursos cuánticos de 2026 ya comentadas en la sección 1.2 \cite{BZG+26,HTY+26}, muestran que el problema es vigente, aunque ninguna de ellas supone una migración completa ya desplegada en producción.
+La transición poscuántica en sistemas distribuidos es un área activa de investigación \cite{Yang24}. En el ecosistema de redes blockchain, Ethereum explora firmas basadas en hash y agregación mediante pruebas dentro de su hoja de ruta Lean Ethereum, como objetivos de migración aún en desarrollo \cite{Eth-PQ26}. Por su parte, en Solana, el equipo de Anza estudia el uso de Falcon \cite{Anza-PQ26}, activó su nuevo protocolo de consenso Alpenglow en octubre de 2026 \cite{Decrypt26} y publicó Quantumglow, una propuesta de investigación orientada a reemplazar sus primitivas de curva elíptica por alternativas poscuánticas \cite{Anza-QG26}. Estas iniciativas, junto con las estimaciones de recursos cuánticos de 2026 ya comentadas en la sección 1.2 \cite{BZG+26,HTY+26}, muestran que el problema es vigente, aunque ninguna de ellas supone una migración completa ya desplegada en producción.
 
 En el frente de la verificación formal de protocolos basados en FRI han aparecido esfuerzos paralelos recientes: una formalización en Lean 4 de la solidez de FRI con parámetros concretos \cite{ZkLin26}, una verificación en Isabelle/HOL de un esquema tipo STARK en un modelo de oráculo aleatorio clásico \cite{Mar26} y herramientas que extraen a Lean 4 componentes de verificadores Rust como Plonky3 \cite{KCT26}. A la vez, en 2025 y 2026 se refutaron las conjeturas de brechas de proximidad «hasta la capacidad» para códigos Reed--Solomon \cite{BSCIKS20} usadas habitualmente para fijar parámetros de FRI \cite{CS25,KKH26}. La formalización del Anexo B de esta tesis se centra en el verificador de bytes propio de NEXUS sin apoyarse en esas conjeturas refutadas, aunque no demuestra equivalencia universal con el binario Rust.
 

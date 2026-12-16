@@ -34,7 +34,7 @@ Definición 6.2 (Problemas reticulares aproximados).
   \emph{\(\gamma\)-GapSVP:} problema de decisión asociado a \(\gamma\)-SVP.
 \end{itemize}
 
-Conviene subrayar una distinción que será relevante en la sección 6.4.2: SVP pide un único vector corto, mientras que SIVP pide \(n\) vectores cortos independientes; son problemas distintos, y el que aparece en las reducciones de Dilithium es SIVP (en su versión sobre módulos). Para factores \(\gamma\) polinómicos en la dimensión, \(\gamma\)-SVP y \(\gamma\)-SIVP se conjeturan difíciles tanto clásica como cuánticamente \cite{Pei16}, y constituyen el cimiento de seguridad de toda la familia reticular.
+Una distinción será relevante en la sección 6.4.2: SVP pide un único vector corto, mientras que SIVP pide \(n\) vectores cortos independientes; son problemas distintos, y el que aparece en las reducciones de Dilithium es SIVP (en su versión sobre módulos). Para factores \(\gamma\) polinómicos en la dimensión, \(\gamma\)-SVP y \(\gamma\)-SIVP se conjeturan difíciles tanto clásica como cuánticamente \cite{Pei16}, y constituyen el cimiento de seguridad de toda la familia reticular.
 
 \subsection{Anillos ciclotómicos y módulos}\label{anillos-ciclotuxf3micos-y-muxf3dulos}
 
@@ -109,8 +109,8 @@ ML-DSA-87
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\((k,\ell)\) --- dimensiones de \(\mathbf A\) & \((4,4)\) & \((6,5)\) & \((8,7)\) \\
-\(\eta\) --- rango del secreto & \(2\) & \(4\) & \(2\) \\
+\((k,\ell)\), dimensiones de \(\mathbf A\) & \((4,4)\) & \((6,5)\) & \((8,7)\) \\
+\(\eta\), rango del secreto & \(2\) & \(4\) & \(2\) \\
 \(n\) & 256 & 256 & 256 \\
 \(q\) & 8.380.417 & 8.380.417 & 8.380.417 \\
 \(d\) & 13 & 13 & 13 \\
@@ -138,7 +138,7 @@ Definición 6.6 (Esquema de firma). Una terna de algoritmos \((\mathsf{KeyGen}, 
 
 con corrección: \(\Pr[\mathsf{Verify}(pk,\mu,\mathsf{Sign}(sk,\mu))=1] \ge 1-\mathrm{negl}(\lambda)\).
 
-Plantilla algebraica simplificada de Dilithium. Para explicar la relación reticular se escribe \(sk=(\mathbf{s}_1,\mathbf{s}_2)\) con \(\mathbf{s}_1\in S_\eta^\ell\), \(\mathbf{s}_2\in S_\eta^k\); la clave pública es \(pk=(\mathbf{A},\ \mathbf{t}=\mathbf{A}\mathbf{s}_1+\mathbf{s}_2)\), donde \(\mathbf{A}\) se regenera de forma determinística a partir de una semilla pública de 256 bits (no se almacena). La firma sigue el paradigma Fiat-Shamir with Aborts ---técnica introducida por Lyubashevsky en ASIACRYPT 2009 \cite{Lyu09} e instanciada sobre retículos en EUROCRYPT 2012 \cite{Lyu12}--- mediante el bucle:
+Plantilla algebraica simplificada de Dilithium. Para explicar la relación reticular se escribe \(sk=(\mathbf{s}_1,\mathbf{s}_2)\) con \(\mathbf{s}_1\in S_\eta^\ell\), \(\mathbf{s}_2\in S_\eta^k\); la clave pública es \(pk=(\mathbf{A},\ \mathbf{t}=\mathbf{A}\mathbf{s}_1+\mathbf{s}_2)\), donde \(\mathbf{A}\) se regenera de forma determinística a partir de una semilla pública de 256 bits (no se almacena). La firma sigue el paradigma Fiat-Shamir with Aborts (técnica introducida por Lyubashevsky en ASIACRYPT 2009 \cite{Lyu09} e instanciada sobre retículos en EUROCRYPT 2012 \cite{Lyu12}) mediante el bucle:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -163,7 +163,7 @@ In-forjabilidad fuerte (sUF-CMA). Refuerza la condición de victoria: \(\mathcal
 
 \subsection{El adversario cuántico: el QROM}\label{el-adversario-cuuxe1ntico-el-qrom}
 
-Un adversario cuántico realista no solo ejecuta cómputo cuántico, sino que puede consultar la función de hash en superposición. El modelo apropiado es el Quantum Random-Oracle Model (QROM) \cite{BDF+11}, en el que el oráculo \(H\) responde a consultas cuánticas \(\sum_x \alpha_x\lvert x\rangle\lvert 0\rangle \mapsto \sum_x \alpha_x\lvert x\rangle\lvert H(x)\rangle\). Probar la seguridad en el QROM (y no solo en el ROM clásico) es indispensable porque las técnicas clásicas de reducción ---en particular el rebobinado y el \emph{forking}--- no se trasladan sin más al caso cuántico: medir una superposición la colapsa, de modo que no se puede "rebobinar" un adversario cuántico arbitrariamente. En el juego considerado, las consultas de firma son clásicas; permitirlas en superposición define otro modelo. Los trabajos \cite{KLS18,B+23} tratan la dificultad del oráculo cuántico; sección 6.4 distingue los resultados originales de sus correcciones posteriores.
+Un adversario cuántico realista no solo ejecuta cómputo cuántico, sino que puede consultar la función de hash en superposición. El modelo apropiado es el Quantum Random-Oracle Model (QROM) \cite{BDF+11}, en el que el oráculo \(H\) responde a consultas cuánticas \(\sum_x \alpha_x\lvert x\rangle\lvert 0\rangle \mapsto \sum_x \alpha_x\lvert x\rangle\lvert H(x)\rangle\). Probar la seguridad en el QROM (y no solo en el ROM clásico) es indispensable porque las técnicas clásicas de reducción, en particular el rebobinado y el \emph{forking}, no se trasladan sin más al caso cuántico: medir una superposición la colapsa, de modo que no se puede "rebobinar" un adversario cuántico arbitrariamente. En el juego considerado, las consultas de firma son clásicas; permitirlas en superposición define otro modelo. Los trabajos \cite{KLS18,B+23} tratan la dificultad del oráculo cuántico; sección 6.4 distingue los resultados originales de sus correcciones posteriores.
 
 \section{Fundamentos y límites de la reducción de seguridad}\label{fundamentos-y-luxedmites-de-la-reducciuxf3n-de-seguridad}
 
@@ -198,7 +198,7 @@ Actualización de la literatura. Fallahpour, Fehr y Huang \cite[Teorema 1 y Coro
 
 Composición de transacciones. La ruta serializa el contenido con \texttt{bincode}, calcula SHA3-256 y firma sus 32 bytes mediante ML-DSA puro con contexto vacío; no invoca HashML-DSA. La autenticidad del contenido requiere también resistencia a colisiones del hash externo y codificación inequívoca. FIPS 204 sección 5.4 trata el hash de aplicación y HashML-DSA: para mantener la fuerza del perfil exige fuerza clásica de colisión y segunda preimagen de al menos su parámetro de seguridad. El digest SHA3-256 externo no permite trasladar automáticamente la fuerza de ML-DSA-65/87 a la transacción \cite[sección 5.4]{NIST24}. Es un límite de composición, sin demostrar un ataque ni incumplimiento de la operación ML-DSA pura.
 
-Terminación del backend. El contador de máscaras de 16 bits de \texttt{fips204} 0.4.6 puede desbordarse tras un número extremo de rechazos. El contraste local identifica el recorrido aritmético, sin ejecutar una explotación ni demostrar su probabilidad. La obligación R1-D de robustez y tratamiento del error permanece abierta; las pruebas de ida y vuelta no prueban terminación en todas las ejecuciones.
+Terminación del backend. El contador de máscaras de 16 bits de \texttt{fips204} 0.4.6 puede desbordarse tras un número extremo de rechazos. El contraste local identifica el recorrido aritmético, sin ejecutar una explotación ni demostrar su probabilidad. La obligación de robustez y tratamiento del error permanece abierta; las pruebas de ida y vuelta no prueban terminación en todas las ejecuciones.
 
 Extracción e inforjabilidad fuerte. La cota EF-CMA anterior no establece por sí sola sUF-CMA. La rama MSIS de \cite[sección 6.2.2]{DIL21} trata el caso adicional con condiciones sobre reto, pistas y redondeo. Una firma válida de la clave real tampoco es automáticamente una solución para una instancia uniforme de SelfTargetMSIS: hacen falta los cambios de juego y la simulación de consultas.
 
@@ -210,7 +210,7 @@ Dos firmas del mismo mensaje pueden tener compromisos y retos distintos; no sati
 
 Contraste de SelfTargetMSIS. El Teorema 2 de \cite{JMW24} exige, además de la congruencia del módulo, \(2\gamma\eta'n(m'+k')<\lfloor q/32\rfloor\). Sus pérdidas dependen de \(Q\), \(nq^{-k'}\), el tamaño del espacio de retos y un parámetro de aproximación; no son una equivalencia sin pérdida. En su traducción de la sección 4 se toma \(\gamma=\zeta=\max\{\gamma_1-\beta,2\gamma_2+1+2^{d-1}\tau\}\) y \(m'+k'=k+\ell+1\).
 
-Con las constantes del backend, \(\zeta\) vale 350209, 724481 y 769537. Aun tomando el menor entero auxiliar positivo \(\eta'=1\), los lados izquierdos son 1.613.763.072, 4.451.211.264 y 6.304.047.104; el derecho es 261.888 en los tres niveles. La condición falla. Este cálculo descarta esa aplicación directa del teorema; no constituye un ataque ni una imposibilidad de otra reducción. R1 no elimina el supuesto SelfTargetMSIS para estos parámetros.
+Con las constantes del backend, \(\zeta\) vale 350209, 724481 y 769537. Aun tomando el menor entero auxiliar positivo \(\eta'=1\), los lados izquierdos son 1.613.763.072, 4.451.211.264 y 6.304.047.104; el derecho es 261.888 en los tres niveles. La condición falla. Este cálculo descarta esa aplicación directa del teorema; no constituye un ataque ni una imposibilidad de otra reducción. Este contraste no elimina el supuesto SelfTargetMSIS para estos parámetros.
 
 \subsection{Reducciones de peor caso a caso promedio}\label{reducciones-de-peor-caso-a-caso-promedio}
 
@@ -336,13 +336,14 @@ que es ajustada. El \(O(k\ell\,n\log n)\) del enunciado es una cota superior vá
 Tamaños. La clave pública \(pk=(\rho,\mathbf{t}_1)\) está dominada por \(\mathbf{t}_1\in R_q^k\) (\(k\cdot n\) coeficientes de \(O(\log q)\) bits; \(\mathbf A\) se regenera de la semilla \(\rho\) de 256 bits y no se almacena), luego \(|pk|=O(k\,n\log q)\). La firma \(\sigma=(\mathbf{z},\mathbf{h},c)\) está dominada por \(\mathbf{z}\in R_q^\ell\), luego \(|\sigma|=O((k+\ell)\,n\log q)\). Ambas cotas concuerdan con los tamaños tabulados (sección 6.2.3).
 
 {\small
+\setlength{\tabcolsep}{4pt}
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1071}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1786}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1500}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1750}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1750}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1750}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1400}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1850}}@{}}
 \caption{Complejidad y tamaños.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -387,7 +388,7 @@ Dilithium5 & --- & \(\approx 3{,}91\) iter. & --- & 2592 B & 4627 B \\
 
 \subsection{Overhead del esquema dual}\label{overhead-del-esquema-dual}
 
-El análisis cuantificado completo del \emph{overhead} y de su amortización por la arquitectura dual-chain se desarrolla en el Capítulo 3 (documento \texttt{Analisis-Overhead-PQC-DualChain}). Aquí se consignan los resultados pertinentes a la verificación de firmas, que es la magnitud que el análisis de complejidad acota:
+El análisis cuantificado completo del \emph{overhead} y de su amortización por la arquitectura dual-chain se desarrolla en el Capítulo 3. Aquí se consignan los resultados pertinentes a la verificación de firmas, que es la magnitud que el análisis de complejidad acota:
 
 \begin{itemize}
 \tightlist
@@ -446,7 +447,7 @@ En la serie histórica H2, ML-DSA-65 presenta la menor latencia de verificación
 
 El análisis asintótico de la sección 6.5 describe la forma del costo (\(O(k\ell\,n\log n)\)) pero oculta las constantes. La validación empírica caracteriza las latencias de las rutas y condiciones ensayadas; complementa la validación formal sin probar por sí sola una ley asintótica o la viabilidad de la arquitectura completa.
 
-Metodología. Banco de pruebas con el \emph{harness} Criterion: \texttt{nexus-crypto/benches/dilithium\_bench.rs} (ML-DSA) y \texttt{nexus-crypto/benches/classical\_baseline.rs} (líneas base clásicas ECDSA/RSA, sección 6.6.2); para el verificador STARK, el \emph{harness} dedicado \texttt{nexus-zk/examples/stark\_demo.rs} (sección 6.6.3). Para cada nivel (Dilithium2/3/5) y operación (\(\mathsf{KeyGen}\), \(\mathsf{Sign}\), \(\mathsf{Verify}\)): 100 muestras con calentamiento, reportando la mediana (robusta a valores atípicos). Estas latencias corresponden a un hilo. El experimento multinúcleo se identifica por separado. Las condiciones de la nueva serie R4, con distinto número de muestras, se especifican en la sección 6.6.4; no se atribuye toda diferencia entre máquinas exclusivamente a IPC o frecuencia.
+Metodología. Banco de pruebas con el \emph{harness} Criterion: \texttt{nexus-crypto/benches/dilithium\_bench.rs} (ML-DSA) y \texttt{nexus-crypto/benches/classical\_baseline.rs} (líneas base clásicas ECDSA/RSA, sección 6.6.2); para el verificador STARK, el \emph{harness} dedicado \texttt{nexus-zk/examples/stark\_demo.rs} (sección 6.6.3). Para cada nivel (Dilithium2/3/5) y operación (\(\mathsf{KeyGen}\), \(\mathsf{Sign}\), \(\mathsf{Verify}\)): 100 muestras con calentamiento, reportando la mediana (robusta a valores atípicos). Estas latencias corresponden a un hilo. El experimento multinúcleo se identifica por separado. Las condiciones de la serie de validación controlada, con distinto número de muestras, se especifican en la sección 6.6.4; no se atribuye toda diferencia entre máquinas exclusivamente a IPC o frecuencia.
 
 Los resultados históricos se reportan sobre dos perfiles de hardware. Permiten comparar razones entre niveles en esos perfiles, sin aislar causalmente el efecto del equipo ni acreditar independencia del hardware:
 
@@ -483,8 +484,8 @@ Medición
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-H1 & Intel Kaby Lake (Familia 6, Modelo 142), 4 hilos lógicos --- portátil de 2017 & Windows 11; \texttt{release} (opt-level 3, LTO fino) & 2026-07 \\
-H2 & Intel Core Ultra 9 275HX (Arrow Lake-HX), 24 núcleos --- portátil de 2026 & Windows 11; rustc 1.97.1; mismo perfil \texttt{release} & 2026-08-07 \\
+H1 & Intel Kaby Lake (Familia 6, Modelo 142), 4 hilos lógicos; portátil de 2017 & Windows 11; \texttt{release} (opt-level 3, LTO fino) & 2026-07 \\
+H2 & Intel Core Ultra 9 275HX (Arrow Lake-HX), 24 núcleos; portátil de 2026 & Windows 11; rustc 1.97.1; mismo perfil \texttt{release} & 2026-08-07 \\
 \end{longtable}
 }
 
@@ -552,7 +553,7 @@ En cuanto al rendimiento multinúcleo de la serie histórica H2, el banco \textt
 
 \subsection{Comparativa medida con criptografía clásica}\label{comparativa-medida-con-criptografuxeda-cluxe1sica}
 
-Las cifras de la sección 6.5.4 se contrastan aquí en el mismo banco, el mismo hardware (H2) y el mismo mensaje, con el \emph{harness} \texttt{classical\_baseline.rs}. Los backends clásicos son los crates \texttt{p256} y \texttt{rsa} (RustCrypto) ---implementaciones en Rust, como \texttt{fips204}; compartir lenguaje no acredita igual madurez u optimización---. Para RSA-2048, \(\mathsf{KeyGen}\) se midió con 10 muestras (su costo, cinco órdenes de magnitud mayor, acotaría el banco); la generación RSA-3072 (segundos por clave) no se midió por no estar en ninguna ruta caliente.
+Las cifras de la sección 6.5.4 se contrastan aquí en el mismo banco, el mismo hardware (H2) y el mismo mensaje, con el \emph{harness} \texttt{classical\_baseline.rs}. Los backends clásicos son los crates \texttt{p256} y \texttt{rsa} (RustCrypto), implementaciones en Rust como \texttt{fips204}; compartir lenguaje no acredita igual madurez u optimización. Para RSA-2048, \(\mathsf{KeyGen}\) se midió con 10 muestras (su costo, cinco órdenes de magnitud mayor, acotaría el banco); la generación RSA-3072 (segundos por clave) no se midió por no estar en ninguna ruta caliente.
 
 {\small
 \begin{longtable}[]{@{}
@@ -601,11 +602,11 @@ Dilithium3 (ML-DSA-65) & 142,1 µs & 290,0 µs & 77,6 µs & 3309 B \\
 
 En verificación, Dilithium3 resulta el más rápido de esta serie H2: 1,9 veces más rápido que ECDSA P-256, 1,2 veces más rápido que RSA-2048 y 2,6 veces más rápido que RSA-3072 (en la corrida previa H1 el patrón fue similar, con RSA-2048 ligeramente por delante de Dilithium3 a 218 frente a 232 µs y ECDSA en 301 µs). En firma, Dilithium3 es 3,3 veces más lento que ECDSA, pero 2,6 y 8,5 veces más rápido que RSA-2048 y RSA-3072. En generación de claves, los 142 µs de Dilithium3 frente a los 106,6 ms de RSA-2048 muestran por qué la rotación frecuente de claves resulta computacionalmente viable, mientras que el principal costo diferencial permanece en el tamaño de la firma (3.309 B frente a 64 B en ECDSA).
 
-Conviene aclarar que no se auditó el código máquina generado para descartar instrucciones SIMD o ensamblador en las dependencias, por lo que estas cifras describen las bibliotecas, compilador y equipo evaluados sin generalizarse a otras implementaciones.
+No se auditó el código máquina generado para descartar instrucciones SIMD o ensamblador en las dependencias, por lo que estas cifras describen las bibliotecas, compilador y equipo evaluados sin generalizarse a otras implementaciones.
 
 \subsection{Verificador STARK: serie histórica de escalado}\label{verificador-stark-serie-histuxf3rica-de-escalado}
 
-El argumento de amortización dual-chain (sección 6.5.3; Cap. 3, sección 3.5) depende de una propiedad asintótica del sistema de pruebas: que el costo del verificador crezca polilogarítmicamente con el tamaño del cómputo probado. Para un STARK basado en FRI, la teoría predice tamaño de prueba y tiempo de verificación \(O(\lambda\,\log^2 n)\) (consultas × capas de FRI × caminos de Merkle de longitud \(\log\)) y costo del \emph{prover} \(\tilde O(n)\). Esta subsección contrasta el crecimiento observado del PoC básico (sección 6.7): blowup 8, 40 consultas, desafíos en \(F_{p^2}\), \emph{grinding} \(2^{20}\), sobre H2. No mide el rendimiento del verificador vinculado con FRI de traza vinculado. El presupuesto de seguridad se trata por separado en la sección 6.7.
+El argumento de amortización dual-chain (sección 6.5.3; Cap. 3, sección 3.5) depende de una propiedad asintótica del sistema de pruebas: que el costo del verificador crezca polilogarítmicamente con el tamaño del cómputo probado. Para un STARK basado en FRI, la teoría predice tamaño de prueba y tiempo de verificación \(O(\lambda\,\log^2 n)\) (consultas × capas de FRI × caminos de Merkle de longitud \(\log\)) y costo del \emph{prover} \(\tilde O(n)\). Esta subsección contrasta el crecimiento observado del PoC básico (Anexo B, sección B.1): blowup 8, 40 consultas, desafíos en \(F_{p^2}\), \emph{grinding} \(2^{20}\), sobre H2. No mide el rendimiento del verificador vinculado con FRI de traza vinculado. El presupuesto de seguridad se trata por separado en el Anexo B (sección B.1).
 
 {\small
 \begin{longtable}[]{@{}rrrr@{}}
@@ -728,7 +729,7 @@ Como sensibilidad aritmética, tomando \(d=32\) B, \(c=128\) B y una prueba fija
 
 \subsection{Serie complementaria: latencias ML-DSA y escalado multinúcleo}\label{cap6-serie-complementaria}
 
-Tras desactivar el bloqueo de Control inteligente de aplicaciones en Windows, se completaron en el mismo equipo y perfil optimizado las dos mediciones faltantes de la serie controlada: latencias de ML-DSA con Criterion (50 muestras por caso e intervalos \emph{bootstrap} al 95 \%) y el ensayo de verificación multinúcleo sincronizado con barreras. En esta ejecución, ML-DSA-65 verifica en 84,61 µs, frente a los 149,05 µs de ECDSA y 98,07 µs de RSA-2048 medidos en la sección anterior.
+Se completaron en el mismo equipo y perfil optimizado las dos mediciones faltantes de la serie controlada: latencias de ML-DSA con Criterion (50 muestras por caso e intervalos \emph{bootstrap} al 95 \%) y el ensayo de verificación multinúcleo sincronizado con barreras. En esta ejecución, ML-DSA-65 verifica en 84,61 µs, frente a los 149,05 µs de ECDSA y 98,07 µs de RSA-2048 medidos en la sección anterior.
 
 {\small
 \begin{longtable}[]{@{}lrrr@{}}
@@ -786,7 +787,7 @@ En el ensayo multinúcleo corregido, cada una de las cinco repeticiones verifica
 
 \section{Limitaciones y alcance de la validación}\label{cap6-limitaciones}
 
-La validación realizada tiene fronteras claras que conviene resumir en cuatro grupos. En primer lugar, respecto al esquema de firmas, el análisis de la sección 6.4 se sitúa en el modelo de caja negra y expone las condiciones pendientes para trasladar las reducciones publicadas al código implementado. Quedan fuera los canales laterales y fallos en hardware, y una garantía sobre el primitivo de firma no basta por sí sola para probar la seguridad de un libro mayor completo, que depende además de autorización, vigencia de claves, transiciones y consenso.
+La validación realizada tiene límites que se resumen en cuatro grupos. En primer lugar, respecto al esquema de firmas, el análisis de la sección 6.4 se sitúa en el modelo de caja negra y expone las condiciones pendientes para trasladar las reducciones publicadas al código implementado. Quedan fuera los canales laterales y fallos en hardware, y una garantía sobre el primitivo de firma no basta por sí sola para probar la seguridad de un libro mayor completo, que depende además de autorización, vigencia de claves, transiciones y consenso.
 
 En segundo lugar, respecto al verificador STARK del prototipo, la auditoría reveló que la primera ruta heredada admitía atajos de aceptación y alias en la codificación de raíces. La ruta activa actual exige el certificado vinculado con raíz Merkle compartida, ambos recorridos FRI, lectura canónica estricta y contexto suministrado por \texttt{ActiveChain}, rechazando lotes cuyas raíces SHA3 generales caen fuera del dominio escalar. Sin embargo, el AIR implementado sigue siendo una recurrencia ilustrativa que no verifica firmas ML-DSA ni oculta el testigo (una prueba automatizada muestra que el testigo puede recuperarse por interpolación, por lo que no se acredita conocimiento cero).
 

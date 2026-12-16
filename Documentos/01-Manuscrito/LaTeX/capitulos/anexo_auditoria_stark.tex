@@ -3,7 +3,7 @@
 
 \section{Auditoría del presupuesto STARK}\label{auditoruxeda-del-presupuesto-stark}
 
-Parámetros efectivos. El verificador básico auditado usa dominio \(N=8T\), cota FRI de grado menor que \(2T\) y \(\log_2(2T)\) capas. La tasa nominal es \(1/4\). Extrae \(\min(40,4T)\) índices distintos para parejas de puntos opuestos. Su presupuesto heurístico devuelve 100 independientemente de \(T\) y del perfil; las pruebas comprueban esa discrepancia para cuatro y ocho filas, sin atribuirle bits de seguridad. La Tabla 6.15 describe ese código básico, no el perfil activo vinculado, que se limita a 16--4096 filas (sección 6.7.4).
+Parámetros efectivos. El verificador básico auditado usa dominio \(N=8T\), cota FRI de grado menor que \(2T\) y \(\log_2(2T)\) capas. La tasa nominal es \(1/4\). Extrae \(\min(40,4T)\) índices distintos para parejas de puntos opuestos. Su presupuesto heurístico devuelve 100 independientemente de \(T\) y del perfil; las pruebas comprueban esa discrepancia para cuatro y ocho filas, sin atribuirle bits de seguridad. La Tabla B.1 describe ese código básico, no el perfil activo vinculado, que se limita a 16--4096 filas (sección B.4).
 
 {\small
 \begin{longtable}[]{@{}
@@ -59,11 +59,11 @@ Perfil admitido
 \end{longtable}
 }
 
-Transcripción y trabajo. Se absorben enunciado ---inicio, salida y filas--- y raíz de traza antes de los tres coeficientes de composición. Cada raíz FRI precede a su coeficiente de plegado; siguen el valor final, el nonce validado y los índices. Las pruebas verifican rechazo al cambiar campos del enunciado, compromiso o valor final. El probador busca el primer nonce válido, pero el verificador admite otros: una prueba con ocho bits de trabajo encuentra dos nonces aceptables y retos distintos. El grinding encarece volver a muestrear; no lo imposibilita. Los perfiles AIR usan 12 bits en desarrollo y 20 en release.
+Transcripción y trabajo. Se absorben enunciado (inicio, salida y filas) y raíz de traza antes de los tres coeficientes de composición. Cada raíz FRI precede a su coeficiente de plegado; siguen el valor final, el nonce validado y los índices. Las pruebas verifican rechazo al cambiar campos del enunciado, compromiso o valor final. El probador busca el primer nonce válido, pero el verificador admite otros: una prueba con ocho bits de trabajo encuentra dos nonces aceptables y retos distintos. El grinding encarece volver a muestrear; no lo imposibilita. Los perfiles AIR usan 12 bits en desarrollo y 20 en release.
 
 Proximidad frente a grado exacto. FRI trata la distancia a un código Reed--Solomon \cite{FRI18}. El ensayo aislado compromete 512 valores, todos cero salvo uno, y usa cero en las capas posteriores. Su interpolación tiene grado 511 y la distancia a la palabra cero es \(1/512\). Con cota 128, 28 de 32 contextos públicos fijos aceptan y cuatro rechazan: el resultado coincide exactamente con consultar o evitar la pareja inconsistente. Bajo muestreo uniforme de 40 parejas sin reemplazo, la probabilidad de evitarla sería \(216/256\). Los 32 casos no estiman una probabilidad criptográfica; muestran que aceptar proximidad no prueba pertenencia exacta. El ensayo no contiene un enunciado AIR falso aceptado ni rompe una garantía de FRI.
 
-Paso desde el AIR. El probador honesto interpola una traza de grado menor que \(T\); el verificador comprueba aperturas locales y ejecuta FRI sobre la composición. No realiza una prueba FRI separada de la traza. Debe justificarse el paso desde esas comprobaciones a una ejecución válida, incluyendo adversarios que comprometan funciones arbitrarias y la proximidad correlacionada necesaria \cite[Teorema 4.6 y sección 6]{BGK+23}. La derivación condicional de la sección 6.7.2 avanza este paso; la premisa de proximidad propuesta se refuta en la sección 6.7.3, sin demostrar un enunciado falso aceptado.
+Paso desde el AIR. El probador honesto interpola una traza de grado menor que \(T\); el verificador comprueba aperturas locales y ejecuta FRI sobre la composición. No realiza una prueba FRI separada de la traza. Debe justificarse el paso desde esas comprobaciones a una ejecución válida, incluyendo adversarios que comprometan funciones arbitrarias y la proximidad correlacionada necesaria \cite[Teorema 4.6 y sección 6]{BGK+23}. La derivación condicional de la sección B.2 avanza este paso; la premisa de proximidad propuesta se refuta en la sección B.3, sin demostrar un enunciado falso aceptado.
 
 Modelo y pérdidas. En el marco clásico citado por \cite[Lema 1, p. 7]{BT24}, la transformación BCS relaciona el error por ronda y la longitud del oráculo con el presupuesto adversario:
 
@@ -154,7 +154,7 @@ Traza a distancia \ensuremath{\leq} 1/24
 
 Las columnas presuponen una traza polinómica inválida y ausencia de cancelación; son cotas inferiores redondeadas hacia abajo a seis decimales. Con \(\varepsilon\leq1/24\), la cota exacta supera \(1/2\). No son probabilidades de rechazo de FRI.
 
-Resultado y límite. Siete pruebas contrastan divisibilidad en 21 trazas válidas, errores individuales, cancelación, identidad residual, transferencia y correspondencia con aperturas reales del probador. Pasaron en desarrollo y release y forman parte de la suite de 197 pruebas. El argumento escrito avanza la reducción algebraica bajo sus hipótesis. La transferencia no establece la proximidad de la traza; sección 6.7.3 muestra que la aceptación del verificador básico no implica la premisa propuesta. Se requiere otra ruta de extracción o una comprobación adicional vinculada al AIR. La correspondencia con resultados de proximidad correlacionada \cite[Teorema 4.6 y sección 6]{BGK+23}, las pérdidas Fiat--Shamir y la revisión matemática independiente siguen pendientes.
+Resultado y límite. Siete pruebas contrastan divisibilidad en 21 trazas válidas, errores individuales, cancelación, identidad residual, transferencia y correspondencia con aperturas reales del probador. Pasaron en desarrollo y release y forman parte de la suite de 197 pruebas. El argumento escrito avanza la reducción algebraica bajo sus hipótesis. La transferencia no establece la proximidad de la traza; sección B.3 muestra que la aceptación del verificador básico no implica la premisa propuesta. Se requiere otra ruta de extracción o una comprobación adicional vinculada al AIR. La correspondencia con resultados de proximidad correlacionada \cite[Teorema 4.6 y sección 6]{BGK+23}, las pérdidas Fiat--Shamir y la revisión matemática independiente siguen pendientes.
 
 \section{Contraejemplo a la premisa de proximidad de la traza}\label{contraejemplo-a-la-premisa-de-proximidad-de-la-traza}
 
@@ -172,7 +172,7 @@ Distancia exacta. Para cualquier polinomio \(h\) de grado menor que \(T\), inclu
 \operatorname{dist}(F|_L,\mathrm{RS}_{<T}(L))=\frac{8T-T}{8T}=\frac78.
 \]
 
-Ejecución. Con inicio 3, segunda fila 5 y \(\lambda=1\), el verificador básico acepta los casos de 16, 32 y 64 filas de la Tabla 6.17. Se usan la transcripción SHA3, los compromisos Merkle, FRI y el grinding reales, en desarrollo y release; no se eligen los coeficientes ni se omiten comprobaciones. FRI recibe una composición que pertenece a su código objetivo. Las aperturas locales proceden del mismo compromiso de traza.
+Ejecución. Con inicio 3, segunda fila 5 y \(\lambda=1\), el verificador básico acepta los casos de 16, 32 y 64 filas de la Tabla B.3. Se usan la transcripción SHA3, los compromisos Merkle, FRI y el grinding reales, en desarrollo y release; no se eligen los coeficientes ni se omiten comprobaciones. FRI recibe una composición que pertenece a su código objetivo. Las aperturas locales proceden del mismo compromiso de traza.
 
 {\small
 \begin{longtable}[]{@{}
@@ -227,7 +227,7 @@ La distancia se refiere al código de traza de grado menor que \(T\); la cota de
 
 Control exhaustivo de referencia. Un control experimental, limitado a 4--256 filas, reconstruye la raíz del LDE suministrado, interpola en el coset, exige grado menor que \(T\) y comprueba todas las fronteras y transiciones. Además ejecuta el verificador básico. Acepta el caso honesto y rechaza los tres oráculos alejados. Requiere \(N=8T\) elementos adicionales, \(O(N\log N)\) operaciones y \(O(N)\) memoria; revela la traza y no ofrece conocimiento cero. Su vínculo con un compromiso previo depende de la vinculación de Merkle. Se utiliza como control exacto de ensayo, sin integración en producción.
 
-Consecuencia. La premisa propuesta no puede demostrarse para el verificador básico. El argumento de la sección 6.7.2 conserva su validez condicional; para el verificador básico se requiere una extracción alternativa. sección 6.7.4 implementa una comprobación adicional vinculada al AIR mediante el verificador vinculado. Anexar una prueba FRI sobre otro vector no basta. La transcripción, la correspondencia de compromisos y las pérdidas de composición requieren su propio análisis \cite{BGK+23}. Siete pruebas cubren la familia algebraica en 21 casos, las aceptaciones reales, la distancia y el control exhaustivo. Pasaron en ambos perfiles y forman parte de la suite de 197 pruebas. Se conservan seis pruebas binarias públicas y un contraste numérico independiente.
+Consecuencia. La premisa propuesta no puede demostrarse para el verificador básico. El argumento de la sección B.2 conserva su validez condicional; para el verificador básico se requiere una extracción alternativa. sección B.4 implementa una comprobación adicional vinculada al AIR mediante el verificador vinculado. Anexar una prueba FRI sobre otro vector no basta. La transcripción, la correspondencia de compromisos y las pérdidas de composición requieren su propio análisis \cite{BGK+23}. Siete pruebas cubren la familia algebraica en 21 casos, las aceptaciones reales, la distancia y el control exhaustivo. Pasaron en ambos perfiles y forman parte de la suite de 197 pruebas. Se conservan seis pruebas binarias públicas y un contraste numérico independiente.
 
 \section{Variante con FRI de traza vinculada al AIR}\label{variante-con-fri-de-traza-vinculada-al-air}
 
@@ -241,7 +241,7 @@ El formato y la transcripción son distintos del legado, cuyo árbol de traza us
 
 Transcripción. El dominio del protocolo absorbe perfil, enunciado y raíz de traza antes de los tres coeficientes de composición. Siguen las fases etiquetadas de FRI de traza y composición, cada una con raíces, retos y valor final. Se valida el nonce antes de derivar 40 índices comunes de parejas, sin reemplazo y en orden de primera aparición. El selector cuenta también los duplicados y rechaza si no reúne los cuarenta índices en 512 extracciones. El perfil esperado de 12 o 20 bits proviene del llamante; el certificado no puede rebajarlo. En cada consulta se verifican seis aperturas de traza, la coincidencia con su FRI, la composición local y ambos plegados.
 
-Resultados. La construcción acepta ejecuciones honestas de 16, 64, 256 y 4096 filas. Para los tres contraejemplos de la sección 6.7.3 se reutiliza el LDE conservado y se genera una prueba vinculada: el rechazo ocurre en FRI de traza. Sus certificados originales siguen siendo aceptados por el legado; no se confunde incompatibilidad de formato con detección del caso. Diez pruebas históricas cubren además enunciado, formato, perfil, raíces, canonicidad, formas, caminos, restricciones y reconstrucción independiente de la transcripción. Pasaron en desarrollo y release y forman parte de la ejecución global de referencia de 197 pruebas. La adaptación de la API conserva los bytes y los resultados de los catorce certificados públicos: ocho honestos aceptados y seis alejados rechazados.
+Resultados. La construcción acepta ejecuciones honestas de 16, 64, 256 y 4096 filas. Para los tres contraejemplos de la sección B.3 se reutiliza el LDE conservado y se genera una prueba vinculada: el rechazo ocurre en FRI de traza. Sus certificados originales siguen siendo aceptados por el legado; no se confunde incompatibilidad de formato con detección del caso. Diez pruebas históricas cubren además enunciado, formato, perfil, raíces, canonicidad, formas, caminos, restricciones y reconstrucción independiente de la transcripción. Pasaron en desarrollo y release y forman parte de la ejecución global de referencia de 197 pruebas. La adaptación de la API conserva los bytes y los resultados de los catorce certificados públicos: ocho honestos aceptados y seis alejados rechazados.
 
 {\small
 \begin{longtable}[]{@{}
@@ -312,7 +312,7 @@ Aquí \(k_t=\log_2T\) y \(k_c=\log_2(2T)\). El error por ronda no se utiliza com
 
 Candidato fijo y campo base. La distancia mínima del código de traza es \((N-T+1)/N\). Como \(2\delta_t\) es menor que esa distancia, existe a lo sumo un polinomio \(f\) de grado menor que \(T\) próximo a \(u\). Cuando existe, queda determinado antes de los retos AIR. Si \(f=A+zB\) tiene \(B\ne0\), toma valores base en a lo sumo \(T-1\) puntos de \(L\): son raíces de \(B\). Por tanto, \(u\) tiene valores fuera del campo base en una fracción al menos \(1-(T-1)/N-\delta_t\), detectables por las aperturas AIR principales. Esta cuenta permite considerar oráculos adversarios sobre la extensión.
 
-Distancia y enlace. Para un enunciado sin traza válida sobre el campo base, un candidato \(f\) con coeficientes base es inválido. S1 acota la cancelación por \(1/p^2\). Fuera de ese evento, la transferencia de la sección 6.7.2 y la cercanía de \(v\) al código de composición dan:
+Distancia y enlace. Para un enunciado sin traza válida sobre el campo base, un candidato \(f\) con coeficientes base es inválido. S1 acota la cancelación por \(1/p^2\). Fuera de ese evento, la transferencia de la sección B.2 y la cercanía de \(v\) al código de composición dan:
 
 \[
 \operatorname{dist}(v,c_u)\geq d=\frac{5T+1}{8T}-3\delta_t-\delta_c.
@@ -350,17 +350,17 @@ Filas T & Rondas FRI traza / CP & Consultas & Cota superior ideal \\
 \end{longtable}
 }
 
-Se eligió \(\delta_t=\delta_c=1/8\), por lo que \(d=1/8+1/(8T)\). Las rondas incluyen la consulta final; la Tabla 6.18 cuenta solo capas. Los valores se redondean hacia arriba desde fracciones exactas. El script de análisis verifica nueve tamaños, unicidad y campo base en ejemplos exhaustivos pequeños, localidad, muestreo y normalización del plegado. La suite Rust conserva 197 pruebas; esta etapa no altera el protocolo.
+Se eligió \(\delta_t=\delta_c=1/8\), por lo que \(d=1/8+1/(8T)\). Las rondas incluyen la consulta final; la Tabla B.4 cuenta solo capas. Los valores se redondean hacia arriba desde fracciones exactas. El script de análisis verifica nueve tamaños, unicidad y campo base en ejemplos exhaustivos pequeños, localidad, muestreo y normalización del plegado. La suite Rust conserva 197 pruebas; esta etapa no altera el protocolo.
 
-Límite de la conclusión. Son cotas superiores conservadoras del modelo ideal, no tasas observadas de ataque ni límites inferiores de vulnerabilidad. El argumento no acredita 100 bits y no cuantifica la seguridad del ejecutable. La derivación histórica deja esas obligaciones abiertas; secciones 6.7.8--6.7.10 incorporan los complementos posteriores por rondas y ROM con su estado de revisión, y mantienen QROM como trabajo futuro. No se demuestra extracción eficiente ni conocimiento cero.
+Límite de la conclusión. Son cotas superiores conservadoras del modelo ideal, no tasas observadas de ataque ni límites inferiores de vulnerabilidad. El argumento no acredita 100 bits y no cuantifica la seguridad del ejecutable. La derivación histórica deja esas obligaciones abiertas; secciones B.8--B.10 incorporan los complementos posteriores por rondas y ROM con su estado de revisión, y mantienen QROM como trabajo futuro. No se demuestra extracción eficiente ni conocimiento cero.
 
 \section{Vinculación Merkle y auditoría Fiat--Shamir}\label{vinculaciuxf3n-merkle-y-auditoruxeda-fiatshamir}
 
-Correspondencia comprobada. La auditoría del 23 de septiembre reconstruye los 14 certificados públicos mediante Python y hashlib: decodificación del formato, canonicidad, transcripción SHA3, trabajo del nonce, 560 consultas y 18.880 aperturas Merkle. Las aperturas AIR y el primer FRI de traza usan la misma codificación \((u,0)\) y la misma raíz. Este contraste no recalcula los plegados ni la composición AIR; los certificados de trazas lejanas tienen aperturas auténticas aunque el verificador completo los rechace. La suite Rust mantiene 197 pruebas, con check y build repetidos correctamente.
+Correspondencia comprobada. La auditoría reconstruye los 14 certificados públicos mediante Python y hashlib: decodificación del formato, canonicidad, transcripción SHA3, trabajo del nonce, 560 consultas y 18.880 aperturas Merkle. Las aperturas AIR y el primer FRI de traza usan la misma codificación \((u,0)\) y la misma raíz. Este contraste no recalcula los plegados ni la composición AIR; los certificados de trazas lejanas tienen aperturas auténticas aunque el verificador completo los rechace. La suite Rust mantiene 197 pruebas, con check y build repetidos correctamente.
 
 Vinculación y oráculos. Fijados raíz, tamaño e índice válido, dos aperturas aceptadas de valores canónicos distintos permiten obtener una colisión SHA3. Si coinciden los hashes de hoja, las dos entradas de hoja colisionan; si difieren, el primer padre coincidente tiene entradas distintas. La variante exige profundidad exacta y deriva índices dentro del dominio. Esta propiedad no demuestra que una raíz arbitraria permita extraer un vector completo fijado antes de los retos: el paso a oráculos ideales conserva una obligación de compilación.
 
-Las hojas y nodos tienen prefijos distintos; las absorciones del canal incluyen etiqueta y longitud. Se cotejaron perfil, enunciado, raíces, fases, valores finales y nonce. La gramática concreta se inspeccionó para los 18 perfiles admitidos. El mismo SHA3 sirve a Merkle y al canal. El modelo conjunto de una sola tabla, incluidas consultas repetidas, preconsultas y reinicios, está formalizado en Lean y se utiliza en la sección 6.7.9; no se sustituye sin justificación por monedas independientes. El enlace universal con la implementación Rust permanece separado.
+Las hojas y nodos tienen prefijos distintos; las absorciones del canal incluyen etiqueta y longitud. Se cotejaron perfil, enunciado, raíces, fases, valores finales y nonce. La gramática concreta se inspeccionó para los 18 perfiles admitidos. El mismo SHA3 sirve a Merkle y al canal. El modelo conjunto de una sola tabla, incluidas consultas repetidas, preconsultas y reinicios, está formalizado en Lean y se utiliza en la sección B.9; no se sustituye sin justificación por monedas independientes. El enlace universal con la implementación Rust permanece separado.
 
 Distribución de retos. Para \(S=2^{128}=ap+r\), un bloque uniforme reducido módulo \(p\) tiene distancia de variación total a la uniforme:
 
@@ -402,21 +402,21 @@ Resultado del modelo y límite externo
 \endlastfoot
 Merkle & Forma validada, raíz común y aperturas contrastadas & Reconstrucción en el modelo fuera de la excepción hash acotada; equivalencia universal Rust pendiente \\
 Canal & Orden y bytes reconstruidos independientemente & Programa matemático de bytes formalizado; codecs y operaciones Rust no refinados universalmente \\
-Retos & Sesgo explícito y leyes tras prefijos efectivos & Consultas adaptativas, memoria y reinicios incluidos en la cota ROM de la sección 6.7.9 \\
+Retos & Sesgo explícito y leyes tras prefijos efectivos & Consultas adaptativas, memoria y reinicios incluidos en la cota ROM de la sección B.9 \\
 AIR y dos FRI & Muestra compartida y cobertura causal mecanizadas & Excepciones conjuntas acotadas; no acredita aritmetización de ML-DSA ni de una aplicación completa \\
 ROM/QROM & Cota conservadora del modelo clásico finito & Q y trabajo incluidos; QROM completo y seguridad de SHA3 determinista no demostrados \\
 \end{longtable}
 }
 
-El Teorema 3.15 de \cite[p. 25]{BGK+23} exige propiedades por ronda y una transformación BCS determinada. La cota ordinaria \(E_{\mathrm{ideal}}\) de la sección 6.7.5 no sustituye automáticamente su error por ronda. El teorema para FRI aislado tampoco valida por sí solo el AIR y ambos recorridos con consulta compartida. La auditoría por sí sola no establece una garantía ROM/QROM del ejecutable, 100 bits ni conocimiento cero. La cota conservadora demostrada para el verificador matemático en ROM clásico se integra en la sección 6.7.9 con sus hipótesis; no se atribuye automáticamente al ejecutable ni a una expresión de error diferente. La correspondencia con el ejecutable requiere una demostración independiente.
+El Teorema 3.15 de \cite[p. 25]{BGK+23} exige propiedades por ronda y una transformación BCS determinada. La cota ordinaria \(E_{\mathrm{ideal}}\) de la sección B.5 no sustituye automáticamente su error por ronda. El teorema para FRI aislado tampoco valida por sí solo el AIR y ambos recorridos con consulta compartida. La auditoría por sí sola no establece una garantía ROM/QROM del ejecutable, 100 bits ni conocimiento cero. La cota conservadora demostrada para el verificador matemático en ROM clásico se integra en la sección B.9 con sus hipótesis; no se atribuye automáticamente al ejecutable ni a una expresión de error diferente. La correspondencia con el ejecutable requiere una demostración independiente.
 
 \section{Evaluación de las garantías del prototipo}\label{evaluaciuxf3n-de-las-garantuxedas-del-prototipo}
 
 La evaluación distingue las garantías del prototipo básico de las propiedades del verificador vinculado. Los diseños de los capítulos 3 y 4 se interpretan bajo las condiciones de correspondencia de la sección 6.4 y los resultados de esta sección. Una decisión de arquitectura, una operación de firma que funciona y una demostración de seguridad son aportes con obligaciones distintas.
 
-Un presupuesto de aproximadamente 100 bits no se obtiene sumando directamente el tamaño del campo, las consultas y el trabajo del nonce. El campo de extensión amplía el espacio de retos, pero no fija por sí solo la solidez del verificador; el efecto del trabajo depende del presupuesto adversario y de los reinicios permitidos. Los parámetros y comentarios del código no sustituyen una demostración. Las garantías cuantitativas de este trabajo son las cotas de modelo expresadas en la sección 6.7.9.
+Un presupuesto de aproximadamente 100 bits no se obtiene sumando directamente el tamaño del campo, las consultas y el trabajo del nonce. El campo de extensión amplía el espacio de retos, pero no fija por sí solo la solidez del verificador; el efecto del trabajo depende del presupuesto adversario y de los reinicios permitidos. Los parámetros y comentarios del código no sustituyen una demostración. Las garantías cuantitativas de este trabajo son las cotas de modelo expresadas en la sección B.9.
 
-Las pruebas del verificador básico aceptan los tres oráculos alejados de la sección 6.7.3; sus enunciados públicos conservan una traza válida. Este resultado refuta la premisa de proximidad utilizada en aquel argumento, sin demostrar una falsificación de un enunciado falso. El verificador vinculado incorpora un FRI de traza y una raíz común con AIR; el corpus comprueba esa diferencia de comportamiento. El AIR evalúa una recurrencia ilustrativa y no la verificación de ML-DSA ni la lógica completa de una aplicación.
+Las pruebas del verificador básico aceptan los tres oráculos alejados de la sección B.3; sus enunciados públicos conservan una traza válida. Este resultado refuta la premisa de proximidad utilizada en aquel argumento, sin demostrar una falsificación de un enunciado falso. El verificador vinculado incorpora un FRI de traza y una raíz común con AIR; el corpus comprueba esa diferencia de comportamiento. El AIR evalúa una recurrencia ilustrativa y no la verificación de ML-DSA ni la lógica completa de una aplicación.
 
 {\small
 \begin{longtable}[]{@{}
@@ -446,11 +446,11 @@ Referencia
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-STARK endurecido a aproximadamente 100 bits & Garantía no acreditada; cotas específicas de modelo y presupuesto & secciones 6.7.8--6.7.9 \\
-Aceptación implica proximidad de la traza & Premisa refutada para el verificador básico; variante vinculada comprobada en el corpus & secciones 6.7.3--6.7.4 \\
-PoC proporciona conocimiento cero & El testigo de 16 filas es recuperable; ocultación pendiente & sección 6.7.1 \\
-La PoC valida transacciones completas & API conectada con contexto local; AIR escalar, sin aritmetizar ML-DSA, lógica de aplicación ni raíces SHA3 generales & secciones 6.6.5 y 6.7.4 \\
-Firma funcional implica garantía concreta de inforjabilidad & Perfil identificado; correspondencia, semillas, codificación y errores requieren R1-A--E & sección 6.4 \\
+STARK endurecido a aproximadamente 100 bits & Garantía no acreditada; cotas específicas de modelo y presupuesto & secciones B.8--B.9 \\
+Aceptación implica proximidad de la traza & Premisa refutada para el verificador básico; variante vinculada comprobada en el corpus & secciones B.3--B.4 \\
+PoC proporciona conocimiento cero & El testigo de 16 filas es recuperable; ocultación pendiente & sección B.1 \\
+La PoC valida transacciones completas & API conectada con contexto local; AIR escalar, sin aritmetizar ML-DSA, lógica de aplicación ni raíces SHA3 generales & secciones 6.6.5 y B.4 \\
+Firma funcional implica garantía concreta de inforjabilidad & Perfil identificado; correspondencia, semillas, codificación y errores requieren las obligaciones de correspondencia pendientes & sección 6.4 \\
 Hash de la clave pública impide toda recuperación & Evita exposición directa mientras la clave no se revele; no demuestra dureza de preimagen ni seguridad integral & secciones 1.2 y 6.4.3 \\
 \end{longtable}
 }
@@ -495,7 +495,7 @@ Filas \(T\) & Cota ideal anterior & Cota ideal refinada \\
 \end{longtable}
 }
 
-Los decimales se redondean hacia arriba desde fracciones exactas. La mejora procede del argumento por casos; el protocolo y sus parámetros no cambian. Estos límites no son tasas observadas de ataque, ni garantizan SHA3 real. La derivación ideal ordinaria de la sección 6.7.5 conserva su valor como antecedente; la transferencia siguiente desarrolla su propio registro hash y no sustituye automáticamente un error ordinario en un compilador Fiat--Shamir.
+Los decimales se redondean hacia arriba desde fracciones exactas. La mejora procede del argumento por casos; el protocolo y sus parámetros no cambian. Estos límites no son tasas observadas de ataque, ni garantizan SHA3 real. La derivación ideal ordinaria de la sección B.5 conserva su valor como antecedente; la transferencia siguiente desarrolla su propio registro hash y no sustituye automáticamente un error ordinario en un compilador Fiat--Shamir.
 
 \section{Cota demostrada para el verificador matemático en ROM clásico}\label{cota-demostrada-para-el-verificador-matemuxe1tico-en-rom-cluxe1sico}
 
@@ -563,11 +563,11 @@ Las demostraciones se comprueban con el núcleo de Lean y una auditoría de sus 
 
 \section{Alcance cuántico y reproducibilidad}\label{alcance-cuuxe1ntico-y-reproducibilidad}
 
-Los suplementos QROM conservan una reducción parcial basada en el trabajo, un extractor sin orden, una reducción condicional al verificador y una cota propuesta para la cola de índices. La omisión cuántica de parejas incorrectas \(\beta^S\) sigue sin una cota útil demostrada. La omisión del modelo clásico sí se controla en la sección 6.7.9; ese resultado no demuestra la transferencia cuántica. El límite de cola QROM no resuelve la omisión cuántica y sus exponentes no representan bits de seguridad global de AIR/FRI. Las hipótesis, el cambio de juego y las pérdidas cuánticas requieren revisión propia.
+Los suplementos QROM conservan una reducción parcial basada en el trabajo, un extractor sin orden, una reducción condicional al verificador y una cota propuesta para la cola de índices. La omisión cuántica de parejas incorrectas \(\beta^S\) sigue sin una cota útil demostrada. La omisión del modelo clásico sí se controla en la sección B.9; ese resultado no demuestra la transferencia cuántica. El límite de cola QROM no resuelve la omisión cuántica y sus exponentes no representan bits de seguridad global de AIR/FRI. Las hipótesis, el cambio de juego y las pérdidas cuánticas requieren revisión propia.
 
 La transferencia QROM completa de AIR/FRI constituye trabajo futuro. Las hipótesis cuánticas de las reducciones citadas para ML-DSA pertenecen a un análisis diferente y no establecen por sí solas esa transferencia del protocolo AIR/FRI.
 
-La reproducibilidad vincula los enunciados formales, las hipótesis, las fuentes y los registros de verificación mediante huellas SHA-256. Se distinguen los contrastes empíricos de las demostraciones: los primeros verifican casos concretos, mientras que las segundas establecen resultados bajo sus premisas. La compilación y auditoría global de Lean comprueban el núcleo probabilístico conservador de la sección 6.7.9, pero no el refinamiento universal del ejecutable.
+La reproducibilidad vincula los enunciados formales, las hipótesis, las fuentes y los registros de verificación mediante huellas SHA-256. Se distinguen los contrastes empíricos de las demostraciones: los primeros verifican casos concretos, mientras que las segundas establecen resultados bajo sus premisas. La compilación y auditoría global de Lean comprueban el núcleo probabilístico conservador de la sección B.9, pero no el refinamiento universal del ejecutable.
 
 El árbol Rust que incorpora el contrato y su conexión con \texttt{ActiveChain} se identifica mediante el commit \texttt{637e77c99e804664915caf4ed928a10ef81cc870}. La compilación global de Lean y la auditoría de 2709 declaraciones se conservan con sus registros; el código Rust cuenta con la ejecución global de referencia y las dos comprobaciones aisladas diferenciadas en la sección 6.7. No se presenta una nueva corrida global posterior a los cambios ni se atribuyen los benchmarks históricos a la integración. Las huellas de fuentes, certificados, registros y objetos Git permiten cotejar esa procedencia sin confundirla con una prueba universal de correspondencia.
 
