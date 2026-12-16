@@ -18,7 +18,7 @@ Al analizar la amenaza cuántica conviene separar dos problemas distintos que su
   Autenticación y firmas digitales (el foco de este trabajo). Si una clave pública clásica queda expuesta, un atacante con suficiente capacidad cuántica podría recuperar la clave privada mediante el algoritmo de Shor y falsificar firmas. NEXUS estudia la sustitución de ECDSA por ML-DSA, basado en CRYSTALS-Dilithium (Capítulo 4), junto con los supuestos que respaldan su seguridad (sección 6.4).
 \end{enumerate}
 
-Las estimaciones de recursos publicadas en 2026 ubican el ataque al logaritmo discreto en curvas de 256 bits (como secp256k1, usada en ECDSA) en circuitos de entre 1.200 y 1.450 cúbits lógicos y entre 70 y 90 millones de puertas Toffoli. Con hardware superconductor de tasa de error \(10^{-3}\), equipos de Google, la Ethereum Foundation y Stanford estiman menos de medio millón de cúbits físicos y una ejecución del orden de minutos {[}BZG+26{]}; un análisis independiente para iones atrapados calcula 19.397 cúbits físicos y unos 26 días {[}HTY+26{]}. Aunque se trata de estimaciones para hardware tolerante a fallos que aún no existe, una ventana de minutos hace relevante el tiempo entre la difusión de una transacción que expone la clave pública y su confirmación.
+Las estimaciones de recursos publicadas en 2026 ubican el ataque al logaritmo discreto en curvas de 256 bits (como secp256k1, usada en ECDSA) en circuitos de entre 1.200 y 1.450 cúbits lógicos y entre 70 y 90 millones de puertas Toffoli. Con hardware superconductor de tasa de error \(10^{-3}\), equipos de Google, la Ethereum Foundation y Stanford estiman menos de medio millón de cúbits físicos y una ejecución del orden de minutos \cite{BZG+26}; un análisis independiente para iones atrapados calcula 19.397 cúbits físicos y unos 26 días \cite{HTY+26}. Aunque se trata de estimaciones para hardware tolerante a fallos que aún no existe, una ventana de minutos hace relevante el tiempo entre la difusión de una transacción que expone la clave pública y su confirmación.
 
 Derivar direcciones mediante un hash de la clave pública, \(H(pk)\), evita exponerla antes del primer uso, pero esa protección desaparece en cuanto se transmite una transacción y depende de la resistencia a preimagen del hash y del protocolo de uso. Por ello no reemplaza a una firma poscuántica; en la sección 3.6 se describe cómo combinar una identidad estable con claves rotables por época.
 
@@ -36,7 +36,7 @@ La alternativa estudiada en NEXUS separa el trabajo en dos niveles: una capa act
 
 \section{Propuesta y contribución}\label{cap1-propuesta-y-contribucion}
 
-Este trabajo se plantea como un proyecto de caracterización y prueba de un conjunto de herramientas juntas para autenticar operaciones frente a amenazas poscuánticas y administrar el ciclo de vida de las claves. En lugar de proponer un primitivo criptográfico nuevo, NEXUS reúne herramientas existentes —firmas ML-DSA, una arquitectura de referencia en dos capas, controles en línea de aleatoriedad y rotación de claves, y verificación en Rust y Lean 4— para medir cuánto cuestan, comprobar cómo encajan y delimitar con claridad qué garantizan y qué no.
+Este trabajo se plantea como un proyecto de caracterización y prueba de un conjunto de herramientas juntas para autenticar operaciones frente a amenazas poscuánticas y administrar el ciclo de vida de las claves. En lugar de proponer un primitivo criptográfico nuevo, NEXUS reúne herramientas existentes (firmas ML-DSA, una arquitectura de referencia en dos capas, controles en línea de aleatoriedad y rotación de claves, y verificación en Rust y Lean 4) para medir cuánto cuestan, comprobar cómo encajan y delimitar con claridad qué garantizan y qué no.
 
 La Figura 1.1 resume cómo se conectan las etapas del trabajo, desde la amenaza cuántica hasta la evaluación de componentes.
 
@@ -73,7 +73,7 @@ Respecto al grado de cumplimiento, conviene precisar dos puntos desde el inicio.
 
 \section{Alcance}\label{cap1-alcance}
 
-NEXUS está orientado a sistemas que requieren autenticar operaciones, conservar registros verificables y administrar claves de firma. En este texto una transacción representa una operación firmada que actualiza un estado —por ejemplo, un registro o un permiso—, y la arquitectura de dos capas sirve como entorno de referencia para evaluar esos requisitos. Aplicar el enfoque a un dominio concreto exige definir y validar sus propias reglas de autorización y transición.
+NEXUS está orientado a sistemas que requieren autenticar operaciones, conservar registros verificables y administrar claves de firma. En este texto una transacción representa una operación firmada que actualiza un estado (por ejemplo, un registro o un permiso), y la arquitectura de dos capas sirve como entorno de referencia para evaluar esos requisitos. Aplicar el enfoque a un dominio concreto exige definir y validar sus propias reglas de autorización y transición.
 
 Dentro del alcance se incluyen el diseño de la arquitectura de dos capas, la implementación y pruebas funcionales de ML-DSA y su derivación determinística desde semilla, el módulo de gestión activa de claves, la revisión de los fundamentos de seguridad de ML-DSA, el análisis de complejidad, las mediciones de rendimiento por componentes y la formalización en Lean 4 del verificador matemático AIR/FRI en ROM clásico.
 

@@ -45,7 +45,7 @@ Para que una firma proteja realmente el estado del sistema debe ligarse al conte
 
 Segundo, la validación estructural recalcula la dirección del remitente como \(H(pk)\) y rechaza la operación si no coincide con el remitente declarado, vinculando la cuenta a la clave pública presentada bajo los supuestos del hash. Tercero, tanto el motor de ejecución de L2 como la validación de bloques de L1 invocan \texttt{verify\_signed\_transaction} antes de modificar balances o estado, de modo que ninguna transacción con firma inválida surte efecto.
 
-Conviene señalar un límite importante sobre el hash externo. La sección 5.4 de FIPS 204 advierte que, al firmar un resumen precalculado a nivel de aplicación, ese resumen debe igualar la fuerza de colisión y segunda preimagen del perfil elegido (\(\lambda = 128, 192\) o \(256\) bits, lo que exige al menos 256, 384 o 512 bits de salida) {[}NIST24, sección 5.4{]}. Usar SHA3-256 cubre los 128 bits clásicos de colisión (acorde con ML-DSA-44), pero no traslada automáticamente la fuerza nominal de ML-DSA-65 o ML-DSA-87 a las transacciones completas. Esta limitación de composición no implica un fallo en la primitiva ML-DSA, pero queda documentada como condición de diseño junto con las obligaciones de la sección 6.4.
+Conviene señalar un límite importante sobre el hash externo. La sección 5.4 de FIPS 204 advierte que, al firmar un resumen precalculado a nivel de aplicación, ese resumen debe igualar la fuerza de colisión y segunda preimagen del perfil elegido (\(\lambda = 128, 192\) o \(256\) bits, lo que exige al menos 256, 384 o 512 bits de salida) \cite[sección 5.4]{NIST24}. Usar SHA3-256 cubre los 128 bits clásicos de colisión (acorde con ML-DSA-44), pero no traslada automáticamente la fuerza nominal de ML-DSA-65 o ML-DSA-87 a las transacciones completas. Esta limitación de composición no implica un fallo en la primitiva ML-DSA, pero queda documentada como condición de diseño junto con las obligaciones de la sección 6.4.
 
 \section{Higiene del material secreto}\label{cap4-higiene-secreto}
 
@@ -110,16 +110,16 @@ Adopción / referencia
 \bottomrule\noalign{}
 \endlastfoot
 ML-DSA / Dilithium (FIPS 204, final) & 2,4--4,6 KB & Reticular (Module-LWE); equilibrado y sin punto flotante & Usado en NEXUS; estándar de referencia \\
-FN-DSA / Falcon (FIPS 206, en curso) & \(\approx\) 666 B & Reticular (NTRU); firma pequeña, usa punto flotante & Estudiado por Anza / Solana {[}Anza-PQ26{]} \\
-SLH-DSA / SPHINCS+ (FIPS 205, final) & 7,9--49,9 KB & Basado en hash sin estado {[}FIPS205, Tabla 2{]} & Alternativa muy conservadora \\
+FN-DSA / Falcon (FIPS 206, en curso) & \(\approx\) 666 B & Reticular (NTRU); firma pequeña, usa punto flotante & Estudiado por Anza / Solana \cite{Anza-PQ26} \\
+SLH-DSA / SPHINCS+ (FIPS 205, final) & 7,9--49,9 KB & Basado en hash sin estado \cite[Tabla 2]{FIPS205} & Alternativa muy conservadora \\
 Winternitz OTS (hash, un uso) & Según perfil & Exige respetar estrictamente un solo uso por clave & Custodia a nivel de aplicación \\
-leanXMSS (hash, XMSS) & 2--4 KB & Conservador y amigable con STARK; requiere agregación & Propuesta en Lean Consensus {[}Eth-PQ26{]} \\
+leanXMSS (hash, XMSS) & 2--4 KB & Conservador y amigable con STARK; requiere agregación & Propuesta en Lean Consensus \cite{Eth-PQ26} \\
 \end{longtable}
 }
 
-NEXUS escoge ML-DSA por su madurez como estándar finalizado y porque evita la aritmética de punto flotante requerida al firmar en Falcon, que complica la implementación segura y mantiene su estándar aún en desarrollo {[}NIST-PQC26{]}. Frente a los esquemas basados puramente en hash (como SLH-DSA o propuestas con estado tipo XMSS), ML-DSA ofrece firmas más compactas y tiempos de firmado mucho menores, aunque con mayor fricción si se busca verificarlo dentro de un STARK (sección 3.5.1).
+NEXUS escoge ML-DSA por su madurez como estándar finalizado y porque evita la aritmética de punto flotante requerida al firmar en Falcon, que complica la implementación segura y mantiene su estándar aún en desarrollo \cite{NIST-PQC26}. Frente a los esquemas basados puramente en hash (como SLH-DSA o propuestas con estado tipo XMSS), ML-DSA ofrece firmas más compactas y tiempos de firmado mucho menores, aunque con mayor fricción si se busca verificarlo dentro de un STARK (sección 3.5.1).
 
-Las distintas apuestas de la industria —esquemas basados en hash para validadores en Ethereum, estudios sobre Falcon en Solana y ML-DSA como estándar general en NEXUS— muestran que no existe una solución única: cada arquitectura prioriza distinto entre tamaño, simplicidad de implementación, conservadurismo criptográfico y facilidad de agregación.
+Las distintas apuestas de la industria (esquemas basados en hash para validadores en Ethereum, estudios sobre Falcon en Solana y ML-DSA como estándar general en NEXUS) muestran que no existe una solución única: cada arquitectura prioriza distinto entre tamaño, simplicidad de implementación, conservadurismo criptográfico y facilidad de agregación.
 
 \section{Estado de implementación y limitaciones}\label{cap4-estado-implementacion}
 

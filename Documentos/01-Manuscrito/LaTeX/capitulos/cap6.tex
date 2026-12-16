@@ -34,7 +34,7 @@ Definición 6.2 (Problemas reticulares aproximados).
   \emph{\(\gamma\)-GapSVP:} problema de decisión asociado a \(\gamma\)-SVP.
 \end{itemize}
 
-Conviene subrayar una distinción que será relevante en la sección 6.4.2: SVP pide un único vector corto, mientras que SIVP pide \(n\) vectores cortos independientes; son problemas distintos, y el que aparece en las reducciones de Dilithium es SIVP (en su versión sobre módulos). Para factores \(\gamma\) polinómicos en la dimensión, \(\gamma\)-SVP y \(\gamma\)-SIVP se conjeturan difíciles tanto clásica como cuánticamente {[}Pei16{]}, y constituyen el cimiento de seguridad de toda la familia reticular.
+Conviene subrayar una distinción que será relevante en la sección 6.4.2: SVP pide un único vector corto, mientras que SIVP pide \(n\) vectores cortos independientes; son problemas distintos, y el que aparece en las reducciones de Dilithium es SIVP (en su versión sobre módulos). Para factores \(\gamma\) polinómicos en la dimensión, \(\gamma\)-SVP y \(\gamma\)-SIVP se conjeturan difíciles tanto clásica como cuánticamente \cite{Pei16}, y constituyen el cimiento de seguridad de toda la familia reticular.
 
 \subsection{Anillos ciclotómicos y módulos}\label{anillos-ciclotuxf3micos-y-muxf3dulos}
 
@@ -72,9 +72,9 @@ Definición 6.4 (Module-SIS, \(\mathrm{MSIS}_{k,\ell,\beta}\)). Dada \(\mathbf{A
 \mathbf{A}\mathbf{z} = \mathbf{0} \pmod q \qquad\text{y}\qquad \|\mathbf{z}\| \le \beta.
 \]
 
-Definición 6.5 (SelfTargetMSIS). En la convención de {[}JMW24, Definición 3{]}, dados \(\mathbf A\in R_q^{m\times r}\) uniforme y un oráculo \(H\) con salida en el espacio de retos, se busca \((\mathbf y,\mu)\) con \(\mathbf y\in R_q^{m+r}\) corto y \(H([\mathbf I_m\mid\mathbf A]\mathbf y\parallel\mu)=y_{m+r}\), donde el último componente es el reto. La norma, dimensiones y distribución deben fijarse en cada aplicación. El vínculo con una falsificación requiere los cambios de juego de la sección 6.4.1.
+Definición 6.5 (SelfTargetMSIS). En la convención de \cite[Definición 3]{JMW24}, dados \(\mathbf A\in R_q^{m\times r}\) uniforme y un oráculo \(H\) con salida en el espacio de retos, se busca \((\mathbf y,\mu)\) con \(\mathbf y\in R_q^{m+r}\) corto y \(H([\mathbf I_m\mid\mathbf A]\mathbf y\parallel\mu)=y_{m+r}\), donde el último componente es el reto. La norma, dimensiones y distribución deben fijarse en cada aplicación. El vínculo con una falsificación requiere los cambios de juego de la sección 6.4.1.
 
-Parámetros de NEXUS. La siguiente tabla fija los conjuntos de parámetros, conforme a FIPS 204 / ML-DSA {[}NIST24{]} (la parametrización que implementa el prototipo mediante el crate \texttt{fips204}):
+Parámetros de NEXUS. La siguiente tabla fija los conjuntos de parámetros, conforme a FIPS 204 / ML-DSA \cite{NIST24} (la parametrización que implementa el prototipo mediante el crate \texttt{fips204}):
 
 {\small
 \begin{longtable}[]{@{}
@@ -82,7 +82,7 @@ Parámetros de NEXUS. La siguiente tabla fija los conjuntos de parámetros, conf
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}@{}}
-\caption{Preliminares matemáticos.}\tabularnewline
+\caption{Parámetros de los perfiles ML-DSA (FIPS 204).}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Parámetro
@@ -138,7 +138,7 @@ Definición 6.6 (Esquema de firma). Una terna de algoritmos \((\mathsf{KeyGen}, 
 
 con corrección: \(\Pr[\mathsf{Verify}(pk,\mu,\mathsf{Sign}(sk,\mu))=1] \ge 1-\mathrm{negl}(\lambda)\).
 
-Plantilla algebraica simplificada de Dilithium. Para explicar la relación reticular se escribe \(sk=(\mathbf{s}_1,\mathbf{s}_2)\) con \(\mathbf{s}_1\in S_\eta^\ell\), \(\mathbf{s}_2\in S_\eta^k\); la clave pública es \(pk=(\mathbf{A},\ \mathbf{t}=\mathbf{A}\mathbf{s}_1+\mathbf{s}_2)\), donde \(\mathbf{A}\) se regenera de forma determinística a partir de una semilla pública de 256 bits (no se almacena). La firma sigue el paradigma Fiat-Shamir with Aborts ---técnica introducida por Lyubashevsky en ASIACRYPT 2009 {[}Lyu09{]} e instanciada sobre retículos en EUROCRYPT 2012 {[}Lyu12{]}--- mediante el bucle:
+Plantilla algebraica simplificada de Dilithium. Para explicar la relación reticular se escribe \(sk=(\mathbf{s}_1,\mathbf{s}_2)\) con \(\mathbf{s}_1\in S_\eta^\ell\), \(\mathbf{s}_2\in S_\eta^k\); la clave pública es \(pk=(\mathbf{A},\ \mathbf{t}=\mathbf{A}\mathbf{s}_1+\mathbf{s}_2)\), donde \(\mathbf{A}\) se regenera de forma determinística a partir de una semilla pública de 256 bits (no se almacena). La firma sigue el paradigma Fiat-Shamir with Aborts ---técnica introducida por Lyubashevsky en ASIACRYPT 2009 \cite{Lyu09} e instanciada sobre retículos en EUROCRYPT 2012 \cite{Lyu12}--- mediante el bucle:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -163,21 +163,21 @@ In-forjabilidad fuerte (sUF-CMA). Refuerza la condición de victoria: \(\mathcal
 
 \subsection{El adversario cuántico: el QROM}\label{el-adversario-cuuxe1ntico-el-qrom}
 
-Un adversario cuántico realista no solo ejecuta cómputo cuántico, sino que puede consultar la función de hash en superposición. El modelo apropiado es el Quantum Random-Oracle Model (QROM) {[}BDF+11{]}, en el que el oráculo \(H\) responde a consultas cuánticas \(\sum_x \alpha_x\lvert x\rangle\lvert 0\rangle \mapsto \sum_x \alpha_x\lvert x\rangle\lvert H(x)\rangle\). Probar la seguridad en el QROM (y no solo en el ROM clásico) es indispensable porque las técnicas clásicas de reducción ---en particular el rebobinado y el \emph{forking}--- no se trasladan sin más al caso cuántico: medir una superposición la colapsa, de modo que no se puede "rebobinar" un adversario cuántico arbitrariamente. En el juego considerado, las consultas de firma son clásicas; permitirlas en superposición define otro modelo. Los trabajos {[}KLS18, B+23{]} tratan la dificultad del oráculo cuántico; sección 6.4 distingue los resultados originales de sus correcciones posteriores.
+Un adversario cuántico realista no solo ejecuta cómputo cuántico, sino que puede consultar la función de hash en superposición. El modelo apropiado es el Quantum Random-Oracle Model (QROM) \cite{BDF+11}, en el que el oráculo \(H\) responde a consultas cuánticas \(\sum_x \alpha_x\lvert x\rangle\lvert 0\rangle \mapsto \sum_x \alpha_x\lvert x\rangle\lvert H(x)\rangle\). Probar la seguridad en el QROM (y no solo en el ROM clásico) es indispensable porque las técnicas clásicas de reducción ---en particular el rebobinado y el \emph{forking}--- no se trasladan sin más al caso cuántico: medir una superposición la colapsa, de modo que no se puede "rebobinar" un adversario cuántico arbitrariamente. En el juego considerado, las consultas de firma son clásicas; permitirlas en superposición define otro modelo. Los trabajos \cite{KLS18,B+23} tratan la dificultad del oráculo cuántico; sección 6.4 distingue los resultados originales de sus correcciones posteriores.
 
 \section{Fundamentos y límites de la reducción de seguridad}\label{fundamentos-y-luxedmites-de-la-reducciuxf3n-de-seguridad}
 
 \subsection{Correspondencia entre esquema, resultado citado e implementación}\label{correspondencia-entre-esquema-resultado-citado-e-implementaciuxf3n}
 
-Marco de seguridad 6.1. La revisión R1 identifica la ruta concreta de NEXUS y delimita los resultados que la sustentan. El código observado usa fips204 0.4.6, fijado por Cargo.lock; los nombres históricos Dilithium2/3/5 seleccionan ML-DSA-44/65/87. La evidencia conserva fuentes y hashes en R1-correspondencia/. El alcance es la correspondencia funcional y documental; no se ha verificado formalmente el binario.
+Marco de seguridad 6.1. La revisión del perfil identifica la ruta concreta de NEXUS y delimita los resultados que la sustentan. El código observado usa \texttt{fips204} 0.4.6, fijado por \texttt{Cargo.lock}; los nombres históricos Dilithium2/3/5 seleccionan ML-DSA-44/65/87. La evidencia conserva fuentes y hashes en los registros de correspondencia del repositorio. El alcance es la correspondencia funcional y documental; no se ha verificado formalmente el binario.
 
 Perfil observado. El envoltorio invoca keygen\_from\_seed para reconstruir claves. En cambio, sign\_bytes llama a try\_sign con contexto vacío: el método utiliza OsRng para obtener 32 bytes por firma y los combina con la clave y el representante del mensaje. Por tanto, la generación reproducible de claves coexiste con firma ML-DSA pura, hedged y de contexto vacío. La verificación usa el mismo contexto. La ruta sign\_hash firma sus bytes como mensaje puro; su nombre no la convierte en HashML-DSA.
 
 La inspección de la biblioteca identifica expansión SHAKE, dominio de parámetros en KeyGen, claves públicas comprimidas, pistas y reto codificado. Tres pruebas funcionales, una por nivel, cotejan generación y firmas entre envoltorio y backend, aceptación de firmas deterministas válidas y rechazo al cambiar mensaje, contexto o modo prehash. Estos ensayos forman parte de la suite de 197 pruebas. Al compartir biblioteca, estos casos no son ensayos independientes de conformidad ni demuestran inforjabilidad.
 
-Diferencias de especificación. FIPS 204, algoritmos 2, 6--8 y apéndice D, distingue firma pura/prehash, aleatoriedad hedged y separación de dominios. La variante final también modifica longitudes y detalles respecto de Dilithium v3.1 {[}NIST24{]}. El análisis de un esquema con \(\mathbf A\) y máscaras uniformes debe justificar el reemplazo por expansión desde semilla y sus codificaciones. Además, las claves derivadas por Sentinel requieren una hipótesis sobre su generación; las garantías del esquema no certifican la fuente ni la KDF.
+Diferencias de especificación. FIPS 204, algoritmos 2, 6--8 y apéndice D, distingue firma pura/prehash, aleatoriedad hedged y separación de dominios. La variante final también modifica longitudes y detalles respecto de Dilithium v3.1 \cite{NIST24}. El análisis de un esquema con \(\mathbf A\) y máscaras uniformes debe justificar el reemplazo por expansión desde semilla y sus codificaciones. Además, las claves derivadas por Sentinel requieren una hipótesis sobre su generación; las garantías del esquema no certifican la fuente ni la KDF.
 
-Reducción corregida CMA\ensuremath{\rightarrow}NMA. Barbosa et al. {[}B+23, Teorema 2{]} dan, para su transformada FSwA en QROM, una pérdida que depende de consultas clásicas de firma \(q_S\), consultas cuánticas al hash \(q_H\), rechazo \(p\), concentración del compromiso \(\epsilon\), error del simulador \(\zeta_{\mathrm{zk}}\) y evento excepcional \(\delta\):
+Reducción corregida CMA\ensuremath{\rightarrow}NMA. Barbosa et al. \cite[Teorema 2]{B+23} dan, para su transformada FSwA en QROM, una pérdida que depende de consultas clásicas de firma \(q_S\), consultas cuánticas al hash \(q_H\), rechazo \(p\), concentración del compromiso \(\epsilon\), error del simulador \(\zeta_{\mathrm{zk}}\) y evento excepcional \(\delta\):
 
 \[
 \begin{aligned}
@@ -190,17 +190,17 @@ L_Q&=\frac{2q_S\sqrt{\epsilon}}{1-p}
 \end{aligned}
 \]
 
-Sobre el evento favorable, el rechazo debe estar acotado por \(p<1\) y la concentración media por \(\epsilon\); el complemento tiene probabilidad a lo sumo \(\delta\). El tiempo incluye \(q_S\) simulaciones. El Teorema 4 mecaniza EF-CMA en ROM para un esquema con compresión pública, matriz y máscaras muestreadas directamente y bucle no acotado {[}B+23, sección 6{]}. No es una prueba mecanizada QROM de ML-DSA final.
+Sobre el evento favorable, el rechazo debe estar acotado por \(p<1\) y la concentración media por \(\epsilon\); el complemento tiene probabilidad a lo sumo \(\delta\). El tiempo incluye \(q_S\) simulaciones. El Teorema 4 mecaniza EF-CMA en ROM para un esquema con compresión pública, matriz y máscaras muestreadas directamente y bucle no acotado \cite[sección 6]{B+23}. No es una prueba mecanizada QROM de ML-DSA final.
 
-Uso de las cifras de la literatura. Se reproduce aritméticamente la fila QROM NIST3 de {[}B+23, sección 7, Figura 8{]}: \(q_S=2^{64}\), \(q_H=2^{192}\), \(p=103/128\), \(\epsilon=2^{-1180}\), \(\delta=2^{-362}\) y simulador perfecto. Se obtiene \(\log_2 L_Q\approx-361{,}64\), compatible con su cota \(2^{-360}\). La elección de \(p\) usa la heurística del artículo; el cálculo no prueba esas hipótesis para NEXUS. El sumando \(2^{-254}\) de {[}DIL21, sección 6.2, ec. (6), nota 5{]} se conserva como antecedente de la prueba original, sin adoptarlo como pérdida del prototipo.
+Uso de las cifras de la literatura. Se reproduce aritméticamente la fila QROM NIST3 de \cite[sección 7, Figura 8]{B+23}: \(q_S=2^{64}\), \(q_H=2^{192}\), \(p=103/128\), \(\epsilon=2^{-1180}\), \(\delta=2^{-362}\) y simulador perfecto. Se obtiene \(\log_2 L_Q\approx-361{,}64\), compatible con su cota \(2^{-360}\). La elección de \(p\) usa la heurística del artículo; el cálculo no prueba esas hipótesis para NEXUS. El sumando \(2^{-254}\) de \cite[sección 6.2, ec. (6), nota 5]{DIL21} se conserva como antecedente de la prueba original, sin adoptarlo como pérdida del prototipo.
 
-Actualización de la literatura. Fallahpour, Fehr y Huang {[}FFH26, Teorema 1 y Corolario 1{]} mejoran la reducción UF-CMA\ensuremath{\rightarrow}UF-NMA en QROM con consultas clásicas de firma, simulación de transcripciones aceptantes y eventos de rechazo y concentración. Se examinó la copia CWI de 2025, preservada con hash; la ficha ePrint registra revisiones posteriores. Esta mejora no elimina SelfTargetMSIS ni demuestra la correspondencia de semillas, firma hedged, codificaciones o sUF del ejecutable. La cuenta de {[}B+23{]} se conserva identificada como reproducción de aquella versión.
+Actualización de la literatura. Fallahpour, Fehr y Huang \cite[Teorema 1 y Corolario 1]{FFH26} mejoran la reducción UF-CMA\ensuremath{\rightarrow}UF-NMA en QROM con consultas clásicas de firma, simulación de transcripciones aceptantes y eventos de rechazo y concentración. Se examinó la copia CWI de 2025, preservada con hash; la ficha ePrint registra revisiones posteriores. Esta mejora no elimina SelfTargetMSIS ni demuestra la correspondencia de semillas, firma hedged, codificaciones o sUF del ejecutable. La cuenta de \cite{B+23} se conserva identificada como reproducción de aquella versión.
 
-Composición de transacciones. La ruta serializa el contenido con \texttt{bincode}, calcula SHA3-256 y firma sus 32 bytes mediante ML-DSA puro con contexto vacío; no invoca HashML-DSA. La autenticidad del contenido requiere también resistencia a colisiones del hash externo y codificación inequívoca. FIPS 204 sección 5.4 trata el hash de aplicación y HashML-DSA: para mantener la fuerza del perfil exige fuerza clásica de colisión y segunda preimagen de al menos su parámetro de seguridad. El digest SHA3-256 externo no permite trasladar automáticamente la fuerza de ML-DSA-65/87 a la transacción {[}NIST24, sección 5.4{]}. Es un límite de composición, sin demostrar un ataque ni incumplimiento de la operación ML-DSA pura.
+Composición de transacciones. La ruta serializa el contenido con \texttt{bincode}, calcula SHA3-256 y firma sus 32 bytes mediante ML-DSA puro con contexto vacío; no invoca HashML-DSA. La autenticidad del contenido requiere también resistencia a colisiones del hash externo y codificación inequívoca. FIPS 204 sección 5.4 trata el hash de aplicación y HashML-DSA: para mantener la fuerza del perfil exige fuerza clásica de colisión y segunda preimagen de al menos su parámetro de seguridad. El digest SHA3-256 externo no permite trasladar automáticamente la fuerza de ML-DSA-65/87 a la transacción \cite[sección 5.4]{NIST24}. Es un límite de composición, sin demostrar un ataque ni incumplimiento de la operación ML-DSA pura.
 
 Terminación del backend. El contador de máscaras de 16 bits de \texttt{fips204} 0.4.6 puede desbordarse tras un número extremo de rechazos. El contraste local identifica el recorrido aritmético, sin ejecutar una explotación ni demostrar su probabilidad. La obligación R1-D de robustez y tratamiento del error permanece abierta; las pruebas de ida y vuelta no prueban terminación en todas las ejecuciones.
 
-Extracción e inforjabilidad fuerte. La cota EF-CMA anterior no establece por sí sola sUF-CMA. La rama MSIS de {[}DIL21, sección 6.2.2{]} trata el caso adicional con condiciones sobre reto, pistas y redondeo. Una firma válida de la clave real tampoco es automáticamente una solución para una instancia uniforme de SelfTargetMSIS: hacen falta los cambios de juego y la simulación de consultas.
+Extracción e inforjabilidad fuerte. La cota EF-CMA anterior no establece por sí sola sUF-CMA. La rama MSIS de \cite[sección 6.2.2]{DIL21} trata el caso adicional con condiciones sobre reto, pistas y redondeo. Una firma válida de la clave real tampoco es automáticamente una solución para una instancia uniforme de SelfTargetMSIS: hacen falta los cambios de juego y la simulación de consultas.
 
 Lema 6.1 (diferencia de preimágenes cortas). Sean \(\mathbf x,\mathbf x'\) distintos como elementos de \(R_q^r\), con representantes enteros de norma infinito a lo sumo \(L\), y \(\mathbf B\mathbf x=\mathbf B\mathbf x'\). La diferencia de sus representantes es no nula módulo \(q\), satisface \(\mathbf B(\mathbf x-\mathbf x')=\mathbf0\) y tiene norma a lo sumo \(2L\).
 
@@ -208,13 +208,13 @@ Lema 6.1 (diferencia de preimágenes cortas). Sean \(\mathbf x,\mathbf x'\) dist
 
 Dos firmas del mismo mensaje pueden tener compromisos y retos distintos; no satisfacen automáticamente esa hipótesis.
 
-Contraste de SelfTargetMSIS. El Teorema 2 de {[}JMW24{]} exige, además de la congruencia del módulo, \(2\gamma\eta'n(m'+k')<\lfloor q/32\rfloor\). Sus pérdidas dependen de \(Q\), \(nq^{-k'}\), el tamaño del espacio de retos y un parámetro de aproximación; no son una equivalencia sin pérdida. En su traducción de la sección 4 se toma \(\gamma=\zeta=\max\{\gamma_1-\beta,2\gamma_2+1+2^{d-1}\tau\}\) y \(m'+k'=k+\ell+1\).
+Contraste de SelfTargetMSIS. El Teorema 2 de \cite{JMW24} exige, además de la congruencia del módulo, \(2\gamma\eta'n(m'+k')<\lfloor q/32\rfloor\). Sus pérdidas dependen de \(Q\), \(nq^{-k'}\), el tamaño del espacio de retos y un parámetro de aproximación; no son una equivalencia sin pérdida. En su traducción de la sección 4 se toma \(\gamma=\zeta=\max\{\gamma_1-\beta,2\gamma_2+1+2^{d-1}\tau\}\) y \(m'+k'=k+\ell+1\).
 
 Con las constantes del backend, \(\zeta\) vale 350209, 724481 y 769537. Aun tomando el menor entero auxiliar positivo \(\eta'=1\), los lados izquierdos son 1.613.763.072, 4.451.211.264 y 6.304.047.104; el derecho es 261.888 en los tres niveles. La condición falla. Este cálculo descarta esa aplicación directa del teorema; no constituye un ataque ni una imposibilidad de otra reducción. R1 no elimina el supuesto SelfTargetMSIS para estos parámetros.
 
 \subsection{Reducciones de peor caso a caso promedio}\label{reducciones-de-peor-caso-a-caso-promedio}
 
-Resultado citado 6.2, con localizadores precisos. En la versión conservada de {[}LS15{]}, el Teorema 3.6 reduce clásicamente Mod-GIVP, formulado con el parámetro de suavizado, a M-SIS. Exige relaciones asintóticas entre módulo, norma, dimensión y aproximación. El Teorema 4.7 incorpora la reducción cuántica a M-SLWE y un paso búsqueda\ensuremath{\rightarrow}decisión sujeto a condiciones adicionales. El Teorema 4.8 cambia módulo y ruido; no es por sí solo otra reducción cuántica desde Mod-SIVP.
+Resultado citado 6.2, con localizadores precisos. En la versión conservada de \cite{LS15}, el Teorema 3.6 reduce clásicamente Mod-GIVP, formulado con el parámetro de suavizado, a M-SIS. Exige relaciones asintóticas entre módulo, norma, dimensión y aproximación. El Teorema 4.7 incorpora la reducción cuántica a M-SLWE y un paso búsqueda\ensuremath{\rightarrow}decisión sujeto a condiciones adicionales. El Teorema 4.8 cambia módulo y ruido; no es por sí solo otra reducción cuántica desde Mod-SIVP.
 
 La relación con SIVP utiliza los resultados auxiliares del artículo. El esquema de dirección de dureza es:
 
@@ -230,17 +230,17 @@ La relación con SIVP utiliza los resultados auxiliares del artículo. El esquem
 
 Resolver el problema derecho permitiría resolver el izquierdo bajo las condiciones de la reducción. Esta notación no sustituye sus pasos intermedios.
 
-La distribución decisional de {[}LS15, Definición 4.6{]} usa secreto uniforme y una familia de errores gaussianos; sección 6.2.3 describe secretos y errores uniformes pequeños. Equipararlas necesita transformaciones adicionales y pérdidas. Tampoco se reemplaza una condición asintótica \(\omega(\cdot)\) por una constante elegida sin justificación. Se cita el fundamento de la familia y se mantiene sin instanciar un factor concreto de aproximación para NEXUS.
+La distribución decisional de \cite[Definición 4.6]{LS15} usa secreto uniforme y una familia de errores gaussianos; sección 6.2.3 describe secretos y errores uniformes pequeños. Equipararlas necesita transformaciones adicionales y pérdidas. Tampoco se reemplaza una condición asintótica \(\omega(\cdot)\) por una constante elegida sin justificación. Se cita el fundamento de la familia y se mantiene sin instanciar un factor concreto de aproximación para NEXUS.
 
 \subsection{Resistencia cuántica y alcance del argumento de Shor}\label{resistencia-cuuxe1ntica-y-alcance-del-argumento-de-shor}
 
-Shor {[}Sho97{]} proporciona algoritmos eficientes de factorización y logaritmo discreto. Los supuestos reticulares de este capítulo no quedan resueltos por aplicar directamente esos algoritmos. Esto no demuestra que no pueda existir otro ataque cuántico eficiente: la resistencia postcuántica se formula bajo supuestos de dureza y el análisis criptográfico disponible.
+Shor \cite{Sho97} proporciona algoritmos eficientes de factorización y logaritmo discreto. Los supuestos reticulares de este capítulo no quedan resueltos por aplicar directamente esos algoritmos. Esto no demuestra que no pueda existir otro ataque cuántico eficiente: la resistencia postcuántica se formula bajo supuestos de dureza y el análisis criptográfico disponible.
 
-El problema del subgrupo oculto diédrico y los algoritmos de Kuperberg {[}Kup05{]} forman parte del contexto de investigación. No se usan aquí para demostrar una imposibilidad de reducción ni una cota inferior de complejidad para MLWE o ML-DSA.
+El problema del subgrupo oculto diédrico y los algoritmos de Kuperberg \cite{Kup05} forman parte del contexto de investigación. No se usan aquí para demostrar una imposibilidad de reducción ni una cota inferior de complejidad para MLWE o ML-DSA.
 
-Resultado cuántico reciente sobre Module-LWE. El 30 de noviembre de 2026 se publicaron cuatro artículos sobre retículos con una formalización en Lean 4 {[}Ant-Lat26{]}. El principal describe un programa cuántico que resuelve la versión de búsqueda de Module-LWE en tiempo cuasi-polinómico para cada rango fijo, grados del anillo grandes, módulos por encima de una cota polinómica y casi todas las matrices cuadradas. El propio repositorio declara que los resultados son asintóticos y que los algoritmos no son prácticos para los parámetros de ML-KEM y ML-DSA. Esta tesis no evalúa la corrección de ese resultado, que a la fecha de esta redacción no tiene revisión por pares. Su existencia confirma la advertencia anterior: la resistencia de MLWE frente a adversarios cuánticos es un supuesto, y una mejora asintótica puede aparecer sin afectar a los parámetros desplegados. Valorar su efecto sobre los niveles de ML-DSA corresponde al criptoanálisis especializado.
+Resultado cuántico reciente sobre Module-LWE. El 30 de noviembre de 2026 se publicaron cuatro artículos sobre retículos con una formalización en Lean 4 \cite{Ant-Lat26}. El principal describe un programa cuántico que resuelve la versión de búsqueda de Module-LWE en tiempo cuasi-polinómico para cada rango fijo, grados del anillo grandes, módulos por encima de una cota polinómica y casi todas las matrices cuadradas. El propio repositorio declara que los resultados son asintóticos y que los algoritmos no son prácticos para los parámetros de ML-KEM y ML-DSA. Esta tesis no evalúa la corrección de ese resultado, que a la fecha de esta redacción no tiene revisión por pares. Su existencia confirma la advertencia anterior: la resistencia de MLWE frente a adversarios cuánticos es un supuesto, y una mejora asintótica puede aparecer sin afectar a los parámetros desplegados. Valorar su efecto sobre los niveles de ML-DSA corresponde al criptoanálisis especializado.
 
-Las estimaciones \emph{core-SVP} modelan costos de ataques mediante reducción de bases y tamizado {[}DIL21, sección 6.3 y apéndice C; Laa15; BDGL16{]}. Dependen del modelo de tiempo y memoria y del ataque considerado. Comparar exponentes como \(0.265/0.292\) no establece una razón universal entre seguridad clásica y cuántica del esquema. Tampoco se obtiene una cota demostrada de ML-DSA dividiendo por dos una categoría NIST.
+Las estimaciones \emph{core-SVP} modelan costos de ataques mediante reducción de bases y tamizado \cite[sección 6.3 y apéndice C]{DIL21}, \cite{Laa15,BDGL16}. Dependen del modelo de tiempo y memoria y del ataque considerado. Comparar exponentes como \(0.265/0.292\) no establece una razón universal entre seguridad clásica y cuántica del esquema. Tampoco se obtiene una cota demostrada de ML-DSA dividiendo por dos una categoría NIST.
 
 Para NEXUS se distinguen: (i) los conjuntos de parámetros normalizados en FIPS 204; (ii) los supuestos y reducciones que sustentan el diseño; y (iii) las estimaciones de ataques, que deben citar su versión y modelo. Ninguno de esos niveles constituye por sí solo una prueba de seguridad de todo el sistema de aplicación.
 
@@ -251,7 +251,7 @@ Para NEXUS se distinguen: (i) los conjuntos de parámetros normalizados en FIPS 
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
-\caption{Fundamentos y límites de la reducción de seguridad.}\tabularnewline
+\caption{Síntesis de garantías de seguridad y obligaciones de correspondencia.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Nivel de afirmación
@@ -283,13 +283,13 @@ Seguridad del sistema & Firma, autorización, épocas, estado, consenso y prueba
 \end{longtable}
 }
 
-R1 entrega un mapa comprobable de correspondencias y diferencias, cálculos reproducibles y localizadores de fuentes. El Objetivo 4.1 conserva la revisión matemática externa. Una garantía concreta del código requeriría completar los cambios de distribución y las codificaciones, justificar la fuente/KDF y el perfil hedged, y tratar sUF-CMA y la terminación del bucle. El cierre documental acota el resultado defendido; no equivale a haber construido esas reducciones.
+Esta revisión entrega un mapa comprobable de correspondencias y diferencias, cálculos reproducibles y localizadores de fuentes, manteniendo pendiente la revisión matemática externa. Una garantía concreta del código requeriría completar los cambios de distribución y las codificaciones, justificar la fuente y KDF junto con el perfil \emph{hedged}, y tratar sUF-CMA y la terminación del bucle. El cierre documental acota el resultado defendido y no equivale a haber construido esas reducciones.
 
 \section{Análisis de complejidad computacional}\label{anuxe1lisis-de-complejidad-computacional}
 
 \subsection{La NTT como operación dominante}\label{la-ntt-como-operaciuxf3n-dominante}
 
-La operación costosa en \(R_q\) es la multiplicación de polinomios. Mediante la NTT ---una Transformada de Fourier sobre \(\mathbb{Z}_q\), posible porque \(q\equiv 1\pmod{2n}\) (sección 6.2.2)--- un polinomio se lleva al "dominio NTT" en \(O(n\log n)\) operaciones; en ese dominio la multiplicación es puntual (\(O(n)\)), y la transformada inversa cuesta de nuevo \(O(n\log n)\). Así, una multiplicación en \(R_q\) cuesta
+La operación costosa en \(R_q\) es la multiplicación de polinomios. Mediante la NTT (una Transformada de Fourier sobre \(\mathbb{Z}_q\), posible porque \(q\equiv 1\pmod{2n}\), sección 6.2.2), un polinomio se lleva al «dominio NTT» en \(O(n\log n)\) operaciones; en ese dominio la multiplicación es puntual (\(O(n)\)), y la transformada inversa cuesta de nuevo \(O(n\log n)\). Así, una multiplicación en \(R_q\) cuesta
 
 \[
 T_{\text{mult}}(n) = O(n\log n)\ \text{operaciones en }\mathbb{Z}_q,
@@ -323,7 +323,7 @@ Para \(\mathsf{Sign}\) resta modelar el número de iteraciones. Bajo el supuesto
 
 El código expande máscaras desde una semilla y un contador; la independencia ideal no se deduce de observar ese bucle. Para una familia de parámetros, la conclusión \(\mathbb E[N]=O(1)\) requiere además una cota inferior uniforme positiva para \(p_{\mathrm{acc}}\). Bajo ese supuesto, el costo esperado por firma mantiene el orden \(O(k\ell\,n\log n)\).
 
-Actualización de la fuente. La hoja NIST de actualizaciones potenciales del 31 de julio de 2026 corrige las estimaciones de repeticiones de FIPS 204 a 4,36 / 5,14 / 3,91: incorpora el rechazo de la línea 28 del algoritmo 7. También propone 821 como mínimo del límite admisible del bucle del apéndice C {[}NIST24-E26{]}. Son correcciones potenciales declaradas por NIST y estimaciones de referencia, no frecuencias medidas por NEXUS. El backend inspeccionado emplea un contador de 16 bits y un bucle sin límite explícito de intentos; estas pruebas no verifican su comportamiento en el caso extremo de agotamiento.
+Actualización de la fuente. La hoja NIST de actualizaciones potenciales del 31 de julio de 2026 corrige las estimaciones de repeticiones de FIPS 204 a 4,36 / 5,14 / 3,91: incorpora el rechazo de la línea 28 del algoritmo 7. También propone 821 como mínimo del límite admisible del bucle del apéndice C \cite{NIST24-E26}. Son correcciones potenciales declaradas por NIST y estimaciones de referencia, no frecuencias medidas por NEXUS. El backend inspeccionado emplea un contador de 16 bits y un bucle sin límite explícito de intentos; estas pruebas no verifican su comportamiento en el caso extremo de agotamiento.
 
 Cota más fina (implementación optimizada). Manteniendo \(\mathbf{A}\) y los vectores en el dominio NTT, las \(k\ell\) multiplicaciones puntuales cuestan \(O(k\ell\,n)\) y las transformadas se incurren solo \(O(k+\ell)\) veces, dando
 
@@ -407,7 +407,7 @@ El análisis cuantificado completo del \emph{overhead} y de su amortización por
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2778}}@{}}
-\caption{Análisis de complejidad computacional.}\tabularnewline
+\caption{Comparación entre esquemas clásicos y ML-DSA-65 (Dilithium3).}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Característica
@@ -456,7 +456,7 @@ Los resultados históricos se reportan sobre dos perfiles de hardware. Permiten 
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
   >{\centering\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3571}}@{}}
-\caption{Validación empírica complementaria.}\tabularnewline
+\caption{Perfiles de hardware utilizados en las mediciones empíricas.}\tabularnewline
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Perfil
@@ -504,13 +504,13 @@ Métricas e hipótesis a contrastar.
   Escalado del verificador STARK frente al tamaño de la traza probada (sección 6.6.3), insumo del argumento de amortización dual-chain (sección 6.5.3, Cap. 3).
 \end{itemize}
 
-Las tablas H1/H2 conservan las corridas documentadas en julio y agosto de 2026. El inventario del 22 de septiembre recuperó resultados Criterion con medianas distintas en las nueve cifras ML-DSA de H2: por ejemplo, 77,170 µs de verificación ML-DSA-65 frente a 77,6 µs publicados. Esa diferencia no procede del redondeo. Los archivos se preservan como evidencia local, sin asignarlos a la misma corrida ni presentarlos como una nueva réplica; el mtime no acredita su identidad. La revisión del 12 de octubre concilia las estadísticas y fuentes de R4 y su complemento con 451 comprobaciones sin discrepancias. Sigue pendiente reconstruir las fuentes y la identidad exacta de las corridas H1/H2. Las cifras STARK de diseño conservadas en el Cap. 3 pertenecen a una serie anterior; para comparar perfiles se usa la serie identificada en esta sección.
+Las tablas H1 y H2 conservan las corridas históricas documentadas en julio y agosto de 2026. En la auditoría posterior de registros locales se encontraron cachés Criterion con medianas ligeramente distintas para H2 (por ejemplo, 77,170 µs de verificación en ML-DSA-65 frente a 77,6 µs publicados), por lo que esas cachés se preservan por separado sin mezclarlas como una réplica idéntica. La serie de validación controlada y su complemento (secciones 6.6.4 y 6.6.6) pasan 451 comprobaciones de consistencia de fuentes y estadísticas sin discrepancias, mientras reconstruir los metadatos faltantes de H1 y H2 permanece pendiente. Las cifras STARK resumidas en el Capítulo 3 pertenecen a una corrida anterior y se mantienen separadas de la serie controlada.
 
 \subsection{ML-DSA / Dilithium en ambos perfiles}\label{ml-dsa-dilithium-en-ambos-perfiles}
 
 {\small
 \begin{longtable}[]{@{}lrrr@{}}
-\caption{Tiempos medidos de ML-DSA / Dilithium (perfil H1, medianas; corrida del 2026-07-31 con rustc 1.97.1 --- la publicada en el README del repositorio \protect\texttt{nexus}).}\tabularnewline
+\caption{Tiempos medidos de ML-DSA / Dilithium (perfil H1, medianas; corrida del 31 de julio de 2026 con \texttt{rustc} 1.97.1).}\tabularnewline
 \toprule\noalign{}
 Operación & Dilithium2 & Dilithium3 & Dilithium5 \\
 \midrule\noalign{}
@@ -790,9 +790,9 @@ La validación realizada tiene fronteras claras que conviene resumir en cuatro g
 
 En segundo lugar, respecto al verificador STARK del prototipo, la auditoría reveló que la primera ruta heredada admitía atajos de aceptación y alias en la codificación de raíces. La ruta activa actual exige el certificado vinculado con raíz Merkle compartida, ambos recorridos FRI, lectura canónica estricta y contexto suministrado por \texttt{ActiveChain}, rechazando lotes cuyas raíces SHA3 generales caen fuera del dominio escalar. Sin embargo, el AIR implementado sigue siendo una recurrencia ilustrativa que no verifica firmas ML-DSA ni oculta el testigo (una prueba automatizada muestra que el testigo puede recuperarse por interpolación, por lo que no se acredita conocimiento cero).
 
-En tercer lugar, respecto al presupuesto de seguridad y las pruebas de software, la cifra heurística de 100 bits no se acredita para el ejecutable, y los resultados clásicos en ROM no se trasladan automáticamente a QROM {[}BGK+23; BT24{]}. Las pruebas automatizadas en Rust (197 pruebas globales de referencia más las pruebas aisladas del verificador vinculado e integración con \texttt{ActiveChain}) verifican comportamiento de componentes concretos, no seguridad general de una red operativa. Por último, la elección de ML-DSA mantiene la fricción de diseño con la aritmetización en STARK comentada en la sección 3.5.1.
+En tercer lugar, respecto al presupuesto de seguridad y las pruebas de software, la cifra heurística de 100 bits no se acredita para el ejecutable, y los resultados clásicos en ROM no se trasladan automáticamente a QROM \cite{BGK+23,BT24}. Las pruebas automatizadas en Rust (197 pruebas globales de referencia más las pruebas aisladas del verificador vinculado e integración con \texttt{ActiveChain}) verifican comportamiento de componentes concretos, no seguridad general de una red operativa. Por último, la elección de ML-DSA mantiene la fricción de diseño con la aritmetización en STARK comentada en la sección 3.5.1.
 
-El desarrollo técnico extendido de esta auditoría —incluidos los parámetros efectivos del verificador STARK, el contraejemplo a la premisa de proximidad, el verificador vinculado con raíz compartida, el análisis de Merkle y Fiat--Shamir y la cota conservadora formalizada en Lean 4— se presenta de forma íntegra en el Anexo B.
+El desarrollo técnico extendido de esta auditoría (incluidos los parámetros efectivos del verificador STARK, el contraejemplo a la premisa de proximidad, el verificador vinculado con raíz compartida, el análisis de Merkle y Fiat--Shamir y la cota conservadora formalizada en Lean 4) se presenta de forma íntegra en el Anexo B.
 
 \section{Cierre del capítulo}\label{cap6-conclusiones}
 

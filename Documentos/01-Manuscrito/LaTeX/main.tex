@@ -1,6 +1,8 @@
 \documentclass[12pt,letterpaper,oneside]{report}
 
-% Compilar con XeLaTeX:
+% Compilar con XeLaTeX + BibTeX:
+%   xelatex -interaction=nonstopmode main.tex
+%   bibtex main
 %   xelatex -interaction=nonstopmode main.tex
 %   xelatex -interaction=nonstopmode main.tex
 
@@ -25,6 +27,7 @@
 \usepackage{caption}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
+\usepackage{cite}
 \usepackage{xurl}
 \usepackage[hidelinks,breaklinks=true]{hyperref}
 
@@ -34,8 +37,11 @@
   \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
 \providecommand{\passthrough}[1]{#1}
 
-% Configuración de anexos en español
-\addto\captionsspanish{\renewcommand{\appendixname}{Anexo}}
+% Configuración de anexos y bibliografía en español
+\addto\captionsspanish{%
+  \renewcommand{\appendixname}{Anexo}%
+  \renewcommand{\bibname}{Bibliografía}%
+}
 
 % Configuración de tablas y figuras sobrias (sin negrillas en el cuerpo)
 \setlength{\LTcapwidth}{\textwidth}
@@ -66,16 +72,6 @@
 \setlength{\parskip}{4pt}
 \sloppy
 \emergencystretch=3em
-
-% Entorno con sangría francesa para la bibliografía
-\newenvironment{groupbib}{%
-  \begingroup
-  \setlength{\parindent}{0pt}
-  \setlength{\parskip}{6pt}
-  \everypar{\hangindent=1.0cm\hangafter=1}
-}{%
-  \endgroup
-}
 
 \begin{document}
 
@@ -144,10 +140,13 @@
 \input{capitulos/cap7.tex}
 
 % ============================================================================
-% BIBLIOGRAFÍA
+% BIBLIOGRAFÍA (BibTeX - estilo IEEE; cambiar a alpha o apalike si se requiere)
 % ============================================================================
 \clearpage
-\input{capitulos/bibliografia.tex}
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliografía}
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
 
 % ============================================================================
 % ANEXOS
@@ -158,13 +157,9 @@
 \input{capitulos/anexo_auditoria_stark.tex}
 
 % ============================================================================
-% DECLARACIÓN DE USO DE HERRAMIENTAS DE IA (OPCIONAL - REDACCIÓN DEL AUTOR)
-% Descomente e incluya su propia declaración si decide incorporarla.
+% DECLARACIÓN DE USO DE HERRAMIENTAS DE IA
 % ============================================================================
-% \clearpage
-% \chapter*{Declaración sobre el uso de herramientas de inteligencia artificial}
-% \addcontentsline{toc}{chapter}{Declaración sobre el uso de herramientas de inteligencia artificial}
-% % Redactar aquí con palabras propias el alcance del apoyo de herramientas
-% % (código, experimentos, verificación de pruebas) y las contribuciones originales.
+\clearpage
+\input{capitulos/declaracion_ia.tex}
 
 \end{document}

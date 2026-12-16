@@ -6,17 +6,20 @@ Esta carpeta contiene la edición en formato académico LaTeX del manuscrito (pa
 
 - `main.tex`: documento maestro, portada institucional, índices y orden de capítulos.
 - `main.pdf`: PDF compilado desde `main.tex`.
+- `referencias.bib`: base de datos BibTeX con las 59 referencias citadas (estilo `IEEEtran`).
 - `capitulos/frontmatter.tex`: Resumen, Abstract y Alcance.
 - `capitulos/cap1.tex` a `capitulos/cap7.tex`: los siete capítulos principales.
-- `capitulos/bibliografia.tex`: bibliografía consolidada.
 - `capitulos/anexo_glosario.tex`: Anexo A (glosario de términos y guía de notación).
 - `capitulos/anexo_auditoria_stark.tex`: Anexo B (auditoría formal extendida del verificador AIR/FRI y demostraciones en Lean).
+- `capitulos/declaracion_ia.tex`: declaración de uso de herramientas de inteligencia artificial conforme a las orientaciones de la Universidad del Rosario.
 
 ## Compilación
 
-Compilar desde esta carpeta con `XeLaTeX` (dos pasadas para actualizar índices y referencias):
+Compilar desde esta carpeta con `XeLaTeX` y `BibTeX`:
 
 ```powershell
+xelatex main.tex
+bibtex main
 xelatex main.tex
 xelatex main.tex
 ```

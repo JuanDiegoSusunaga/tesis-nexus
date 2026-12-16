@@ -175,7 +175,7 @@ Tiempo de verificación
 \end{longtable}
 }
 
-Las hojas de ruta poscuánticas de Ethereum y Solana ilustran el mismo interés por combinar firmas resistentes a ataques cuánticos con agregación mediante pruebas {[}EthRoadmap26, Solana-QR26{]}, aunque sus diseños son referencias de contexto y no sustituyen la evaluación propia del prototipo.
+Las hojas de ruta poscuánticas de Ethereum y Solana ilustran el mismo interés por combinar firmas resistentes a ataques cuánticos con agregación mediante pruebas \cite{EthRoadmap26,Solana-QR26}, aunque sus diseños son referencias de contexto y no sustituyen la evaluación propia del prototipo.
 
 \subsection{Compromiso entre ML-DSA y pruebas STARK}\label{cap3-compromiso-mldsa-stark}
 
@@ -189,13 +189,13 @@ Cuando un sistema necesita rotar claves periódicamente o migrar de algoritmo (C
 \text{Cuenta} = (\text{id\_estable},\ \text{política\_de\_verificación},\ \text{época}).
 \]
 
-En esta estructura, \texttt{id\_estable} identifica permanentemente la cuenta, \texttt{política\_de\_verificación} indica el esquema de firma y la clave pública vigentes, y \texttt{época} registra la versión activa de la clave. Al rotar o migrar de algoritmo solo cambian la política y la época, sin alterar la identidad. Un registro de claves asociado permite además mantener claves clásicas y poscuánticas durante un periodo de transición, en línea con las propuestas de abstracción de cuentas y agilidad criptográfica de Ethereum {[}Eth-PQ26{]}. En el prototipo actual, el registro local y el control de épocas están probados a nivel de componente, quedando pendiente su integración con el secuenciador y el anclaje en L1 (sección 5.8).
+En esta estructura, \texttt{id\_estable} identifica permanentemente la cuenta, \texttt{política\_de\_verificación} indica el esquema de firma y la clave pública vigentes, y \texttt{época} registra la versión activa de la clave. Al rotar o migrar de algoritmo solo cambian la política y la época, sin alterar la identidad. Un registro de claves asociado permite además mantener claves clásicas y poscuánticas durante un periodo de transición, en línea con las propuestas de abstracción de cuentas y agilidad criptográfica de Ethereum \cite{Eth-PQ26}. En el prototipo actual, el registro local y el control de épocas están probados a nivel de componente, quedando pendiente su integración con el secuenciador y el anclaje en L1 (sección 5.8).
 
 \section{Disponibilidad de datos}\label{cap3-disponibilidad-datos}
 
-Para que cualquier participante pueda reconstruir o auditar el estado de L2, L1 debe asegurar que los datos de los lotes sean accesibles sin almacenarlos de forma permanente. Como modelo de referencia —no implementado en red en el prototipo—, el diseño se apoya en tres mecanismos complementarios: codificación de borrado (\emph{erasure coding}, como Reed--Solomon) para introducir redundancia real con umbral de recuperación, muestreo de disponibilidad entre pares (DAS) para que los nodos comprueben de forma remota que los fragmentos no han sido retenidos, y poda temporal de datos tipo \emph{blob} para impedir que las firmas poscuánticas se acumulen indefinidamente en L1.
+Para que cualquier participante pueda reconstruir o auditar el estado de L2, L1 debe asegurar que los datos de los lotes sean accesibles sin almacenarlos de forma permanente. Como modelo de referencia (no implementado en red en el prototipo), el diseño se apoya en tres mecanismos complementarios: codificación de borrado (\emph{erasure coding}, como Reed--Solomon) para introducir redundancia real con umbral de recuperación, muestreo de disponibilidad entre pares (DAS) para que los nodos comprueben de forma remota que los fragmentos no han sido retenidos, y poda temporal de datos tipo \emph{blob} para impedir que las firmas poscuánticas se acumulen indefinidamente en L1.
 
-Este planteamiento sigue el enfoque desplegado por Ethereum en diciembre de 2025 con Fusaka/PeerDAS, donde el muestreo entre pares reduce cerca de un 85 \% la descarga requerida por los validadores con bloques de datos temporales, y se complementa conceptualmente con técnicas de compresión de estado como las exploradas en Solana.
+Este planteamiento sigue el enfoque desplegado por Ethereum en diciembre de 2025 con Fusaka/PeerDAS \cite{Fusaka25}, donde el muestreo entre pares reduce cerca de un 85 \% la descarga requerida por los validadores con bloques de datos temporales, y se complementa conceptualmente con técnicas de compresión de estado como las exploradas en Solana.
 
 \section{Secuenciación e incentivos}\label{cap3-secuenciacion}
 
@@ -207,7 +207,7 @@ Desde el punto de vista económico, si para un participante \(i\) la recompensa 
 
 Para confirmar operaciones de forma consistente, la arquitectura adopta como requisito una finalidad determinista. El mecanismo de referencia (Finality Gadget) requiere un quórum ponderado de peso estrictamente mayor que \(2/3\) del total, con verificación de firmas y enlace de ascendencia. Bajo el supuesto estándar de que el peso bizantino es estrictamente menor que \(1/3\), dos quórums cualesquiera se intersecan en al menos un participante honesto; sin embargo, excluir confirmaciones incompatibles requiere además que los nodos honestos sigan las reglas de voto y bloqueo del protocolo completo.
 
-Como referencia externa de los tiempos alcanzables con quórums ponderados, Solana activó su protocolo Alpenglow en octubre de 2026 {[}Decrypt26{]}, reduciendo la finalidad a 100--150 ms en una o dos rondas según el porcentaje de participación en línea (\(\geq\) 80 \% o 60 \%), mientras Ethereum apunta a finalidad en pocos segundos dentro de Lean Consensus. En NEXUS la finalidad determinista queda especificada como requisito de diseño, con su despliegue operativo en red como trabajo futuro.
+Como referencia externa de los tiempos alcanzables con quórums ponderados, Solana activó su protocolo Alpenglow en octubre de 2026 \cite{Decrypt26}, reduciendo la finalidad a 100--150 ms en una o dos rondas según el porcentaje de participación en línea (\(\geq\) 80 \% o 60 \%), mientras Ethereum apunta a finalidad en pocos segundos dentro de Lean Consensus. En NEXUS la finalidad determinista queda especificada como requisito de diseño, con su despliegue operativo en red como trabajo futuro.
 
 \section{Síntesis y supuesto de consenso}\label{cap3-sintesis}
 
