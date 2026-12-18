@@ -1,6 +1,14 @@
 # Manuscrito NEXUS
 
-**Edición en LaTeX, 16 de diciembre de 2026:** la carpeta [LaTeX](LaTeX/README.md) contiene la edición en formato académico (`main.tex` y `main.pdf`), con el glosario y la auditoría extendida como Anexos A y B y la bibliografía en BibTeX. Los capítulos Markdown de `Capitulos/` y la edición del 3 de diciembre no cambian.
+**Edición vigente en LaTeX (18 de diciembre de 2026):**
+- **PDF listo para lectura:** [Tesis-NEXUS.pdf](Tesis-NEXUS.pdf) (copia exacta de [LaTeX/main.pdf](LaTeX/main.pdf); formato académico limpio sin negrillas en prosa ni recuadros, 58 páginas de cuerpo principal, BibTeX IEEE, Anexos A y B y declaración de uso de IA).
+- **Fuentes editables:** carpeta [LaTeX/](LaTeX/README.md) (`main.tex`, `referencias.bib`, `capitulos/`).
+- **Figuras vectoriales:** carpeta [Figuras/](Figuras/README.md).
+- **Respaldo histórico (3 de diciembre de 2026):** la edición anterior generada desde Markdown (`Tesis-NEXUS-completa.pdf`, `.docx`, `.md`, `plantilla-referencia.docx` y `Capitulos/`) se movió a [Respaldo-Markdown-2026-12-03/](Respaldo-Markdown-2026-12-03/) para no confundirla con la versión LaTeX vigente.
+
+---
+
+## Antecedentes históricos (edición anterior en Markdown, archivada en `Respaldo-Markdown-2026-12-03/`)
 
 **Fecha de portada, 3 de diciembre de 2026:** la portada pasa del 20/10/2026 al 03/12/2026, por indicación del autor antes de enviar la tesis al director. Solo cambia esa línea de `Capitulos/_tesis-frontmatter.md`. Se regeneran Markdown, Word (130 páginas) y PDF (115 páginas); la [revisión de exportación](../06-Evidencia-TG2/2026-12-03/revision-exportacion.json) conserva las 34 tablas con contenido idéntico, sin páginas vacías ni texto fuera de márgenes. El contenido no cambia.
 
@@ -21,11 +29,11 @@
 
 **Alcance:** sistemas en general que requieren firmas digitales, registros verificables y gestión de claves. El título, los resúmenes, el objetivo general y las conclusiones incorporan la aclaración expresa del autor. La arquitectura blockchain dual es el modelo de referencia de la tesis; cada dominio de aplicación requiere validar sus reglas propias.
 
-## Archivos de consulta
+## Archivos de consulta (respaldo histórico del 3 de diciembre)
 
-- [Word editable](Tesis-NEXUS-completa.docx): índice actualizado, ecuaciones nativas, 34 tablas y 3 figuras.
-- [PDF de lectura](Tesis-NEXUS-completa.pdf): índice con páginas y enlaces internos.
-- [Markdown ensamblado](Tesis-NEXUS-completa.md): contenido generado desde las fuentes.
+- [Word editable (respaldo)](Respaldo-Markdown-2026-12-03/Tesis-NEXUS-completa.docx): índice actualizado, ecuaciones nativas, 34 tablas y 3 figuras.
+- [PDF de lectura (respaldo)](Respaldo-Markdown-2026-12-03/Tesis-NEXUS-completa.pdf): índice con páginas y enlaces internos.
+- [Markdown ensamblado (respaldo)](Respaldo-Markdown-2026-12-03/Tesis-NEXUS-completa.md): contenido generado desde las fuentes.
 
 Las tres salidas corresponden a los mismos capítulos, resumen, glosario, notación y bibliografía, con un único nombre por formato. Word tiene 130 páginas, 34 tablas, tres figuras y 668 ecuaciones nativas; el PDF tiene 115 páginas. Los 58 objetos matemáticos adicionales pertenecen a la guía de notación: las 606 expresiones originales se conservan y la actualización del 1 de diciembre añade cuatro. Usan motores de maquetación distintos y cada índice corresponde a su propio archivo. El PDF se genera localmente desde el mismo Markdown, con MathML y Chrome, sin enviar el manuscrito a servicios externos. Se comparan las 848 celdas de las 34 tablas y se revisan las páginas de ambos formatos. Los archivos anteriores se conservan como respaldos, no como manuscritos alternativos de consulta.
 

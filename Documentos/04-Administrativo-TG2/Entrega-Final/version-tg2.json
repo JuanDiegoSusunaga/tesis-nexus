@@ -1,7 +1,7 @@
 {
   "esquema": 2,
-  "edicion": "nexus-unificado-revision-2026-12-16",
-  "fecha": "2026-12-16",
+  "edicion": "nexus-unificado-revision-2026-12-18",
+  "fecha": "2026-12-18",
   "fecha_utc": "2026-10-20T21:28:55.836301+00:00",
   "estado": "Edición unificada para revisión del director: manuscrito, matemáticas Lean, workspace Rust y evidencia en un solo repositorio. Manuscrito y Lean conservan el alcance de las comprobaciones del 20 de octubre; el workspace Rust se actualiza el 10 de noviembre y es posterior al manuscrito. El 1 de diciembre de 2026 se actualiza el estado del arte del manuscrito y del artículo, con Word y PDF regenerados; objetivos, teoremas, Lean y Rust no cambian. El 3 de diciembre de 2026 la portada pasa a esa fecha, con Word y PDF regenerados; el contenido no cambia. El autor la presenta como versión final. El 16 de diciembre de 2026 se incorpora la edición en LaTeX, en revisión; objetivos, teoremas, Lean y Rust no cambian.",
   "documentos": {
@@ -89,56 +89,6 @@
       "archivo": "BITACORA_TG2.md",
       "bytes": 227477,
       "sha256": "5c008b67f5089178dac83b9b456ffad30f325c77a8b9b967cafc951242a71644"
-    },
-    {
-      "archivo": "Documentos/01-Manuscrito/Capitulos/Cap1-Introduccion.md",
-      "bytes": 13027,
-      "sha256": "2546ad02936502eb813b1c0c1b822f21bd0553debf7964f9df074b9beac9a233"
-    },
-    {
-      "archivo": "Documentos/01-Manuscrito/Capitulos/Cap2-Marco-Teorico.md",
-      "bytes": 14856,
-      "sha256": "4024a8d8db69fae42137e40636b7143a5bee95de91497cfe9ab9f26c56a54a2f"
-    },
-    {
-      "archivo": "Documentos/01-Manuscrito/Capitulos/Cap3-Diseno-Arquitectura.md",
-      "bytes": 21831,
-      "sha256": "520496e39e92b98d382010a629c64ef7845876ff2049fd3de80be5b218a483fc"
-    },
-    {
-      "archivo": "Documentos/01-Manuscrito/Capitulos/Cap4-Nucleo-Criptografico.md",
-      "bytes": 15841,
-      "sha256": "b31d24c8171f6e7a2338f1b59e6a80e6bd331d70858407e4024d71ae3fe3c2cb"
-    },
-    {
-      "archivo": "Documentos/01-Manuscrito/Capitulos/Cap5-Gestion-Claves.md",
-      "bytes": 32576,
-      "sha256": "fdf82961268e40b3ef4ef48bb87d378d0aae38f9d898cabc55358036ce68e617"
-    },
-    {
-      "archivo": "Documentos/01-Manuscrito/Capitulos/Cap6-Validacion-Formal.md",
-      "bytes": 106662,
-      "sha256": "649ef4dbc156f7e6abe2d4e330227465b8f4c47dd39bfce963007757271e1c18"
-    },
-    {
-      "archivo": "Documentos/01-Manuscrito/Capitulos/Cap7-Conclusiones.md",
-      "bytes": 12880,
-      "sha256": "c1611629a4fc47c0dc2074110db5c4e9b2d94b3f4344bf54fe7f9d6305e84ee2"
-    },
-    {
-      "archivo": "Documentos/01-Manuscrito/Capitulos/_tesis-bibliografia.md",
-      "bytes": 22103,
-      "sha256": "20e7813a569f97a29e2bebaa3bef9ea04aa43e0560c42b1d9506e62c27e9a131"
-    },
-    {
-      "archivo": "Documentos/01-Manuscrito/Capitulos/_tesis-frontmatter.md",
-      "bytes": 5688,
-      "sha256": "937c4dbcbc070208554ceb7ee5c275aed5faf1353713d27554f257c04b50fdca"
-    },
-    {
-      "archivo": "Documentos/01-Manuscrito/Capitulos/_tesis-glosario.md",
-      "bytes": 14375,
-      "sha256": "89989ce7cb59ee9f1e1d6607c0d80d73371eafd4e26a2012f8e9e4ae653ddaec"
     },
     {
       "archivo": "Documentos/01-Manuscrito/Figuras/README.md",
@@ -267,28 +217,83 @@
     },
     {
       "archivo": "Documentos/01-Manuscrito/README.md",
-      "bytes": 15466,
-      "sha256": "08ee01ddc389d1cd1e7de644dba6a6a685dbddc2537727ae4b38cd7272bf9adb"
+      "bytes": 16227,
+      "sha256": "9c8d59011b5057dd5d4ee94e1b7d8b87a0ab22eac5cca9e17024a8b9092c6a3c"
     },
     {
-      "archivo": "Documentos/01-Manuscrito/Tesis-NEXUS-completa.docx",
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap1-Introduccion.md",
+      "bytes": 13027,
+      "sha256": "2546ad02936502eb813b1c0c1b822f21bd0553debf7964f9df074b9beac9a233"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap2-Marco-Teorico.md",
+      "bytes": 14856,
+      "sha256": "4024a8d8db69fae42137e40636b7143a5bee95de91497cfe9ab9f26c56a54a2f"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap3-Diseno-Arquitectura.md",
+      "bytes": 21831,
+      "sha256": "520496e39e92b98d382010a629c64ef7845876ff2049fd3de80be5b218a483fc"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap4-Nucleo-Criptografico.md",
+      "bytes": 15841,
+      "sha256": "b31d24c8171f6e7a2338f1b59e6a80e6bd331d70858407e4024d71ae3fe3c2cb"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap5-Gestion-Claves.md",
+      "bytes": 32576,
+      "sha256": "fdf82961268e40b3ef4ef48bb87d378d0aae38f9d898cabc55358036ce68e617"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap6-Validacion-Formal.md",
+      "bytes": 106662,
+      "sha256": "649ef4dbc156f7e6abe2d4e330227465b8f4c47dd39bfce963007757271e1c18"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap7-Conclusiones.md",
+      "bytes": 12880,
+      "sha256": "c1611629a4fc47c0dc2074110db5c4e9b2d94b3f4344bf54fe7f9d6305e84ee2"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/_tesis-bibliografia.md",
+      "bytes": 22103,
+      "sha256": "20e7813a569f97a29e2bebaa3bef9ea04aa43e0560c42b1d9506e62c27e9a131"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/_tesis-frontmatter.md",
+      "bytes": 5688,
+      "sha256": "937c4dbcbc070208554ceb7ee5c275aed5faf1353713d27554f257c04b50fdca"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/_tesis-glosario.md",
+      "bytes": 14375,
+      "sha256": "89989ce7cb59ee9f1e1d6607c0d80d73371eafd4e26a2012f8e9e4ae653ddaec"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Tesis-NEXUS-completa.docx",
       "bytes": 667424,
       "sha256": "cf7e2f49827e6349114df1a20bd117da30d07e1fc389b225c086e06ff0c87903"
     },
     {
-      "archivo": "Documentos/01-Manuscrito/Tesis-NEXUS-completa.md",
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Tesis-NEXUS-completa.md",
       "bytes": 260008,
       "sha256": "f17fc0d574a506dc32eeda9c61699e2fc299ff9a04da377965980e1e39733a07"
     },
     {
-      "archivo": "Documentos/01-Manuscrito/Tesis-NEXUS-completa.pdf",
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Tesis-NEXUS-completa.pdf",
       "bytes": 3029363,
       "sha256": "dfd59f99d8fc08ce73d97eee224d24f1437fa4287432b1326332be141f4ec1de"
     },
     {
-      "archivo": "Documentos/01-Manuscrito/plantilla-referencia.docx",
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/plantilla-referencia.docx",
       "bytes": 11079,
       "sha256": "231593975a765a2a245cf720bbfd2e287de8542f35db5b61d324a2360e81625a"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/Tesis-NEXUS.pdf",
+      "bytes": 532605,
+      "sha256": "800c6ad062848dddba0f955879b3c00f630a2a2d0deeff685c0d09f5e6a5a1e9"
     },
     {
       "archivo": "Documentos/02-Investigacion-y-Notas/Alcance-y-Objetivos-v2.md",
@@ -49277,8 +49282,8 @@
     },
     {
       "archivo": "README.md",
-      "bytes": 7911,
-      "sha256": "6ea69a4ab6c3d56bc8880beb67e8fdd8f9359405afec23215bacb96ebdb2d96f"
+      "bytes": 8479,
+      "sha256": "bb3c87ebe5e880ba4dc53cb407b6e77ac7835d09e9a175db7b767c9141014b05"
     },
     {
       "archivo": "RUTA_DE_ESTUDIO.md",
