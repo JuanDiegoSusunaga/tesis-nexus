@@ -18,7 +18,7 @@ NEXUS estudia firmas digitales poscuánticas, gestión de claves y registros ver
 | 3. Matemáticas | [Guía de la formalización Lean](formalizacion/README.md) · [Derivaciones en Word](Documentos/04-Administrativo-TG2/Avances/Derivaciones-Matematicas-TG2-2026-10-12.docx) | Hipótesis, demostraciones y correspondencia con el manuscrito |
 | 4. Programa | [Guía del prototipo Rust](nexus/README.md) · [Código y reproducción](nexus/REPRODUCIBILIDAD_TG2.md) | Implementación y casos ensayados |
 | 5. Artículo | [PDF en español](Documentos/07-Paper-Lean-Rust/main-es.pdf) · [PDF en inglés](Documentos/07-Paper-Lean-Rust/main.pdf) · [Fuentes](Documentos/07-Paper-Lean-Rust/README.md) | Borrador de seis páginas sobre la formalización Lean y el verificador AIR/FRI en Rust; sin envío ni revisión externa |
-| 6. Presentación y publicación | [Presentación PDF](Documentos/08-Presentacion-y-Publicacion/Presentacion-Tesis-NEXUS.pdf) · [Informe de venues](Documentos/08-Presentacion-y-Publicacion/publicacion/) | Diapositivas de presentación e investigación de revistas y conferencias |
+| 6. Presentación | [Presentación PDF](Documentos/08-Presentacion-y-Publicacion/Presentacion-Tesis-NEXUS.pdf) | Diapositivas de presentación de la tesis |
 
 Ninguna de estas lecturas requiere instalar herramientas. En la edición LaTeX, el glosario, la guía de notación y la auditoría técnica extendida se ubican al final como Anexos A y B para facilitar la lectura.
 
@@ -42,7 +42,7 @@ La formalización respalda los teoremas de su modelo. Siguen pendientes la corre
 | [formalizacion](formalizacion/) | Pruebas Lean 4 y configuración de mathlib |
 | [nexus](nexus/) | Workspace Rust completo, pruebas y ejemplo del ciclo local |
 | [Documentos/07-Paper-Lean-Rust](Documentos/07-Paper-Lean-Rust/) | Borrador de artículo en español e inglés, con fuentes LaTeX |
-| [Documentos/08-Presentacion-y-Publicacion](Documentos/08-Presentacion-y-Publicacion/) | Presentación de sustentación e investigación de venues de publicación |
+| [Documentos/08-Presentacion-y-Publicacion](Documentos/08-Presentacion-y-Publicacion/) | Presentación de sustentación (`Presentacion-Tesis-NEXUS.pdf`) |
 | [Documentos/04-Administrativo-TG2/Entrega-Final](Documentos/04-Administrativo-TG2/Entrega-Final/) | Balance, manifiesto e índice de entrega |
 | [Documentos/06-Evidencia-TG2](Documentos/06-Evidencia-TG2/) | Informes, fuentes, logs y respaldos por fecha |
 | [scripts](scripts/README.md) | Verificadores y herramientas documentales |
@@ -64,6 +64,6 @@ Para compilar o repetir experimentos, consultar las [instrucciones de reproducci
 
 ## Seguimiento y antecedentes
 
-[Índice de entrega](Documentos/04-Administrativo-TG2/Entrega-Final/README.md) · [Revisión matemática y obligaciones](formalizacion/REVISION-MANUSCRITO.md) · [Índice de evidencia](Documentos/06-Evidencia-TG2/README.md) · [Bitácora](BITACORA_TG2.md) · [Ruta de estudio](RUTA_DE_ESTUDIO.md).
+[Índice de entrega](Documentos/04-Administrativo-TG2/Entrega-Final/README.md) · [Revisión matemática y obligaciones](formalizacion/REVISION-MANUSCRITO.md) · [Índice de evidencia](Documentos/06-Evidencia-TG2/README.md) · [Bitácora](BITACORA_TG2.md).
 
 Los informes fechados conservan el estado de cada etapa. Las expresiones «sin commit», «sin push» o «local» describen aquellas ejecuciones. La entrega de esta edición, en revisión, no implica dictamen ni aprobación académica.

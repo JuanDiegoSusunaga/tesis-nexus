@@ -82,8 +82,8 @@
     },
     {
       "archivo": ".gitignore",
-      "bytes": 398,
-      "sha256": "725c173c06509b35946a69bd3ddfedd77624f48b4b81c0e94dcd62c15ba2a6e4"
+      "bytes": 555,
+      "sha256": "d054bdf2c317ae96c938becfd814dcc78d1eeb63bcb9d03a18884d44620bd604"
     },
     {
       "archivo": "BITACORA_TG2.md",
@@ -49282,13 +49282,8 @@
     },
     {
       "archivo": "README.md",
-      "bytes": 8479,
-      "sha256": "bb3c87ebe5e880ba4dc53cb407b6e77ac7835d09e9a175db7b767c9141014b05"
-    },
-    {
-      "archivo": "RUTA_DE_ESTUDIO.md",
-      "bytes": 7960,
-      "sha256": "e828cdbfeca045283571e9d4cf1761d510bb91a6427f59f6345407bcd599eb00"
+      "bytes": 8303,
+      "sha256": "bc9465ae2c2f635d3a48c2e335e1934d265ea017a18199f3217a04489aa2923c"
     },
     {
       "archivo": "formalizacion/.gitignore",

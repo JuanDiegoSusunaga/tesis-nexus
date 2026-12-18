@@ -16,3 +16,7 @@ __pycache__/
 
 # Textos completos de artículos de terceros (derechos de autor): solo en la copia local.
 Documentos/05-Estado-del-Arte/Papers-y-Articulos/
+
+# Notas personales de estudio y planificación de publicación (solo copia local)
+/RUTA_DE_ESTUDIO.md
+Documentos/08-Presentacion-y-Publicacion/publicacion/
