@@ -1,12 +1,12 @@
 {
   "esquema": 2,
   "edicion": "nexus-unificado-revision-2026-12-18",
-  "fecha": "2026-12-18",
+  "fecha": "2026-12-22",
   "fecha_utc": "2026-10-20T21:28:55.836301+00:00",
   "estado": "Edición unificada para revisión del director: manuscrito, matemáticas Lean, workspace Rust y evidencia en un solo repositorio. Manuscrito y Lean conservan el alcance de las comprobaciones del 20 de octubre; el workspace Rust se actualiza el 10 de noviembre y es posterior al manuscrito. El 1 de diciembre de 2026 se actualiza el estado del arte del manuscrito y del artículo, con Word y PDF regenerados; objetivos, teoremas, Lean y Rust no cambian. El 3 de diciembre de 2026 la portada pasa a esa fecha, con Word y PDF regenerados; el contenido no cambia. El autor la presenta como versión final. El 16 de diciembre de 2026 se incorpora la edición en LaTeX, en revisión; objetivos, teoremas, Lean y Rust no cambian.",
   "documentos": {
     "repositorio": "https://github.com/JuanDiegoSusunaga/tesis-nexus.git",
-    "commit_contexto": "1aa520b88fb4f8a19a1d54e5e308b455a0b1beda",
+    "commit_contexto": "5cd094c30815e2265eae7fabdb51f3eb58f0a7df",
     "identificacion": "El commit que contiene este manifiesto identifica todos los archivos de la edici?n unificada, incluido Rust; no hay subm?dulos ni segundo clon obligatorio.",
     "revision_conservada": "Se incorporan los cambios documentales previos, la gu?a explicada y la evidencia del ciclo durable; las descripciones sin commit/push corresponden a sus etapas hist?ricas.",
     "actualizacion_estado_l1": "Solo se consolida el repositorio Rust. Los cambios documentales locales anteriores se preservan y sus huellas se actualizan sin incorporarlos a un nuevo commit documental.",
@@ -271,6 +271,21 @@
       "sha256": "89989ce7cb59ee9f1e1d6607c0d80d73371eafd4e26a2012f8e9e4ae653ddaec"
     },
     {
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Figuras/figura-1-1-arco.png",
+      "bytes": 78785,
+      "sha256": "f869fdca7061f948391aa8e0248d6bc8c87a2eddf87b4f83dbd9fad94e6e929f"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Figuras/figura-3-1-arquitectura.png",
+      "bytes": 146558,
+      "sha256": "1dbbd8f33f42cb7ccba67c0baca9084375f3207116d35d20adf20bf1103b1c7b"
+    },
+    {
+      "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Figuras/figura-5-1-ciclo-claves.png",
+      "bytes": 237672,
+      "sha256": "1c8eb541277b0a4dcd45d01ecc421d60dfdc239a6805470fcb0446c6b4674604"
+    },
+    {
       "archivo": "Documentos/01-Manuscrito/Respaldo-Markdown-2026-12-03/Tesis-NEXUS-completa.docx",
       "bytes": 667424,
       "sha256": "cf7e2f49827e6349114df1a20bd117da30d07e1fc389b225c086e06ff0c87903"
@@ -322,8 +337,8 @@
     },
     {
       "archivo": "Documentos/02-Investigacion-y-Notas/Estado-del-Arte-General.md",
-      "bytes": 13329,
-      "sha256": "a9776b5a28ec91c7b4a2488a16c19f98f43c6cd84bf3a6d808618010101bfac5"
+      "bytes": 13320,
+      "sha256": "ad40543f9184e9e8c3465239e51b299dc5f3d172e287debd29efb9e294b9e23c"
     },
     {
       "archivo": "Documentos/02-Investigacion-y-Notas/Estado-del-Arte-Pagos-Agenticos.md",
@@ -342,8 +357,8 @@
     },
     {
       "archivo": "Documentos/02-Investigacion-y-Notas/comparativa_estado_actual_vs_estado_del_arte.md",
-      "bytes": 6043,
-      "sha256": "6b3c4974ad0037e92addb4be77ff8fbe97b0419570a779c3397666725c10cf16"
+      "bytes": 6034,
+      "sha256": "7025536520ce1463b10e2315d941c0146b9ab866538b57c1796eafbc4fb1c5ac"
     },
     {
       "archivo": "Documentos/03-Administrativo-TG1/Cartas-y-Aceptaciones/Carta de aceptación de trabajo de grado Juan Diego Susunaga.docx",
@@ -394,6 +409,11 @@
       "archivo": "Documentos/03-Administrativo-TG1/Formatos/Formato-TG1-NEXUS.tex",
       "bytes": 1,
       "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "archivo": "Documentos/03-Administrativo-TG1/Formatos/media/image1.png",
+      "bytes": 75969,
+      "sha256": "8259eedbebd3895102cbf50ecadf110497248527514606bff2b0c168ba34f386"
     },
     {
       "archivo": "Documentos/03-Administrativo-TG1/Propuestas-y-Entregas/EBSCO-Metadata-07_05_2026.pdf",
@@ -2142,8 +2162,8 @@
     },
     {
       "archivo": "Documentos/04-Administrativo-TG2/Avances/Revision-Matematica-S1-S3-2026-09-23.md",
-      "bytes": 16962,
-      "sha256": "6626ce74d0d47d45f5932d3b9b8f81d9af460fd285d17718143e548454ba134b"
+      "bytes": 17020,
+      "sha256": "fe9bf58b433afb14dc7aab99671047551713f73347f937b9760aacdef6546443"
     },
     {
       "archivo": "Documentos/04-Administrativo-TG2/Avances/Revision-Subagentes-2026-10-12/README.md",
@@ -2587,13 +2607,13 @@
     },
     {
       "archivo": "Documentos/04-Administrativo-TG2/Ruta-de-Cierre-TG2.md",
-      "bytes": 26964,
-      "sha256": "468de9e4faccbb5ee327cb7b0a0bc07589f2c55646ead2d7d74d966959603db7"
+      "bytes": 27138,
+      "sha256": "ced169776b55b6d5097b6fba76d342670cb724e458bff46332a52a62a0e8bc21"
     },
     {
       "archivo": "Documentos/05-Estado-del-Arte/Resumenes-y-Matriz/Matriz-Trazabilidad-TG2.md",
-      "bytes": 10232,
-      "sha256": "155bee1b1212b50018a5754d327eacb11aaee20be48271445b6c122e7b1d32c6"
+      "bytes": 10319,
+      "sha256": "3268a05acc2ed5af9f331ee46e8d2fb91e17beb27da5858f5554dc045d54ea73"
     },
     {
       "archivo": "Documentos/06-Evidencia-TG2/2026-09-22/R1-correspondencia/bibliografia.json",
@@ -49264,6 +49284,16 @@
       "archivo": "Documentos/07-Paper-Lean-Rust/main.tex",
       "bytes": 39271,
       "sha256": "95df9eee1294b6295fd66d0d837e0848339d0e60dc1363053446fb14f898eb00"
+    },
+    {
+      "archivo": "Documentos/08-Presentacion-y-Publicacion/Presentacion-Tesis-NEXUS.pdf",
+      "bytes": 213228,
+      "sha256": "4b649e5284269bfb94f22c9a1acf567167f0e3485912d2f75b5562a5ef8f044d"
+    },
+    {
+      "archivo": "Documentos/08-Presentacion-y-Publicacion/README.md",
+      "bytes": 194,
+      "sha256": "3628d90fcc642d2080c3ae06c3348b65c271734af020db400c339f78fcde2cf5"
     },
     {
       "archivo": "Documentos/media/image1.png",

@@ -35,7 +35,7 @@ La aprobación de las propuestas y la entrega previa fue confirmada por el estud
 
 ## Fuentes y ubicaciones
 
-- [Capítulo 5](../../01-Manuscrito/Capitulos/Cap5-Gestion-Claves.md), [Capítulo 6](../../01-Manuscrito/Capitulos/Cap6-Validacion-Formal.md) y [bibliografía consolidada](../../01-Manuscrito/Capitulos/_tesis-bibliografia.md).
+- [Capítulo 5](../../01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap5-Gestion-Claves.md), [Capítulo 6](../../01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap6-Validacion-Formal.md) y [bibliografía consolidada](../../01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/_tesis-bibliografia.md).
 - [Decisión 001](../../02-Investigacion-y-Notas/Decision-001-Parametros-APT.md) y [Decisión 002](../../02-Investigacion-y-Notas/Decision-002-Registro-Auditable-Rotaciones.md).
 - [Inventario y evidencia recuperada](../../06-Evidencia-TG2/2026-09-22/inventario.json).
 - DIL21: [especificación v3.1](https://pq-crystals.org/dilithium/data/dilithium-specification-round3-20210208.pdf), §6.2, pp. 24–26 impresas.

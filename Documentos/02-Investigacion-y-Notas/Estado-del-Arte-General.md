@@ -1,6 +1,6 @@
 # Estado del Arte: Criptografía Poscuántica, Firma ML-DSA y Seguridad Activa del Ciclo de Vida de Claves
 
-> **Documento histórico (julio de 2026).** El estado del arte vigente está en el capítulo 2 del [manuscrito](../01-Manuscrito/Tesis-NEXUS-completa.pdf), actualizado el 1 de diciembre de 2026. Estas notas conservan formulaciones que el manuscrito precisó después: la dureza de SelfTargetMSIS en QROM es un supuesto al que [KLS18] reduce la seguridad, no un resultado demostrado; y la rotación de claves no mitiga HNDL, una amenaza de confidencialidad que la sección 1.2 deja fuera del alcance.
+> **Documento histórico (julio de 2026).** El estado del arte vigente está en el capítulo 2 del [manuscrito](../01-Manuscrito/Tesis-NEXUS.pdf), actualizado el 1 de diciembre de 2026. Estas notas conservan formulaciones que el manuscrito precisó después: la dureza de SelfTargetMSIS en QROM es un supuesto al que [KLS18] reduce la seguridad, no un resultado demostrado; y la rotación de claves no mitiga HNDL, una amenaza de confidencialidad que la sección 1.2 deja fuera del alcance.
 
 ## Resumen Ejecutivo
 

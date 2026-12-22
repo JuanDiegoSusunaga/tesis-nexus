@@ -53,7 +53,7 @@ Las fechas se fijarán con la disponibilidad real y los acuerdos del director. E
 
 ## 3. R1 — Revisar la validación formal (Objetivo 4.1)
 
-**Accesos:** [Capítulo 6](../01-Manuscrito/Capitulos/Cap6-Validacion-Formal.md), [Bibliografía](../01-Manuscrito/Capitulos/_tesis-bibliografia.md).
+**Accesos:** [Capítulo 6](../01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap6-Validacion-Formal.md), [Bibliografía](../01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/_tesis-bibliografia.md).
 
 - [x] Identificar el perfil ML-DSA puro, hedged y de contexto vacío; distinguir las plantillas, algoritmos finales y backend fips204 0.4.6.
 - [x] Corregir el argumento del antiguo Lema 6.2: dos firmas distintas del mismo mensaje no tienen necesariamente el mismo compromiso ni el mismo reto. El lema algebraico revisado declara sus hipótesis.
@@ -73,7 +73,7 @@ Las fechas se fijarán con la disponibilidad real y los acuerdos del director. E
 
 ## 4. R2 — Cerrar el monitor de entropía (Objetivo 3.1)
 
-**Accesos:** [Decisión 001](../02-Investigacion-y-Notas/Decision-001-Parametros-APT.md), [entropy.rs](../../nexus/nexus-crypto/src/entropy.rs), [apt_sweep.rs](../../nexus/nexus-crypto/examples/apt_sweep.rs), [Capítulo 5](../01-Manuscrito/Capitulos/Cap5-Gestion-Claves.md).
+**Accesos:** [Decisión 001](../02-Investigacion-y-Notas/Decision-001-Parametros-APT.md), [entropy.rs](../../nexus/nexus-crypto/src/entropy.rs), [apt_sweep.rs](../../nexus/nexus-crypto/examples/apt_sweep.rs), [Capítulo 5](../01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap5-Gestion-Claves.md).
 
 - [x] Especificar el flujo observado y los límites del generador del sistema operativo: §5.3 y el informe R2 diferencian muestras aportadas por la aplicación, CSPRNG y ruido físico.
 - [x] Precisar W=512, C=16 y lote de 65.536; conteo incluye referencia y fallo al alcanzar el corte. La frecuencia máxima es una estimación puntual, sin el límite de confianza MCV completo.
@@ -89,7 +89,7 @@ Las fechas se fijarán con la disponibilidad real y los acuerdos del director. E
 
 ## 5. R3 — Cerrar rotación y registro auditable (Objetivo 3.2)
 
-**Accesos:** [Decisión 002](../02-Investigacion-y-Notas/Decision-002-Registro-Auditable-Rotaciones.md), [Gestor de claves](../../nexus/nexus-crypto/src/keypair.rs), [Capítulo 5](../01-Manuscrito/Capitulos/Cap5-Gestion-Claves.md).
+**Accesos:** [Decisión 002](../02-Investigacion-y-Notas/Decision-002-Registro-Auditable-Rotaciones.md), [Gestor de claves](../../nexus/nexus-crypto/src/keypair.rs), [Capítulo 5](../01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap5-Gestion-Claves.md).
 
 - [x] Separar tres operaciones: reexpandir la misma clave por firma, derivar otra clave y cambiar la época vigente. La reexpansión desde la misma semilla no cambia la identidad criptográfica.
 - [x] Especificar la política de firma cuando la fuente falla o vence una época, y aplicarla en los puntos de uso correspondientes.
@@ -107,7 +107,7 @@ Las fechas se fijarán con la disponibilidad real y los acuerdos del director. E
 
 ## 6. R4 — Consolidar experimentos y límites del PoC (Objetivo 4.2)
 
-**Accesos:** [Capítulo 6](../01-Manuscrito/Capitulos/Cap6-Validacion-Formal.md), [Benchmarks](../../nexus/nexus-crypto/benches), [Throughput](../../nexus/nexus-crypto/examples/throughput_tps.rs), [STARK demo](../../nexus/nexus-zk/examples/stark_demo.rs), [Verificador](../../nexus/nexus-active/src/verifier.rs), [Enlace de raíces](../../nexus/nexus-active/src/pq_verifier.rs).
+**Accesos:** [Capítulo 6](../01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap6-Validacion-Formal.md), [Benchmarks](../../nexus/nexus-crypto/benches), [Throughput](../../nexus/nexus-crypto/examples/throughput_tps.rs), [STARK demo](../../nexus/nexus-zk/examples/stark_demo.rs), [Verificador](../../nexus/nexus-active/src/verifier.rs), [Enlace de raíces](../../nexus/nexus-active/src/pq_verifier.rs).
 
 - [ ] Asociar cada tabla con revisión de código, fecha, equipo, sistema, toolchain, dependencias, comando, configuración y resultados originales disponibles. Marcar las mediciones históricas cuyo resultado original no se conserve.
 - [ ] Repetir las mediciones afectadas por cambios y las que no puedan sustentarse con evidencia suficiente. Reportar repeticiones y dispersión, además del valor central.
@@ -148,7 +148,7 @@ Las fechas se fijarán con la disponibilidad real y los acuerdos del director. E
 
 ## 7. R5 — Formalizar residencia efímera y métrica W (C1–C2)
 
-**Accesos:** [Capítulo 5](../01-Manuscrito/Capitulos/Cap5-Gestion-Claves.md), [Benchmark de residencia](../../nexus/nexus-crypto/benches/residencia_bench.rs), [Estado del arte](../02-Investigacion-y-Notas/Estado-del-Arte-Claves-Efimeras-y-Deception.md).
+**Accesos:** [Capítulo 5](../01-Manuscrito/Respaldo-Markdown-2026-12-03/Capitulos/Cap5-Gestion-Claves.md), [Benchmark de residencia](../../nexus/nexus-crypto/benches/residencia_bench.rs), [Estado del arte](../02-Investigacion-y-Notas/Estado-del-Arte-Claves-Efimeras-y-Deception.md).
 
 - [x] Definir qué puede observar o extraer el atacante, durante cuánto tiempo y con qué acceso a la semilla.
 - [x] Separar bytes de material secreto, bytes públicos y memoria auxiliar; justificar qué componentes se cuentan en W.

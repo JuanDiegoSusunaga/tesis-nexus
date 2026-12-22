@@ -143,7 +143,7 @@ Los [teoremas de la cota con trabajo](../../../formalizacion/Nexus/Verificador/C
 
 Sugiero leer primero los objetivos del capítulo 1 y el balance del capítulo 7. Después, la sección 6.4 distingue los fundamentos de las firmas y sus condiciones pendientes. La sección 6.7.9 contiene la cota demostrada del verificador, y la 6.7.10 delimita su alcance cuántico.
 
-La [tesis en Word](../../01-Manuscrito/Tesis-NEXUS-completa.docx) y la [tesis en PDF](../../01-Manuscrito/Tesis-NEXUS-completa.pdf) contienen el glosario y la notación en las páginas preliminares. La [matriz de formalización](../../../formalizacion/REVISION-MANUSCRITO.md) y las fuentes enlazadas en este anexo permiten examinar detalles concretos.
+La [tesis en Word](../../01-Manuscrito/Respaldo-Markdown-2026-12-03/Tesis-NEXUS-completa.docx) y la [tesis en PDF](../../01-Manuscrito/Respaldo-Markdown-2026-12-03/Tesis-NEXUS-completa.pdf) contienen el glosario y la notación en las páginas preliminares. La [matriz de formalización](../../../formalizacion/REVISION-MANUSCRITO.md) y las fuentes enlazadas en este anexo permiten examinar detalles concretos.
 
 ### Evidencia disponible y límites de la revisión
 
