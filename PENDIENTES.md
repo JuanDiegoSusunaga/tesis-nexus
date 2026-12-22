@@ -185,10 +185,16 @@ Por indicación del autor del 18 de octubre de 2026, la incorporación de Qiskit
 queda como trabajo futuro, fuera del cierre activo de TG2. Retomar su evaluación
 e implementación cuando el autor lo solicite expresamente.
 
-- [ ] Evaluar Qiskit SDK y Qiskit Aer en un entorno Python propio con versiones fijadas.
-- [ ] Preparar experimentos reducidos de Shor y Grover, con simulación ideal y con ruido.
-- [ ] Conservar circuitos, parámetros, semillas de simulación, resultados JSON y gráficas reproducibles, con una posible conexión a las herramientas de NEXUS.
-- [ ] Delimitar la evidencia experimental y su relación con las pruebas Lean. Los ensayos pequeños no acreditan seguridad de ML-DSA ni cierran las obligaciones QROM.
+El autor lo retomó el 22 de diciembre de 2026. El resultado está en
+[laboratorio-cuantico](laboratorio-cuantico/README.md): tres experimentos en
+simulador local (Shor con N = 15 y 21, Grover frente a la cota QROM y efecto del
+ruido), con semillas, versiones fijadas, resultados JSON, gráficas e informes.
+Sigue fuera del cierre activo de TG2.
+
+- [x] Evaluar Qiskit SDK y Qiskit Aer en un entorno Python propio con versiones fijadas (Qiskit 2.6.3 y Qiskit Aer 0.18.4, en `uv.lock`).
+- [x] Preparar experimentos reducidos de Shor y Grover, con simulación ideal y con ruido.
+- [x] Conservar circuitos, parámetros, semillas de simulación, resultados JSON y gráficas reproducibles. La conexión con las herramientas de NEXUS no se hizo.
+- [ ] Delimitar la evidencia experimental y su relación con las pruebas Lean. Los ensayos pequeños no acreditan seguridad de ML-DSA ni cierran las obligaciones QROM. Los límites quedaron escritos en cada informe del laboratorio; falta la relación con las pruebas Lean.
 
 Referencias para retomar: [instalación de Qiskit](https://quantum.cloud.ibm.com/docs/en/guides/install-qiskit),
 [Qiskit Aer](https://qiskit.github.io/qiskit-aer/),

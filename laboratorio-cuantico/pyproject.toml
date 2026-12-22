@@ -1,0 +1,23 @@
+[project]
+name = "labcuantico"
+version = "0.1.0"
+description = "Laboratorio cuántico reproducible en simulador"
+authors = [
+    { name = "JuanDiegoSusunaga" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11",
+    "numpy>=2.5",
+    "qiskit>=2.6,<3",
+    "qiskit-aer>=0.18,<0.19",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.2,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+]

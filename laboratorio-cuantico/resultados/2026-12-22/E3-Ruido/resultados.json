@@ -1,0 +1,178 @@
+{
+  "experimento": "E3-Ruido",
+  "metadatos": {
+    "fecha_utc": "2026-12-22T20:43:01.559714+00:00",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "numpy": "2.5.5",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "semilla": 20261222
+  },
+  "config": {
+    "niveles": [
+      0.0,
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "shor": [
+      [
+        15,
+        7,
+        8
+      ]
+    ],
+    "grover": [
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "grover_sin_simular": [
+      6,
+      6
+    ],
+    "tablas": 10,
+    "disparos": 1024,
+    "semilla": 20261222
+  },
+  "filas": [
+    {
+      "caso": "shor N=15 a=7",
+      "nivel_p2": 0.0,
+      "p1": 0.0,
+      "lectura": 0.0,
+      "cx": 539,
+      "profundidad": 1936,
+      "exito": 0.529296875,
+      "exito_ideal": 0.529296875
+    },
+    {
+      "caso": "shor N=15 a=7",
+      "nivel_p2": 0.0001,
+      "p1": 1e-05,
+      "lectura": 0.0001,
+      "cx": 539,
+      "profundidad": 1936,
+      "exito": 0.4638671875,
+      "exito_ideal": 0.529296875
+    },
+    {
+      "caso": "shor N=15 a=7",
+      "nivel_p2": 0.001,
+      "p1": 0.0001,
+      "lectura": 0.001,
+      "cx": 539,
+      "profundidad": 1936,
+      "exito": 0.4169921875,
+      "exito_ideal": 0.529296875
+    },
+    {
+      "caso": "shor N=15 a=7",
+      "nivel_p2": 0.01,
+      "p1": 0.001,
+      "lectura": 0.01,
+      "cx": 539,
+      "profundidad": 1936,
+      "exito": 0.275390625,
+      "exito_ideal": 0.529296875
+    },
+    {
+      "caso": "grover n=2 bits=2 k=1",
+      "nivel_p2": 0.0,
+      "p1": 0.0,
+      "lectura": 0.0,
+      "cx": 52,
+      "profundidad": 99,
+      "exito": 0.59755859375,
+      "exito_ideal": 0.59755859375
+    },
+    {
+      "caso": "grover n=2 bits=2 k=1",
+      "nivel_p2": 0.0001,
+      "p1": 1e-05,
+      "lectura": 0.0001,
+      "cx": 52,
+      "profundidad": 99,
+      "exito": 0.59521484375,
+      "exito_ideal": 0.59755859375
+    },
+    {
+      "caso": "grover n=2 bits=2 k=1",
+      "nivel_p2": 0.001,
+      "p1": 0.0001,
+      "lectura": 0.001,
+      "cx": 52,
+      "profundidad": 99,
+      "exito": 0.57509765625,
+      "exito_ideal": 0.59755859375
+    },
+    {
+      "caso": "grover n=2 bits=2 k=1",
+      "nivel_p2": 0.01,
+      "p1": 0.001,
+      "lectura": 0.01,
+      "cx": 52,
+      "profundidad": 99,
+      "exito": 0.434765625,
+      "exito_ideal": 0.59755859375
+    },
+    {
+      "caso": "grover n=4 bits=4 k=2",
+      "nivel_p2": 0.0,
+      "p1": 0.0,
+      "lectura": 0.0,
+      "cx": 2573,
+      "profundidad": 6886,
+      "exito": 0.5638671875,
+      "exito_ideal": 0.5638671875
+    },
+    {
+      "caso": "grover n=4 bits=4 k=2",
+      "nivel_p2": 0.0001,
+      "p1": 1e-05,
+      "lectura": 0.0001,
+      "cx": 2573,
+      "profundidad": 6886,
+      "exito": 0.4751953125,
+      "exito_ideal": 0.5638671875
+    },
+    {
+      "caso": "grover n=4 bits=4 k=2",
+      "nivel_p2": 0.001,
+      "p1": 0.0001,
+      "lectura": 0.001,
+      "cx": 2573,
+      "profundidad": 6886,
+      "exito": 0.139453125,
+      "exito_ideal": 0.5638671875
+    },
+    {
+      "caso": "grover n=4 bits=4 k=2",
+      "nivel_p2": 0.01,
+      "p1": 0.001,
+      "lectura": 0.01,
+      "cx": 2573,
+      "profundidad": 6886,
+      "exito": 0.0607421875,
+      "exito_ideal": 0.5638671875
+    }
+  ],
+  "limites": [
+    "Modelos de ruido genéricos, no la calibración de un equipo concreto.",
+    "El circuito de Shor viene de una síntesis genérica de permutaciones; un circuito optimizado tendría menos puertas.",
+    "El caso Grover n=6 bits=6 (64 entradas) no se simuló con ruido por su tamaño: su circuito tiene en promedio 54828 puertas cx."
+  ],
+  "costo_no_simulado": {
+    "n_entrada": 6,
+    "bits": 6,
+    "k": 4,
+    "cx": 54828,
+    "profundidad": 154441
+  }
+}

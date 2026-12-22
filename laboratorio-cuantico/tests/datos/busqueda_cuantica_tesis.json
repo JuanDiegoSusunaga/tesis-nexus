@@ -1,0 +1,234 @@
+{
+  "fuente": "Tesis/Documentos/04-Administrativo-TG2/Avances/QROM-2026-09-23/calculos.json",
+  "sha256_fuente": "cd7748fb46352482f3f713ef879dcb3623eada88bb542f0afece4e87a469c53b",
+  "busqueda_cuantica": [
+    {
+      "N": 4,
+      "bits": 2,
+      "iteraciones": 0,
+      "consultas_H": 0,
+      "exito_promedio": {
+        "numerador": "1",
+        "denominador": "4"
+      },
+      "expresion_lineal": {
+        "numerador": "1",
+        "denominador": "4"
+      },
+      "cota_cuadratica": {
+        "numerador": "1",
+        "denominador": "4"
+      },
+      "supera_lineal": false
+    },
+    {
+      "N": 4,
+      "bits": 2,
+      "iteraciones": 1,
+      "consultas_H": 2,
+      "exito_promedio": {
+        "numerador": "17",
+        "denominador": "32"
+      },
+      "expresion_lineal": {
+        "numerador": "3",
+        "denominador": "4"
+      },
+      "cota_cuadratica": {
+        "numerador": "1",
+        "denominador": "1"
+      },
+      "supera_lineal": false
+    },
+    {
+      "N": 4,
+      "bits": 2,
+      "iteraciones": 2,
+      "consultas_H": 4,
+      "exito_promedio": {
+        "numerador": "1",
+        "denominador": "4"
+      },
+      "expresion_lineal": {
+        "numerador": "1",
+        "denominador": "1"
+      },
+      "cota_cuadratica": {
+        "numerador": "1",
+        "denominador": "1"
+      },
+      "supera_lineal": false
+    },
+    {
+      "N": 4,
+      "bits": 2,
+      "iteraciones": 3,
+      "consultas_H": 6,
+      "exito_promedio": {
+        "numerador": "1",
+        "denominador": "4"
+      },
+      "expresion_lineal": {
+        "numerador": "1",
+        "denominador": "1"
+      },
+      "cota_cuadratica": {
+        "numerador": "1",
+        "denominador": "1"
+      },
+      "supera_lineal": false
+    },
+    {
+      "N": 16,
+      "bits": 4,
+      "iteraciones": 0,
+      "consultas_H": 0,
+      "exito_promedio": {
+        "numerador": "1",
+        "denominador": "16"
+      },
+      "expresion_lineal": {
+        "numerador": "1",
+        "denominador": "16"
+      },
+      "cota_cuadratica": {
+        "numerador": "1",
+        "denominador": "16"
+      },
+      "supera_lineal": false
+    },
+    {
+      "N": 16,
+      "bits": 4,
+      "iteraciones": 1,
+      "consultas_H": 2,
+      "exito_promedio": {
+        "numerador": "13073",
+        "denominador": "32768"
+      },
+      "expresion_lineal": {
+        "numerador": "3",
+        "denominador": "16"
+      },
+      "cota_cuadratica": {
+        "numerador": "1",
+        "denominador": "1"
+      },
+      "supera_lineal": true
+    },
+    {
+      "N": 16,
+      "bits": 4,
+      "iteraciones": 2,
+      "consultas_H": 4,
+      "exito_promedio": {
+        "numerador": "18932327",
+        "denominador": "33554432"
+      },
+      "expresion_lineal": {
+        "numerador": "5",
+        "denominador": "16"
+      },
+      "cota_cuadratica": {
+        "numerador": "1",
+        "denominador": "1"
+      },
+      "supera_lineal": true
+    },
+    {
+      "N": 16,
+      "bits": 4,
+      "iteraciones": 3,
+      "consultas_H": 6,
+      "exito_promedio": {
+        "numerador": "29738208721",
+        "denominador": "68719476736"
+      },
+      "expresion_lineal": {
+        "numerador": "7",
+        "denominador": "16"
+      },
+      "cota_cuadratica": {
+        "numerador": "1",
+        "denominador": "1"
+      },
+      "supera_lineal": false
+    },
+    {
+      "N": 64,
+      "bits": 6,
+      "iteraciones": 0,
+      "consultas_H": 0,
+      "exito_promedio": {
+        "numerador": "1",
+        "denominador": "64"
+      },
+      "expresion_lineal": {
+        "numerador": "1",
+        "denominador": "64"
+      },
+      "cota_cuadratica": {
+        "numerador": "1",
+        "denominador": "64"
+      },
+      "supera_lineal": false
+    },
+    {
+      "N": 64,
+      "bits": 6,
+      "iteraciones": 1,
+      "consultas_H": 2,
+      "exito_promedio": {
+        "numerador": "4338497",
+        "denominador": "33554432"
+      },
+      "expresion_lineal": {
+        "numerador": "3",
+        "denominador": "64"
+      },
+      "cota_cuadratica": {
+        "numerador": "25",
+        "denominador": "64"
+      },
+      "supera_lineal": true
+    },
+    {
+      "N": 64,
+      "bits": 6,
+      "iteraciones": 2,
+      "consultas_H": 4,
+      "exito_promedio": {
+        "numerador": "2671122636947",
+        "denominador": "8796093022208"
+      },
+      "expresion_lineal": {
+        "numerador": "5",
+        "denominador": "64"
+      },
+      "cota_cuadratica": {
+        "numerador": "1",
+        "denominador": "1"
+      },
+      "supera_lineal": true
+    },
+    {
+      "N": 64,
+      "bits": 6,
+      "iteraciones": 3,
+      "consultas_H": 6,
+      "exito_promedio": {
+        "numerador": "2135622663783617341",
+        "denominador": "4611686018427387904"
+      },
+      "expresion_lineal": {
+        "numerador": "7",
+        "denominador": "64"
+      },
+      "cota_cuadratica": {
+        "numerador": "1",
+        "denominador": "1"
+      },
+      "supera_lineal": true
+    }
+  ]
+}

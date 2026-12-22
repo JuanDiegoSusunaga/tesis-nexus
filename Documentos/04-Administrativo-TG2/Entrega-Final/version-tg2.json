@@ -3,10 +3,10 @@
   "edicion": "nexus-unificado-revision-2026-12-18",
   "fecha": "2026-12-22",
   "fecha_utc": "2026-10-20T21:28:55.836301+00:00",
-  "estado": "Edición unificada para revisión del director: manuscrito, matemáticas Lean, workspace Rust y evidencia en un solo repositorio. Manuscrito y Lean conservan el alcance de las comprobaciones del 20 de octubre; el workspace Rust se actualiza el 10 de noviembre y es posterior al manuscrito. El 1 de diciembre de 2026 se actualiza el estado del arte del manuscrito y del artículo, con Word y PDF regenerados; objetivos, teoremas, Lean y Rust no cambian. El 3 de diciembre de 2026 la portada pasa a esa fecha, con Word y PDF regenerados; el contenido no cambia. El autor la presenta como versión final. El 16 de diciembre de 2026 se incorpora la edición en LaTeX, en revisión; objetivos, teoremas, Lean y Rust no cambian.",
+  "estado": "Edición unificada para revisión del director: manuscrito, matemáticas Lean, workspace Rust y evidencia en un solo repositorio. Manuscrito y Lean conservan el alcance de las comprobaciones del 20 de octubre; el workspace Rust se actualiza el 10 de noviembre y es posterior al manuscrito. El 1 de diciembre de 2026 se actualiza el estado del arte del manuscrito y del artículo, con Word y PDF regenerados; objetivos, teoremas, Lean y Rust no cambian. El 3 de diciembre de 2026 la portada pasa a esa fecha, con Word y PDF regenerados; el contenido no cambia. El autor la presenta como versión final. El 16 de diciembre de 2026 se incorpora la edición en LaTeX, en revisión; objetivos, teoremas, Lean y Rust no cambian. El 22 de diciembre de 2026 se incorpora la carpeta laboratorio-cuantico, trabajo complementario en simulador fuera del cierre activo de TG2; manuscrito, objetivos, teoremas, Lean y Rust no cambian.",
   "documentos": {
     "repositorio": "https://github.com/JuanDiegoSusunaga/tesis-nexus.git",
-    "commit_contexto": "9da18d31821f681e656671040f64aa6455a19a21",
+    "commit_contexto": "c2842086e0726e7408c6200337cc53d3bfa61aa7",
     "identificacion": "El commit que contiene este manifiesto identifica todos los archivos de la edici?n unificada, incluido Rust; no hay subm?dulos ni segundo clon obligatorio.",
     "revision_conservada": "Se incorporan los cambios documentales previos, la gu?a explicada y la evidencia del ciclo durable; las descripciones sin commit/push corresponden a sus etapas hist?ricas.",
     "actualizacion_estado_l1": "Solo se consolida el repositorio Rust. Los cambios documentales locales anteriores se preservan y sus huellas se actualizan sin incorporarlos a un nuevo commit documental.",
@@ -77,8 +77,8 @@
   "archivos": [
     {
       "archivo": ".gitattributes",
-      "bytes": 5064,
-      "sha256": "b9e6ae62fcab8dcd1c896c05144028d8dc42ae62e38c1234930edfafb56ef50d"
+      "bytes": 5312,
+      "sha256": "90313f6805079d3c20b6b6c68cb43ad038b851a609ef1d12dfa522e89a27bc92"
     },
     {
       "archivo": ".gitignore",
@@ -49307,13 +49307,13 @@
     },
     {
       "archivo": "PENDIENTES.md",
-      "bytes": 45920,
-      "sha256": "934125633bd6fb55cb7d58847d6d6f00533204dd13a7e12fd41e3f9a713849f3"
+      "bytes": 46427,
+      "sha256": "bbae13c57f6d2b3033b2e2d34f801cad6432a65d35f2b7f00c78d7dbacb6dfa5"
     },
     {
       "archivo": "README.md",
-      "bytes": 8303,
-      "sha256": "bc9465ae2c2f635d3a48c2e335e1934d265ea017a18199f3217a04489aa2923c"
+      "bytes": 8530,
+      "sha256": "aba9a870a1572401ac3596aa8c0feb06a223cfd86bbbf81ba0b729092874f61d"
     },
     {
       "archivo": "formalizacion/.gitignore",
@@ -51119,6 +51119,196 @@
       "archivo": "formalizacion/revision-manuscrito.json",
       "bytes": 4148307,
       "sha256": "3abfa06863e93637403798dec61bc9c2a10259574757ad5c457539157f3d3225"
+    },
+    {
+      "archivo": "laboratorio-cuantico/.gitignore",
+      "bytes": 52,
+      "sha256": "bd0544bea819cbb14989a5554f09b24d5c40f4af75b0f20fe7b7f8d675096c8b"
+    },
+    {
+      "archivo": "laboratorio-cuantico/.python-version",
+      "bytes": 6,
+      "sha256": "8dfda54ba2f66ab3a8ebab460f4338bbeea1fb1e0f85ce06fe3530aa3c64679b"
+    },
+    {
+      "archivo": "laboratorio-cuantico/README.md",
+      "bytes": 5303,
+      "sha256": "9333f08a95a7835e5156e4c9c7d9fd0e43a155a60b97161ffd76fa47e8406341"
+    },
+    {
+      "archivo": "laboratorio-cuantico/docs/diseno/2026-12-22-laboratorio-cuantico-diseno.md",
+      "bytes": 6062,
+      "sha256": "c1ea774ffbaf422d837ff062494c23f9720d7eae304d9261ec0b6453c4242107"
+    },
+    {
+      "archivo": "laboratorio-cuantico/informes/E1-Shor.md",
+      "bytes": 3888,
+      "sha256": "ec54b206946c2b72808cc0687cbbc0b2c832697352657fd311f0ac51797b5247"
+    },
+    {
+      "archivo": "laboratorio-cuantico/informes/E2-Grover-QROM.md",
+      "bytes": 7534,
+      "sha256": "657a3fb4b5e70f48d40b96bcb5e2727dff109f70afc21c3eee68bb93b10f469d"
+    },
+    {
+      "archivo": "laboratorio-cuantico/informes/E3-Ruido.md",
+      "bytes": 4564,
+      "sha256": "3c0df2f41326573e6ef6526b5039a3b2e806f3d080d85d035e28106562771cf0"
+    },
+    {
+      "archivo": "laboratorio-cuantico/pyproject.toml",
+      "bytes": 456,
+      "sha256": "c2c15786d2f3b66df6a7b2d1016d572b3c37cb56ddafc2894e1b4d6cae393b70"
+    },
+    {
+      "archivo": "laboratorio-cuantico/resultados/2026-12-22/E1-Shor/E1-histogramas.png",
+      "bytes": 43087,
+      "sha256": "4cb407d775d4ec3f3882cb7b085de57c4534205329769e5971d5c83af3eda4ba"
+    },
+    {
+      "archivo": "laboratorio-cuantico/resultados/2026-12-22/E1-Shor/E1-histogramas.svg",
+      "bytes": 48881,
+      "sha256": "6d96d72df8b3f08d018dfa3b76f12af1d5b7030441ea4c997f948e6abc80c306"
+    },
+    {
+      "archivo": "laboratorio-cuantico/resultados/2026-12-22/E1-Shor/resultados.json",
+      "bytes": 4071,
+      "sha256": "36dc44810c194013de89661d56f7896e7497b2c9509f976af0d5880f6c7b20ed"
+    },
+    {
+      "archivo": "laboratorio-cuantico/resultados/2026-12-22/E2-Grover-QROM/E2-cota-qrom.png",
+      "bytes": 187092,
+      "sha256": "058971ca24f5bb2a12357c2976856f6b4c2063b25bb86423e0a461f0a2b49ee2"
+    },
+    {
+      "archivo": "laboratorio-cuantico/resultados/2026-12-22/E2-Grover-QROM/E2-cota-qrom.svg",
+      "bytes": 89026,
+      "sha256": "6d10184733aa8dd8513fa83190957d8b4013dec4e25b4f7bed6571addafb49dd"
+    },
+    {
+      "archivo": "laboratorio-cuantico/resultados/2026-12-22/E2-Grover-QROM/resultados.json",
+      "bytes": 16328,
+      "sha256": "c331a8d18a304219152a23f29afc044da2271e525db563d4920d4dfa7e78a7f8"
+    },
+    {
+      "archivo": "laboratorio-cuantico/resultados/2026-12-22/E3-Ruido/E3-ruido.png",
+      "bytes": 54993,
+      "sha256": "2f1e6fd112b94c393e325cfbc85b8fd539cde21f457cd4a650eae7ebe50ccc3c"
+    },
+    {
+      "archivo": "laboratorio-cuantico/resultados/2026-12-22/E3-Ruido/E3-ruido.svg",
+      "bytes": 34758,
+      "sha256": "68288a51a17b8ee8c63e9f74e488d057c2c1189fa73552169ea2a393a3b8c0e9"
+    },
+    {
+      "archivo": "laboratorio-cuantico/resultados/2026-12-22/E3-Ruido/resultados.json",
+      "bytes": 3992,
+      "sha256": "64baacc1c6d0032a13e70eb7f9f1a4ef603507460141a5e12c61cf1c4aa43fdd"
+    },
+    {
+      "archivo": "laboratorio-cuantico/src/labcuantico/__init__.py",
+      "bytes": 62,
+      "sha256": "aa77ba71064c8bc7e6ab6f8b66b461d2d167dbf9fc94c540c700102ff896f1d0"
+    },
+    {
+      "archivo": "laboratorio-cuantico/src/labcuantico/experimentos/__init__.py",
+      "bytes": 77,
+      "sha256": "98041641a72a5f14d405daa1e0f2f0014c2492e79bb86e5c1357ad859ee01806"
+    },
+    {
+      "archivo": "laboratorio-cuantico/src/labcuantico/experimentos/comun.py",
+      "bytes": 1103,
+      "sha256": "6c178c75297e8ff5f48c7a7937c7a0442fdb2d65a0534df18922d02996947450"
+    },
+    {
+      "archivo": "laboratorio-cuantico/src/labcuantico/experimentos/e1_shor.py",
+      "bytes": 3748,
+      "sha256": "024d1f32e30a157625b286da76f7e961169fc1386cabc071d11e014c363bcbc4"
+    },
+    {
+      "archivo": "laboratorio-cuantico/src/labcuantico/experimentos/e2_grover_qrom.py",
+      "bytes": 5925,
+      "sha256": "8617629dc3697b109e358f442ee98e55212963004fdf2c13e195772206381b9d"
+    },
+    {
+      "archivo": "laboratorio-cuantico/src/labcuantico/experimentos/e3_ruido.py",
+      "bytes": 6529,
+      "sha256": "c96e7fd7020cd910de4137b2a56f8a9df4c2df703c05ccb6c85662ad0892fd44"
+    },
+    {
+      "archivo": "laboratorio-cuantico/src/labcuantico/grover.py",
+      "bytes": 4494,
+      "sha256": "4a313f1272446ed164584bd43dadd63d0454b4c796601b32f0eeadab8d2ebf62"
+    },
+    {
+      "archivo": "laboratorio-cuantico/src/labcuantico/registro.py",
+      "bytes": 1502,
+      "sha256": "0e404ae7ea1040ffc0cc01cd1000e03fd640748231f8257ba08712d9260ea967"
+    },
+    {
+      "archivo": "laboratorio-cuantico/src/labcuantico/ruido.py",
+      "bytes": 2003,
+      "sha256": "28d5bffac2e14791aed19499ad7fb3feff237f77e0b16a92d1434df391e31e09"
+    },
+    {
+      "archivo": "laboratorio-cuantico/src/labcuantico/shor.py",
+      "bytes": 6108,
+      "sha256": "6710847195413314f5fd40ade52297838a927e9940818773f4680ac522b565e3"
+    },
+    {
+      "archivo": "laboratorio-cuantico/src/labcuantico/teoria.py",
+      "bytes": 2160,
+      "sha256": "6101a9505185aa11d2fece5913505c8346b33604b88a0aca4af9adc9d47837f8"
+    },
+    {
+      "archivo": "laboratorio-cuantico/tests/datos/busqueda_cuantica_tesis.json",
+      "bytes": 5235,
+      "sha256": "0ca3b6e8cbfaf510f19e8d825c8e5531209598a60451cd5937046647e4bc44d2"
+    },
+    {
+      "archivo": "laboratorio-cuantico/tests/test_e1.py",
+      "bytes": 813,
+      "sha256": "6a16dd11dc310d3a526ef739b65a127407074b309094a3716efb004b85a9b9d9"
+    },
+    {
+      "archivo": "laboratorio-cuantico/tests/test_e2.py",
+      "bytes": 2268,
+      "sha256": "91d1d451d8ab8a6c963ed7d63f49bcf53bcc96b3303a6df0515966691fff6bdf"
+    },
+    {
+      "archivo": "laboratorio-cuantico/tests/test_e3.py",
+      "bytes": 844,
+      "sha256": "6a24fa7a6a5d688a1bd9fe15d05b614eeca1a5286efc24cb0a374f8b8b7ff8ab"
+    },
+    {
+      "archivo": "laboratorio-cuantico/tests/test_grover.py",
+      "bytes": 2627,
+      "sha256": "04a78a0df4d3de69aa46dd05d4cff1f87d30fc9785d4dc8ea08d1a1ff018d60f"
+    },
+    {
+      "archivo": "laboratorio-cuantico/tests/test_registro.py",
+      "bytes": 1293,
+      "sha256": "b751628cd670b1542dbcee0379f3f7ba1e56c463654ae604988434076157a483"
+    },
+    {
+      "archivo": "laboratorio-cuantico/tests/test_ruido.py",
+      "bytes": 1012,
+      "sha256": "612d3f06e4ea7a8bbc6fc98e19e07b1cd94d5a2a940f8e1297eb56a69f236a49"
+    },
+    {
+      "archivo": "laboratorio-cuantico/tests/test_shor.py",
+      "bytes": 3444,
+      "sha256": "4ee878c902b6dbbaa37ab27c10d5cd6cedfb191782b736511528797a4017d000"
+    },
+    {
+      "archivo": "laboratorio-cuantico/tests/test_teoria.py",
+      "bytes": 1737,
+      "sha256": "d8b0f0897c21870e59c436fd29f409d167b7c0e0913ef36c6b932f95dc76e426"
+    },
+    {
+      "archivo": "laboratorio-cuantico/uv.lock",
+      "bytes": 186991,
+      "sha256": "6bd8c1a960047e99c97243f9e66789c0abbba0944a81bec1a32a9967a7f6d55f"
     },
     {
       "archivo": "nexus/.gitattributes",

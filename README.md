@@ -41,6 +41,7 @@ La formalización respalda los teoremas de su modelo. Siguen pendientes la corre
 | [Documentos/01-Manuscrito](Documentos/01-Manuscrito/) | PDF vigente (`Tesis-NEXUS.pdf`), fuentes `LaTeX/`, `Figuras/` y `Respaldo-Markdown-2026-12-03/` |
 | [formalizacion](formalizacion/) | Pruebas Lean 4 y configuración de mathlib |
 | [nexus](nexus/) | Workspace Rust completo, pruebas y ejemplo del ciclo local |
+| [laboratorio-cuantico](laboratorio-cuantico/README.md) | Laboratorio Qiskit en simulador local: Shor con N = 15 y 21, Grover frente a la cota QROM y efecto del ruido. Trabajo complementario, fuera del cierre activo de TG2 |
 | [Documentos/07-Paper-Lean-Rust](Documentos/07-Paper-Lean-Rust/) | Borrador de artículo en español e inglés, con fuentes LaTeX |
 | [Documentos/08-Presentacion-y-Publicacion](Documentos/08-Presentacion-y-Publicacion/) | Presentación de sustentación (`Presentacion-Tesis-NEXUS.pdf`) |
 | [Documentos/04-Administrativo-TG2/Entrega-Final](Documentos/04-Administrativo-TG2/Entrega-Final/) | Balance, manifiesto e índice de entrega |

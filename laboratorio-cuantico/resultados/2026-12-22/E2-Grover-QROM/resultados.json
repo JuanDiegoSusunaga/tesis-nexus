@@ -1,0 +1,636 @@
+{
+  "experimento": "E2-Grover-QROM",
+  "metadatos": {
+    "fecha_utc": "2026-12-22T20:24:55.519510+00:00",
+    "python": "3.12.13",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "numpy": "2.5.5",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "semilla": 20261222
+  },
+  "config": {
+    "configs": [
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "iteraciones": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "tablas": 200,
+    "tablas_muestreo": 20,
+    "disparos": 1024,
+    "semilla": 20261222
+  },
+  "filas": [
+    {
+      "n_entrada": 2,
+      "N": 4,
+      "bits": 2,
+      "iteraciones": 0,
+      "consultas_H": 0,
+      "exito_teorico": {
+        "numerador": "1",
+        "denominador": "4",
+        "valor": 0.25
+      },
+      "exito_simulado_media": 0.24750000000000008,
+      "error_estandar": 0.01575068794860312,
+      "exito_muestreado_media": 0.198193359375,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "4",
+        "valor": 0.25
+      },
+      "cota_clasica": {
+        "numerador": "1",
+        "denominador": "4",
+        "valor": 0.25
+      },
+      "coincide_con_tesis": true,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 2,
+      "N": 4,
+      "bits": 2,
+      "iteraciones": 1,
+      "consultas_H": 2,
+      "exito_teorico": {
+        "numerador": "17",
+        "denominador": "32",
+        "valor": 0.53125
+      },
+      "exito_simulado_media": 0.5175000000000001,
+      "error_estandar": 0.03117818381061737,
+      "exito_muestreado_media": 0.574609375,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "3",
+        "denominador": "4",
+        "valor": 0.75
+      },
+      "coincide_con_tesis": true,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 2,
+      "N": 4,
+      "bits": 2,
+      "iteraciones": 2,
+      "consultas_H": 4,
+      "exito_teorico": {
+        "numerador": "1",
+        "denominador": "4",
+        "valor": 0.25
+      },
+      "exito_simulado_media": 0.24750000000000041,
+      "error_estandar": 0.015750687948603143,
+      "exito_muestreado_media": 0.202734375,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "coincide_con_tesis": true,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 2,
+      "N": 4,
+      "bits": 2,
+      "iteraciones": 3,
+      "consultas_H": 6,
+      "exito_teorico": {
+        "numerador": "1",
+        "denominador": "4",
+        "valor": 0.25
+      },
+      "exito_simulado_media": 0.24750000000000077,
+      "error_estandar": 0.01575068794860316,
+      "exito_muestreado_media": 0.202734375,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "coincide_con_tesis": true,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 2,
+      "N": 4,
+      "bits": 2,
+      "iteraciones": 4,
+      "consultas_H": 8,
+      "exito_teorico": {
+        "numerador": "17",
+        "denominador": "32",
+        "valor": 0.53125
+      },
+      "exito_simulado_media": 0.5175000000000005,
+      "error_estandar": 0.031178183810617374,
+      "exito_muestreado_media": 0.576806640625,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "coincide_con_tesis": null,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 2,
+      "N": 4,
+      "bits": 2,
+      "iteraciones": 5,
+      "consultas_H": 10,
+      "exito_teorico": {
+        "numerador": "1",
+        "denominador": "4",
+        "valor": 0.25
+      },
+      "exito_simulado_media": 0.24750000000000127,
+      "error_estandar": 0.0157506879486032,
+      "exito_muestreado_media": 0.202734375,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "coincide_con_tesis": null,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 2,
+      "N": 4,
+      "bits": 2,
+      "iteraciones": 6,
+      "consultas_H": 12,
+      "exito_teorico": {
+        "numerador": "1",
+        "denominador": "4",
+        "valor": 0.25
+      },
+      "exito_simulado_media": 0.2475000000000015,
+      "error_estandar": 0.01575068794860321,
+      "exito_muestreado_media": 0.202734375,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "coincide_con_tesis": null,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 4,
+      "N": 16,
+      "bits": 4,
+      "iteraciones": 0,
+      "consultas_H": 0,
+      "exito_teorico": {
+        "numerador": "1",
+        "denominador": "16",
+        "valor": 0.0625
+      },
+      "exito_simulado_media": 0.06625000000000002,
+      "error_estandar": 0.004532129853063033,
+      "exito_muestreado_media": 0.08095703125,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "16",
+        "valor": 0.0625
+      },
+      "cota_clasica": {
+        "numerador": "1",
+        "denominador": "16",
+        "valor": 0.0625
+      },
+      "coincide_con_tesis": true,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 4,
+      "N": 16,
+      "bits": 4,
+      "iteraciones": 1,
+      "consultas_H": 2,
+      "exito_teorico": {
+        "numerador": "13073",
+        "denominador": "32768",
+        "valor": 0.398956298828125
+      },
+      "exito_simulado_media": 0.41382812500000055,
+      "error_estandar": 0.024220343094791177,
+      "exito_muestreado_media": 0.486279296875,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "3",
+        "denominador": "16",
+        "valor": 0.1875
+      },
+      "coincide_con_tesis": true,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 4,
+      "N": 16,
+      "bits": 4,
+      "iteraciones": 2,
+      "consultas_H": 4,
+      "exito_teorico": {
+        "numerador": "18932327",
+        "denominador": "33554432",
+        "valor": 0.5642273128032684
+      },
+      "exito_simulado_media": 0.5590966796875017,
+      "error_estandar": 0.030323872751141668,
+      "exito_muestreado_media": 0.561572265625,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "5",
+        "denominador": "16",
+        "valor": 0.3125
+      },
+      "coincide_con_tesis": true,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 4,
+      "N": 16,
+      "bits": 4,
+      "iteraciones": 3,
+      "consultas_H": 6,
+      "exito_teorico": {
+        "numerador": "29738208721",
+        "denominador": "68719476736",
+        "valor": 0.4327478923514718
+      },
+      "exito_simulado_media": 0.41529937744140816,
+      "error_estandar": 0.03054748989116554,
+      "exito_muestreado_media": 0.362158203125,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "7",
+        "denominador": "16",
+        "valor": 0.4375
+      },
+      "coincide_con_tesis": true,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 4,
+      "N": 16,
+      "bits": 4,
+      "iteraciones": 4,
+      "consultas_H": 8,
+      "exito_teorico": {
+        "numerador": "9606960935177",
+        "denominador": "35184372088832",
+        "valor": 0.27304625220884304
+      },
+      "exito_simulado_media": 0.28575414657592957,
+      "error_estandar": 0.02159034721579545,
+      "exito_muestreado_media": 0.3134765625,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "9",
+        "denominador": "16",
+        "valor": 0.5625
+      },
+      "coincide_con_tesis": null,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 4,
+      "N": 16,
+      "bits": 4,
+      "iteraciones": 5,
+      "consultas_H": 10,
+      "exito_teorico": {
+        "numerador": "15251839253080621",
+        "denominador": "72057594037927936",
+        "valor": 0.21166178883314818
+      },
+      "exito_simulado_media": 0.23061432003975108,
+      "error_estandar": 0.020714134739177482,
+      "exito_muestreado_media": 0.3009765625,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "11",
+        "denominador": "16",
+        "valor": 0.6875
+      },
+      "coincide_con_tesis": null,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 4,
+      "N": 16,
+      "bits": 4,
+      "iteraciones": 6,
+      "consultas_H": 12,
+      "exito_teorico": {
+        "numerador": "15839584881660355729",
+        "denominador": "73786976294838206464",
+        "valor": 0.21466640424955888
+      },
+      "exito_simulado_media": 0.2092455195635578,
+      "error_estandar": 0.026607070857843793,
+      "exito_muestreado_media": 0.247607421875,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "13",
+        "denominador": "16",
+        "valor": 0.8125
+      },
+      "coincide_con_tesis": null,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 6,
+      "N": 64,
+      "bits": 6,
+      "iteraciones": 0,
+      "consultas_H": 0,
+      "exito_teorico": {
+        "numerador": "1",
+        "denominador": "64",
+        "valor": 0.015625
+      },
+      "exito_simulado_media": 0.015546875000000005,
+      "error_estandar": 0.0011213730750352204,
+      "exito_muestreado_media": 0.005712890625,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "64",
+        "valor": 0.015625
+      },
+      "cota_clasica": {
+        "numerador": "1",
+        "denominador": "64",
+        "valor": 0.015625
+      },
+      "coincide_con_tesis": true,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 6,
+      "N": 64,
+      "bits": 6,
+      "iteraciones": 1,
+      "consultas_H": 2,
+      "exito_teorico": {
+        "numerador": "4338497",
+        "denominador": "33554432",
+        "valor": 0.12929728627204895
+      },
+      "exito_simulado_media": 0.12843963623046897,
+      "error_estandar": 0.008814218038253998,
+      "exito_muestreado_media": 0.05205078125,
+      "cota_qrom": {
+        "numerador": "25",
+        "denominador": "64",
+        "valor": 0.390625
+      },
+      "cota_clasica": {
+        "numerador": "3",
+        "denominador": "64",
+        "valor": 0.046875
+      },
+      "coincide_con_tesis": true,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 6,
+      "N": 64,
+      "bits": 6,
+      "iteraciones": 2,
+      "consultas_H": 4,
+      "exito_teorico": {
+        "numerador": "2671122636947",
+        "denominador": "8796093022208",
+        "valor": 0.3036714857611287
+      },
+      "exito_simulado_media": 0.30097355723381164,
+      "error_estandar": 0.018981675599841454,
+      "exito_muestreado_media": 0.099853515625,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "5",
+        "denominador": "64",
+        "valor": 0.078125
+      },
+      "coincide_con_tesis": true,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 6,
+      "N": 64,
+      "bits": 6,
+      "iteraciones": 3,
+      "consultas_H": 6,
+      "exito_teorico": {
+        "numerador": "2135622663783617341",
+        "denominador": "4611686018427387904",
+        "valor": 0.4630893463366956
+      },
+      "exito_simulado_media": 0.45845397840719954,
+      "error_estandar": 0.02655200219130648,
+      "exito_muestreado_media": 0.120947265625,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "7",
+        "denominador": "64",
+        "valor": 0.109375
+      },
+      "coincide_con_tesis": true,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 6,
+      "N": 64,
+      "bits": 6,
+      "iteraciones": 4,
+      "consultas_H": 8,
+      "exito_teorico": {
+        "numerador": "332033972160289536449363",
+        "denominador": "604462909807314587353088",
+        "valor": 0.5493041289599264
+      },
+      "exito_simulado_media": 0.544758640009809,
+      "error_estandar": 0.030300840875465022,
+      "exito_muestreado_media": 0.126220703125,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "9",
+        "denominador": "64",
+        "valor": 0.140625
+      },
+      "coincide_con_tesis": null,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 6,
+      "N": 64,
+      "bits": 6,
+      "iteraciones": 5,
+      "consultas_H": 10,
+      "exito_teorico": {
+        "numerador": "173109108033340059308999177911",
+        "denominador": "316912650057057350374175801344",
+        "valor": 0.5462360306607302
+      },
+      "exito_simulado_media": 0.5443640096699397,
+      "error_estandar": 0.031484862622618064,
+      "exito_muestreado_media": 0.146826171875,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "11",
+        "denominador": "64",
+        "valor": 0.171875
+      },
+      "coincide_con_tesis": null,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    },
+    {
+      "n_entrada": 6,
+      "N": 64,
+      "bits": 6,
+      "iteraciones": 6,
+      "consultas_H": 12,
+      "exito_teorico": {
+        "numerador": "39673955629125771805095329805358279",
+        "denominador": "83076749736557242056487941267521536",
+        "valor": 0.47755786974014913
+      },
+      "exito_simulado_media": 0.478090674599204,
+      "error_estandar": 0.031252457193182606,
+      "exito_muestreado_media": 0.17978515625,
+      "cota_qrom": {
+        "numerador": "1",
+        "denominador": "1",
+        "valor": 1.0
+      },
+      "cota_clasica": {
+        "numerador": "13",
+        "denominador": "64",
+        "valor": 0.203125
+      },
+      "coincide_con_tesis": null,
+      "dentro_de_3_errores": true,
+      "bajo_cota": true
+    }
+  ],
+  "limites": [
+    "No demuestra la cota: la ilustra en tamaños pequeños.",
+    "No cubre la omisión de parejas incorrectas (β^S), que sigue abierta.",
+    "No dice nada sobre SHA3 real: el oráculo es una tabla aleatoria."
+  ]
+}

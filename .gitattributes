@@ -69,3 +69,7 @@
 
 # Preservar los informes independientes y sus huellas tras la revisión web.
 /Documentos/04-Administrativo-TG2/Avances/Revision-Subagentes-2026-10-12/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Conservar los bytes del laboratorio cuántico: resultados, figuras y fuentes registrados en el manifiesto.
+/laboratorio-cuantico/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/laboratorio-cuantico/**/*.svg -whitespace
