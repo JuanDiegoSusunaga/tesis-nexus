@@ -6,7 +6,7 @@
   "estado": "Edición unificada para revisión del director: manuscrito, matemáticas Lean, workspace Rust y evidencia en un solo repositorio. Manuscrito y Lean conservan el alcance de las comprobaciones del 20 de octubre; el workspace Rust se actualiza el 10 de noviembre y es posterior al manuscrito. El 1 de diciembre de 2026 se actualiza el estado del arte del manuscrito y del artículo, con Word y PDF regenerados; objetivos, teoremas, Lean y Rust no cambian. El 3 de diciembre de 2026 la portada pasa a esa fecha, con Word y PDF regenerados; el contenido no cambia. El autor la presenta como versión final. El 16 de diciembre de 2026 se incorpora la edición en LaTeX, en revisión; objetivos, teoremas, Lean y Rust no cambian.",
   "documentos": {
     "repositorio": "https://github.com/JuanDiegoSusunaga/tesis-nexus.git",
-    "commit_contexto": "5cd094c30815e2265eae7fabdb51f3eb58f0a7df",
+    "commit_contexto": "9da18d31821f681e656671040f64aa6455a19a21",
     "identificacion": "El commit que contiene este manifiesto identifica todos los archivos de la edici?n unificada, incluido Rust; no hay subm?dulos ni segundo clon obligatorio.",
     "revision_conservada": "Se incorporan los cambios documentales previos, la gu?a explicada y la evidencia del ciclo durable; las descripciones sin commit/push corresponden a sus etapas hist?ricas.",
     "actualizacion_estado_l1": "Solo se consolida el repositorio Rust. Los cambios documentales locales anteriores se preservan y sus huellas se actualizan sin incorporarlos a un nuevo commit documental.",
@@ -52417,8 +52417,8 @@
     },
     {
       "archivo": "scripts/verificar_revision_manuscrito.py",
-      "bytes": 13296,
-      "sha256": "608b71e8102ea50bbda13139ead22c93102c6c11632c5b1440def153cd545373"
+      "bytes": 13849,
+      "sha256": "6edf9112c83109119f696ceb5ec57feca275723b3680927c1876437f89e09269"
     },
     {
       "archivo": "scripts/verificar_revision_rom_tg2.py",

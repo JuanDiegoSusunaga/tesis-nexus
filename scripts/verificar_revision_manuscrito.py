@@ -13,6 +13,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = Path('formalizacion/revision-manuscrito.json')
+# La revisión del 17 de octubre fija por hash los capítulos que leyó, archivados en esta
+# carpeta. No cubre los cambios posteriores del manuscrito ni la edición LaTeX.
+CHAPTERS = 'Documentos/01-Manuscrito/Capitulos/'
+REVIEWED = 'Documentos/06-Evidencia-TG2/2026-10-19/Conciliacion-Manuscrito-ROM/version_anterior/'
 CLASSES = {
     'resumen', 'limite', 'dependencia_bibliografica', 'hipotesis', 'modelo_condicional',
     'calculo', 'objetivo_estructura', 'definicion', 'referencia_documental', 'medicion',
@@ -35,11 +39,16 @@ def within(root: Path, relative: str) -> Path:
     return path
 
 
+def reviewed_source(root: Path, relative: str) -> Path:
+    """Ubica la copia archivada del capítulo que se revisó."""
+    return within(root, REVIEWED + relative if relative.startswith(CHAPTERS) else relative)
+
+
 def check_text(root: Path, source: dict) -> None:
     text = source['texto']
     if hashlib.sha256(text.encode('utf-8')).hexdigest() != source['sha256_texto_utf8']:
         raise ValueError(f"Hash de texto incorrecto: {source.get('id', source.get('candidato'))}")
-    lines = within(root, source['archivo']).read_text(encoding='utf-8').splitlines()
+    lines = reviewed_source(root, source['archivo']).read_text(encoding='utf-8').splitlines()
     start = source['linea'] - 1
     if start < 0 or '\n'.join(lines[start:start + len(text.splitlines())]) != text:
         raise ValueError(f"Texto o línea no coincide con la fuente: {source.get('id')}")
@@ -56,7 +65,7 @@ def validate(review: dict, inventory: dict, root: Path = ROOT) -> dict:
     if review['fuentes'] != inventory['fuentes']:
         raise ValueError('Las fuentes revisadas no coinciden con el inventario base.')
     for source in review['fuentes']:
-        if sha256(within(root, source['archivo'])) != source['sha256']:
+        if sha256(reviewed_source(root, source['archivo'])) != source['sha256']:
             raise ValueError(f"Fuente modificada: {source['archivo']}")
 
     candidates = {x['id']: x for x in inventory['candidatos']}
